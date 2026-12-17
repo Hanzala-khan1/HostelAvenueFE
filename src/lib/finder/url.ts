@@ -24,7 +24,8 @@ export type FilterKey = (typeof FILTER_KEYS)[number];
 /** `gender=any` = the student chose "any" (stops the default to their own gender). */
 export const ANY = 'any';
 
-const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
+const first = (v: string | string[] | undefined) =>
+  (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
 const int = (v: string | undefined) => (v && /^\d+$/.test(v) ? Number(v) : undefined);
 
 export function toFinderQuery(params: SearchParams): FinderQuery {
@@ -42,7 +43,10 @@ export function toFinderQuery(params: SearchParams): FinderQuery {
     seater: int(first(params.seater)),
     ac: first(params.ac) === '1' ? '1' : undefined,
     facilities: first(params.facilities),
-    availability: availability === 'now' || availability === 'next_month' ? (availability as FinderAvailability) : undefined,
+    availability:
+      availability === 'now' || availability === 'next_month'
+        ? (availability as FinderAvailability)
+        : undefined,
     sort: sort === 'RENT_ASC' || sort === 'DISTANCE' ? (sort as FinderSort) : undefined,
   };
 }

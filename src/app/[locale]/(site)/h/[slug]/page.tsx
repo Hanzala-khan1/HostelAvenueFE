@@ -38,28 +38,25 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const t = await getTranslations({ locale, namespace: 'hostel' });
   if (!hostel) return { title: t('notListedTitle'), robots: { index: false } };
 
-  const area = localName(hostel.area, locale);
-  const city = localName(hostel.city, locale);
+  const area = localName(hostel.area);
+  const city = localName(hostel.city);
   const description = t('metaDescription', {
     name: hostel.name,
     area,
     city,
     available: hostel.seats.available,
-    rent: hostel.rent ? formatRent(hostel.rent.min, locale) : '—',
+    rent: hostel.rent ? formatRent(hostel.rent.min) : '—',
   });
   const cover = hostel.photos[0];
   return {
     title: `${hostel.name} — ${area}, ${city}`,
     description,
-    alternates: {
-      canonical: `/${locale}/h/${slug}`,
-      languages: { ur: `/ur/h/${slug}`, en: `/en/h/${slug}`, 'x-default': `/ur/h/${slug}` },
-    },
+    alternates: { canonical: `/h/${slug}` },
     openGraph: {
       type: 'website',
       title: hostel.name,
       description,
-      url: `/${locale}/h/${slug}`,
+      url: `/h/${slug}`,
       images: cover ? [{ url: cover.url, width: cover.width, height: cover.height }] : undefined,
     },
     twitter: { card: cover ? 'summary_large_image' : 'summary' },
@@ -74,8 +71,8 @@ export default async function HostelPage({ params }: { params: Params }) {
 
   const t = await getTranslations('hostel');
   const tc = await getTranslations('common');
-  const area = localName(hostel.area, locale);
-  const city = localName(hostel.city, locale);
+  const area = localName(hostel.area);
+  const city = localName(hostel.city);
   const mapsUrl = hostel.location
     ? `https://www.google.com/maps/search/?api=1&query=${hostel.location.lat},${hostel.location.lng}`
     : null;
@@ -84,7 +81,7 @@ export default async function HostelPage({ params }: { params: Params }) {
     '@context': 'https://schema.org',
     '@type': 'Hostel',
     name: hostel.name,
-    url: `${publicEnv.siteUrl}/${locale}/h/${slug}`,
+    url: `${publicEnv.siteUrl}/h/${slug}`,
     description: hostel.description ?? undefined,
     image: hostel.photos.map((p) => p.url),
     address: {
@@ -115,7 +112,7 @@ export default async function HostelPage({ params }: { params: Params }) {
 
       <PhotoGallery photos={hostel.photos} name={hostel.name} />
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
         <div className="min-w-0 space-y-10">
           {/* Title block */}
           <header className="space-y-3">
@@ -127,12 +124,12 @@ export default async function HostelPage({ params }: { params: Params }) {
                 freshness={hostel.freshness}
               />
             </div>
-            <h1 className="text-h1">{hostel.name}</h1>
-            <p className="flex items-start gap-1.5 text-muted">
+            <h1 className="text-h1 text-heading sm:text-[3.25rem]">{hostel.name}</h1>
+            <p className="text-muted flex items-start gap-1.5">
               <MapPin aria-hidden className="mt-1 size-4 shrink-0" />
               <span>
                 {area}, {city}
-                <span className="block text-small">{hostel.address}</span>
+                <span className="text-small block">{hostel.address}</span>
               </span>
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -142,7 +139,7 @@ export default async function HostelPage({ params }: { params: Params }) {
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] px-3 text-small font-medium text-primary-text hover:bg-primary-soft"
+                  className="text-small text-primary-text hover:bg-subtle inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] px-3 font-medium"
                 >
                   <ExternalLink aria-hidden className="size-4" />
                   {t('openMap')}
@@ -159,18 +156,18 @@ export default async function HostelPage({ params }: { params: Params }) {
 
           {hostel.description && (
             <section aria-labelledby="about">
-              <h2 id="about" className="mb-3 text-h2">
+              <h2 id="about" className="text-h2 mb-3">
                 {t('aboutTitle')}
               </h2>
-              <p className="whitespace-pre-line text-fg/90">{hostel.description}</p>
+              <p className="text-fg/90 whitespace-pre-line">{hostel.description}</p>
             </section>
           )}
 
           <section aria-labelledby="availability">
-            <h2 id="availability" className="mb-1 text-h2">
+            <h2 id="availability" className="text-h2 mb-1">
               {t('availabilityTitle')}
             </h2>
-            <p className="mb-4 text-small text-muted">{t('availabilityHint')}</p>
+            <p className="text-small text-muted mb-4">{t('availabilityHint')}</p>
             <AvailabilityTable types={hostel.byRoomType} />
           </section>
 
@@ -180,7 +177,7 @@ export default async function HostelPage({ params }: { params: Params }) {
                 <h2 id="facilities" className="text-h2">
                   {t('facilitiesTitle')}
                 </h2>
-                <span className="text-small font-medium text-seat-available-fg">
+                <span className="text-small text-seat-available-fg font-medium">
                   {t('includedInRent')}
                 </span>
               </div>
@@ -189,23 +186,23 @@ export default async function HostelPage({ params }: { params: Params }) {
                   {hostel.facilities.map((f) => (
                     <li
                       key={f.code}
-                      className="flex items-center gap-2.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2.5 text-small"
+                      className="border-border bg-surface text-small flex items-center gap-2.5 rounded-[var(--radius-control)] border px-3 py-2.5"
                     >
-                      <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-primary-soft text-primary-text">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-night text-accent">
                         <FacilityIcon icon={f.icon} className="size-4" />
                       </span>
-                      {localName(f, locale)}
+                      {localName(f)}
                     </li>
                   ))}
                 </ul>
               )}
               {hostel.notesForStudents && (
-                <div className="mt-4 rounded-[var(--radius-card)] border border-accent/30 bg-accent-soft/60 p-4">
-                  <h3 className="mb-1.5 flex items-center gap-2 text-h4">
-                    <StickyNote aria-hidden className="size-4 text-accent-hover" />
+                <div className="border-accent/30 bg-accent-soft/60 mt-4 rounded-[var(--radius-card)] border p-4">
+                  <h3 className="text-h4 mb-1.5 flex items-center gap-2">
+                    <StickyNote aria-hidden className="text-accent-text size-4" />
                     {t('notesTitle')}
                   </h3>
-                  <p className="whitespace-pre-line text-small text-fg/90">
+                  <p className="text-small text-fg/90 whitespace-pre-line">
                     {hostel.notesForStudents}
                   </p>
                 </div>
@@ -214,48 +211,48 @@ export default async function HostelPage({ params }: { params: Params }) {
           )}
 
           <section aria-labelledby="rooms">
-            <h2 id="rooms" className="mb-1 text-h2">
+            <h2 id="rooms" className="text-h2 mb-1">
               {t('roomsTitle')}
             </h2>
-            <p className="mb-4 text-small text-muted">{t('roomsHint')}</p>
+            <p className="text-small text-muted mb-4">{t('roomsHint')}</p>
             <RoomsExplorer rooms={hostel.rooms} slug={slug} genderType={hostel.genderType} />
           </section>
         </div>
 
         {/* Contact — sticky sidebar on desktop */}
         <aside id="contact" className="scroll-mt-24 lg:relative">
-          <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5 shadow-raised lg:sticky lg:top-24">
+          <div className="border-border bg-surface shadow-raised rounded-[var(--radius-card)] border p-5 lg:sticky lg:top-24">
             {hostel.rent && (
               <p className="mb-4">
                 <span className="text-small text-muted">{t('rentRange')}</span>
-                <span className="ltr-nums block text-h2">
-                  {formatRentRange(hostel.rent.min, hostel.rent.max, locale)}
+                <span className="text-h2 block">
+                  {formatRentRange(hostel.rent.min, hostel.rent.max)}
                 </span>
-                <span className="text-xs text-muted">{tc('perSeat')}</span>
+                <span className="text-muted text-xs">{tc('perSeat')}</span>
               </p>
             )}
-            <h2 className="mb-3 text-h4">{t('contactTitle')}</h2>
+            <h2 className="text-h4 mb-3">{t('contactTitle')}</h2>
             <ContactOwner slug={slug} hasWhatsapp={hostel.hasWhatsapp} />
           </div>
         </aside>
       </div>
 
       {/* Mobile sticky bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div className="border-border bg-surface/95 fixed inset-x-0 bottom-0 z-30 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="min-w-0">
             {hostel.rent ? (
-              <p className="ltr-nums truncate font-semibold">
-                {formatRentRange(hostel.rent.min, hostel.rent.max, locale)}
+              <p className="truncate font-semibold">
+                {formatRentRange(hostel.rent.min, hostel.rent.max)}
               </p>
             ) : null}
-            <p className="truncate text-xs text-seat-available-fg">
+            <p className="text-seat-available-fg truncate text-xs">
               {t('freeCount', { count: hostel.seats.available })}
             </p>
           </div>
           <a
             href="#contact"
-            className="inline-flex h-11 shrink-0 items-center rounded-[var(--radius-control)] bg-primary px-5 font-medium text-on-primary shadow-card"
+            className="bg-primary text-on-primary shadow-card inline-flex h-11 shrink-0 items-center rounded-[var(--radius-control)] px-5 font-medium"
           >
             {t('contactTitle')}
           </a>
@@ -275,15 +272,15 @@ function Stat({
   tone?: 'available' | 'next';
 }) {
   return (
-    <div className="rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2.5">
-      <dt className="text-xs text-muted">{label}</dt>
+    <div className="border-border bg-surface rounded-[var(--radius-control)] border px-3 py-2.5">
+      <dt className="text-muted text-xs">{label}</dt>
       <dd
         className={
           tone === 'available'
-            ? 'ltr-nums text-h3 text-seat-available-fg'
+            ? 'text-h3 text-seat-available-fg'
             : tone === 'next'
-              ? 'ltr-nums text-h3 text-seat-next-fg'
-              : 'ltr-nums text-h3'
+              ? 'text-h3 text-seat-next-fg'
+              : 'text-h3'
         }
       >
         {value}

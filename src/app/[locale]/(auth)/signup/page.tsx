@@ -36,23 +36,26 @@ export default async function SignupPage({ params, searchParams }: Props) {
   const groups = (await loadUniversities()).filter((g) => g.universities.length > 0);
   return (
     <>
-      <h1 className="text-h2">{t('signupTitle')}</h1>
-      <p className="mt-1 mb-6 text-muted">{t('signupSubtitle')}</p>
+      <h1 className="text-h1">{t('signupTitle')}</h1>
+      <p className="text-muted mt-1 mb-6">{t('signupSubtitle')}</p>
       <Suspense fallback={<Skeleton className="h-[40rem]" />}>
         <SignupFormView universityGroups={groups} />
       </Suspense>
-      <p className="mt-6 border-t border-border pt-5 text-center text-small text-muted">
+      <p className="border-border text-small text-muted mt-6 border-t pt-5 text-center">
         {t('haveAccount')}{' '}
         <Link
           href={{ pathname: '/login', query: next ? { next } : {} }}
-          className="font-semibold text-primary-text hover:underline"
+          className="text-primary-text font-semibold hover:underline"
         >
           {t('loginButton')}
         </Link>
       </p>
-      <p className="mt-3 text-center text-xs text-muted">
+      <p className="text-muted mt-3 text-center text-xs">
         {t('ownerSignupNote')}{' '}
-        <a href={dashboardUrl('/register')} className="font-medium text-primary-text hover:underline">
+        <a
+          href={dashboardUrl('/register')}
+          className="text-primary-text font-medium hover:underline"
+        >
           {t('ownerSignupLink')}
         </a>
       </p>

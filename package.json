@@ -6,10 +6,9 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint . && prettier --check . && node scripts/check-messages.mjs",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "i18n:check": "node scripts/check-messages.mjs",
     "api:types": "openapi-typescript \"${API_SPEC_URL:-http://localhost:4000/docs-json}\" -o src/lib/api/schema.d.ts"
   },
   "devDependencies": {

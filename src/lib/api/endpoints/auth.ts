@@ -13,7 +13,8 @@ import type {
 // Auth & account endpoints (APPLICATION_FLOWS FR-1, FR-4, FR-100) — browser only.
 
 export const authApi = {
-  login: (input: LoginInput) => api.post<SessionResponse>('/auth/login', input, { skipRefresh: true }),
+  login: (input: LoginInput) =>
+    api.post<SessionResponse>('/auth/login', input, { skipRefresh: true }),
   registerStudent: (input: RegisterStudentInput) =>
     api.post<SessionResponse>('/auth/student/register', input, { skipRefresh: true }),
   logout: () => api.post<void>('/auth/logout', undefined, { skipRefresh: true }),

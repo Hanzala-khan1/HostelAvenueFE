@@ -23,23 +23,23 @@ export default async function LoginPage({ params, searchParams }: Props) {
   const t = await getTranslations('auth');
   return (
     <>
-      <h1 className="text-h2">{t('loginTitle')}</h1>
-      <p className="mt-1 mb-6 text-muted">{t('loginSubtitle')}</p>
+      <h1 className="text-h1">{t('loginTitle')}</h1>
+      <p className="text-muted mt-1 mb-6">{t('loginSubtitle')}</p>
       <Suspense fallback={<Skeleton className="h-64" />}>
         <LoginFormView />
       </Suspense>
-      <p className="mt-6 border-t border-border pt-5 text-center text-small text-muted">
+      <p className="border-border text-small text-muted mt-6 border-t pt-5 text-center">
         {t('noAccount')}{' '}
         <Link
           href={{ pathname: '/signup', query: next ? { next } : {} }}
-          className="font-semibold text-primary-text hover:underline"
+          className="text-primary-text font-semibold hover:underline"
         >
           {t('createAccount')}
         </Link>
       </p>
-      <p className="mt-3 text-center text-xs text-muted">
+      <p className="text-muted mt-3 text-center text-xs">
         {t('ownerLoginNote')}{' '}
-        <a href={dashboardUrl('/login')} className="font-medium text-primary-text hover:underline">
+        <a href={dashboardUrl('/login')} className="text-primary-text font-medium hover:underline">
           {t('ownerLoginLink')}
         </a>
       </p>

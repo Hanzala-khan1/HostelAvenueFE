@@ -43,19 +43,24 @@ export function DeleteAccountCard() {
         router.replace('/');
       },
       onError: (error) => {
-        if (isApiError(error, 'INVALID_CREDENTIALS')) form.setError('password', { message: errorMessage(error) });
+        if (isApiError(error, 'INVALID_CREDENTIALS'))
+          form.setError('password', { message: errorMessage(error) });
       },
     }),
   );
 
   return (
     <Card className="border-danger/30">
-      <CardTitle className="flex items-center gap-2 text-danger-fg">
+      <CardTitle className="text-danger-fg flex items-center gap-2">
         <Trash2 aria-hidden className="size-5" />
         {t('deleteTitle')}
       </CardTitle>
       <p className="text-small text-muted">{t('deleteText')}</p>
-      <Button variant="outline" className="mt-4 border-danger/40 text-danger-fg hover:bg-danger-soft" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        className="border-danger/40 text-danger-fg hover:bg-danger-soft mt-4"
+        onClick={() => setOpen(true)}
+      >
         {t('deleteButton')}
       </Button>
 

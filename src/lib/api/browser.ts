@@ -44,7 +44,8 @@ async function call<T>(method: Method, path: string, options: Options = {}): Pro
     method,
     credentials: 'include',
     signal: options.signal,
-    headers: method === 'GET' ? { Accept: 'application/json' } : { 'Content-Type': 'application/json' },
+    headers:
+      method === 'GET' ? { Accept: 'application/json' } : { 'Content-Type': 'application/json' },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),
   };
   const url = buildUrl(publicEnv.apiUrl, path, options.query);

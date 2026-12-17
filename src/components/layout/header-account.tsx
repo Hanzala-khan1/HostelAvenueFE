@@ -47,24 +47,24 @@ export function HeaderAccount() {
     <Dropdown
       label={t('accountMenu')}
       trigger={
-        <span className="grid size-9 place-items-center rounded-full bg-primary text-small font-semibold text-on-primary">
+        <span className="bg-primary text-small text-on-primary grid size-9 place-items-center rounded-full font-semibold">
           {initials}
         </span>
       }
     >
-      <div className="border-b border-border px-3 pt-1.5 pb-2.5">
-        <p className="truncate text-small font-semibold">{me.user.name}</p>
-        <p className="ltr-nums truncate text-xs text-muted">{me.user.phone}</p>
+      <div className="border-border border-b px-3 pt-1.5 pb-2.5">
+        <p className="text-small truncate font-semibold">{me.user.name}</p>
+        <p className="text-muted truncate text-xs">{me.user.phone}</p>
       </div>
       <div className="pt-1.5">
         {me.user.role === 'STUDENT' ? (
           <Link role="menuitem" href="/account" className={dropdownItemClass}>
-            <UserRound aria-hidden className="size-4 text-muted" />
+            <UserRound aria-hidden className="text-muted size-4" />
             {t('account')}
           </Link>
         ) : (
           <a role="menuitem" href={dashboardUrl()} className={dropdownItemClass}>
-            <LayoutDashboard aria-hidden className="size-4 text-muted" />
+            <LayoutDashboard aria-hidden className="text-muted size-4" />
             {t('dashboard')}
           </a>
         )}
@@ -81,7 +81,7 @@ export function HeaderAccount() {
             })
           }
         >
-          <LogOut aria-hidden className="size-4 text-muted" />
+          <LogOut aria-hidden className="text-muted size-4" />
           {t('logout')}
         </button>
       </div>

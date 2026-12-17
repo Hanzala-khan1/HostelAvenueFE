@@ -48,7 +48,12 @@ export function ResetFormView() {
       noValidate
       className="space-y-4"
     >
-      <Field id="newPassword" label={t('newPassword')} error={err('newPassword')} hint={t('passwordHint')}>
+      <Field
+        id="newPassword"
+        label={t('newPassword')}
+        error={err('newPassword')}
+        hint={t('passwordHint')}
+      >
         <PasswordInput
           {...fieldAria('newPassword', err('newPassword'), true)}
           {...form.register('newPassword')}
@@ -57,7 +62,11 @@ export function ResetFormView() {
         />
       </Field>
       <Field id="confirm" label={t('confirmPassword')} error={err('confirm')}>
-        <PasswordInput {...fieldAria('confirm', err('confirm'))} {...form.register('confirm')} autoComplete="new-password" />
+        <PasswordInput
+          {...fieldAria('confirm', err('confirm'))}
+          {...form.register('confirm')}
+          autoComplete="new-password"
+        />
       </Field>
       {reset.isError && <Alert tone="error">{errorMessage(reset.error)}</Alert>}
       <Button type="submit" size="lg" className="w-full" loading={reset.isPending}>

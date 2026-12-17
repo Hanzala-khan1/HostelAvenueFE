@@ -21,7 +21,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const t = useTranslations('common');
 
-  const dismiss = useCallback((id: number) => setItems((list) => list.filter((i) => i.id !== id)), []);
+  const dismiss = useCallback(
+    (id: number) => setItems((list) => list.filter((i) => i.id !== id)),
+    [],
+  );
   const show = useCallback(
     (message: string, tone: Tone = 'success') => {
       const id = nextId++;
@@ -44,21 +47,21 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             key={item.id}
             role={item.tone === 'error' ? 'alert' : 'status'}
             className={cn(
-              'pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[var(--radius-card)] border border-border bg-surface p-3.5 shadow-overlay',
+              'border-border bg-surface shadow-overlay pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[var(--radius-card)] border p-3.5',
               'animate-[pop-in_200ms_ease-out]',
             )}
           >
             {item.tone === 'error' ? (
-              <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-danger-fg" />
+              <AlertCircle aria-hidden className="text-danger-fg mt-0.5 size-5 shrink-0" />
             ) : (
-              <CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-seat-available-fg" />
+              <CheckCircle2 aria-hidden className="text-seat-available-fg mt-0.5 size-5 shrink-0" />
             )}
-            <p className="flex-1 text-small text-fg">{item.message}</p>
+            <p className="text-small text-fg flex-1">{item.message}</p>
             <button
               type="button"
               aria-label={t('close')}
               onClick={() => dismiss(item.id)}
-              className="-m-1 grid size-7 place-items-center rounded-full text-muted hover:bg-subtle"
+              className="text-muted hover:bg-subtle -m-1 grid size-7 place-items-center rounded-full"
             >
               <X aria-hidden className="size-4" />
             </button>

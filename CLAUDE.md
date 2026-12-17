@@ -4,20 +4,20 @@ Rules for every task in this repository, for every AI agent and developer. If a 
 
 This app is the **public site + student app** of Hostel Avenue: Next.js 15 on port **3000**. It serves **guests and `STUDENT` users only**.
 
-| Sibling project | Where | Notes |
-|---|---|---|
-| API (NestJS) | `../Hostel Avenue BE` — `http://localhost:4000`, Swagger at `/docs`, spec at `/docs-json` | **Read only** from here. Its `docs/` are the product spec |
-| Owner / warden / admin dashboard | `../Hostel Avenue Admin FE` — port 3001 | Separate app. **No dashboard code in this repo.** Link to it with `NEXT_PUBLIC_DASHBOARD_URL` |
+| Sibling project                  | Where                                                                                     | Notes                                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| API (NestJS)                     | `../Hostel Avenue BE` — `http://localhost:4000`, Swagger at `/docs`, spec at `/docs-json` | **Read only** from here. Its `docs/` are the product spec                                     |
+| Owner / warden / admin dashboard | `../Hostel Avenue Admin FE` — port 3001                                                   | Separate app. **No dashboard code in this repo.** Link to it with `NEXT_PUBLIC_DASHBOARD_URL` |
 
 Never edit files outside this folder. Never commit or push unless asked. Never commit `.env*` files (only `.env.example`).
 
-| Doc | Read it when |
-|---|---|
-| `docs/FRONTEND_PLAN.md` | Starting any task — what's done, what's next, what is blocked |
-| `API_GAPS.md` | An endpoint is missing or misbehaves — append it there (the backend agent reads it) |
-| `../Hostel Avenue BE/docs/TECH_STACK.md` §2.2, §5.2, **§13.7** | Any code change (frontend rules) |
-| `../Hostel Avenue BE/docs/APPLICATION_FLOWS.md` | Building a screen — follow the flow for that FR (Module 10, FR-100, FR-94/95/96) |
-| `../Hostel Avenue BE/docs/REQUIREMENTS.md` | Scope / phase of a feature |
+| Doc                                                            | Read it when                                                                        |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `docs/FRONTEND_PLAN.md`                                        | Starting any task — what's done, what's next, what is blocked                       |
+| `API_GAPS.md`                                                  | An endpoint is missing or misbehaves — append it there (the backend agent reads it) |
+| `../Hostel Avenue BE/docs/TECH_STACK.md` §2.2, §5.2, **§13.7** | Any code change (frontend rules)                                                    |
+| `../Hostel Avenue BE/docs/APPLICATION_FLOWS.md`                | Building a screen — follow the flow for that FR (Module 10, FR-100, FR-94/95/96)    |
+| `../Hostel Avenue BE/docs/REQUIREMENTS.md`                     | Scope / phase of a feature                                                          |
 
 ---
 

@@ -20,6 +20,9 @@ import type { FinderPage } from '@/lib/api/types';
 import { filterParams, toFinderQuery, type SearchParams } from '@/lib/finder/url';
 import { localName } from '@/lib/utils/format';
 
+// Filters come from the URL, so every request renders; API responses are still cached 60 s.
+export const dynamic = 'force-dynamic';
+
 type Props = { params: Promise<{ locale: Locale }>; searchParams: Promise<SearchParams> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -28,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: `/${locale}/hostels`, languages: { ur: '/ur/hostels', en: '/en/hostels' } },
+    alternates: { canonical: '/hostels' },
   };
 }
 
@@ -46,7 +49,10 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
   ]);
   const city = cities.find((c) => c.slug === (query.city ?? 'islamabad')) ?? cities[0];
   const [areas, universities] = city
-    ? await Promise.all([getAreas(city.id).catch(() => []), getUniversities(city.id).catch(() => [])])
+    ? await Promise.all([
+        getAreas(city.id).catch(() => []),
+        getUniversities(city.id).catch(() => []),
+      ])
     : [[], []];
 
   let page: FinderPage | null = null;
@@ -54,19 +60,26 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
   try {
     page = await searchHostels(query);
   } catch (error) {
-    failure = isApiError(error) && (error.status === 400 || error.status === 404) ? 'invalid' : 'error';
+    failure =
+      isApiError(error) && (error.status === 400 || error.status === 404) ? 'invalid' : 'error';
   }
 
-  const cityName = page ? localName(page.city, locale) : city ? localName(city, locale) : '';
+  const cityName = page ? localName(page.city) : city ? localName(city) : '';
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-      <header className="mb-5">
-        <h1 className="text-h1">{t('title', { city: cityName })}</h1>
-        <p className="mt-1 text-muted">{t('subtitle')}</p>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <header className="mb-8">
+        <p className="text-eyebrow text-accent-text flex items-center gap-3">
+          <span aria-hidden className="gold-rule" />
+          {t('eyebrow')}
+        </p>
+        <h1 className="text-h1 text-heading mt-4 sm:text-[3.25rem]">
+          {t('title', { city: cityName })}
+        </h1>
+        <p className="text-muted mt-3 max-w-2xl text-[1.0625rem]">{t('subtitle')}</p>
       </header>
 
-      <div className="sticky top-16 z-20 -mx-4 mb-6 border-b border-border bg-bg/90 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-[var(--radius-card)] sm:border sm:bg-surface/90 sm:px-4">
+      <div className="border-border bg-bg/90 sm:bg-surface/90 sticky top-[4.5rem] z-20 -mx-4 mb-6 border-b px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-[var(--radius-card)] sm:border sm:px-4">
         <FinderFilters
           params={urlParams}
           cities={cities}

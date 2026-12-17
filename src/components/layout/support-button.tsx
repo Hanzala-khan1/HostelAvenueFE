@@ -14,7 +14,7 @@ export function SupportButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('support')}
-      className="fixed end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 grid size-13 place-items-center rounded-full bg-[#25D366] text-white shadow-raised transition-transform duration-200 hover:scale-105 sm:end-6 sm:bottom-6 max-lg:[:root:has([data-sticky-bar])_&]:bottom-24"
+      className="shadow-raised fixed end-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 grid size-13 place-items-center rounded-full bg-[#25D366] text-white transition-transform duration-200 hover:scale-105 sm:end-6 sm:bottom-6 max-lg:[:root:has([data-sticky-bar])_&]:bottom-24"
     >
       <MessageCircle aria-hidden className="size-6" />
     </a>

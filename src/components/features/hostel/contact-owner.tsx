@@ -55,7 +55,7 @@ export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp:
         <p className="text-small">
           <Link
             href={{ pathname: '/signup', query: { next: `/h/${slug}` } }}
-            className="font-medium text-primary-text hover:underline"
+            className="text-primary-text font-medium hover:underline"
           >
             {t('createFreeAccount')}
           </Link>
@@ -82,7 +82,7 @@ export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp:
         <Button asChild size="lg" className="w-full">
           <a href={`tel:${contact.phone}`}>
             <Phone aria-hidden className="size-4" />
-            {t('call')} <span className="ltr-nums">{formatPhone(contact.phone)}</span>
+            {t('call')} <span>{formatPhone(contact.phone)}</span>
           </a>
         </Button>
         {contact.whatsappUrl && (
@@ -93,7 +93,7 @@ export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp:
             </a>
           </Button>
         )}
-        <p className="flex items-center gap-1.5 text-xs text-muted">
+        <p className="text-muted flex items-center gap-1.5 text-xs">
           <ShieldCheck aria-hidden className="size-3.5" />
           {t('contactPrivacy')}
         </p>

@@ -55,26 +55,29 @@ export function Dialog({
         if (dismissible && e.target === e.currentTarget) onClose();
       }}
       className={cn(
-        'm-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-visible bg-transparent p-0 text-fg',
+        'text-fg m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-visible bg-transparent p-0',
         'sm:m-auto sm:max-w-lg',
-        'backdrop:bg-slate-950/50 backdrop:backdrop-blur-[2px] open:backdrop:animate-[fade-in_200ms_ease-out]',
+        'backdrop:bg-[#070b11]/55 backdrop:backdrop-blur-[3px] open:backdrop:animate-[fade-in_200ms_ease-out]',
       )}
     >
       <div
         className={cn(
-          'flex max-h-[92dvh] flex-col rounded-t-[20px] border border-border bg-surface shadow-overlay',
+          'border-border bg-surface shadow-overlay flex max-h-[92dvh] flex-col rounded-t-[20px] border',
           'animate-[sheet-up_250ms_cubic-bezier(0.2,0.8,0.2,1)] sm:animate-[pop-in_200ms_ease-out] sm:rounded-[var(--radius-card)]',
           className,
         )}
       >
-        <div aria-hidden className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-border-strong sm:hidden" />
+        <div
+          aria-hidden
+          className="bg-border-strong mx-auto mt-2.5 h-1.5 w-10 rounded-full sm:hidden"
+        />
         <header className="flex items-start gap-3 px-5 pt-4 pb-2 sm:px-6 sm:pt-6">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="text-h3">
+            <h2 id={titleId} className="text-h2 text-heading">
               {title}
             </h2>
             {description && (
-              <p id={descId} className="mt-1 text-small text-muted">
+              <p id={descId} className="text-small text-muted mt-1">
                 {description}
               </p>
             )}
@@ -84,7 +87,7 @@ export function Dialog({
               type="button"
               onClick={onClose}
               aria-label={t('close')}
-              className="-me-2 grid size-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-subtle hover:text-fg"
+              className="text-muted hover:bg-subtle hover:text-fg -me-2 grid size-10 shrink-0 place-items-center rounded-full transition-colors"
             >
               <X aria-hidden className="size-5" />
             </button>

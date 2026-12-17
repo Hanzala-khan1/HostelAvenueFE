@@ -41,7 +41,11 @@ export function ShareButton({ url, title }: { url: string; title: string }) {
         setTimeout(() => setCopied(false), 2000);
       }}
     >
-      {copied ? <Check aria-hidden className="size-4" /> : <Share2 aria-hidden className="size-4" />}
+      {copied ? (
+        <Check aria-hidden className="size-4" />
+      ) : (
+        <Share2 aria-hidden className="size-4" />
+      )}
       {t('share')}
     </Button>
   );

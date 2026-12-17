@@ -72,7 +72,7 @@ export function Dropdown({
             setOpen(true);
           }
         }}
-        className="flex items-center gap-2 rounded-full p-1 transition-colors hover:bg-subtle"
+        className="hover:bg-subtle flex items-center gap-2 rounded-full p-1 transition-colors"
       >
         {trigger}
       </button>
@@ -83,7 +83,7 @@ export function Dropdown({
           aria-label={label}
           onClick={() => setOpen(false)}
           className={cn(
-            'absolute top-full z-50 mt-2 min-w-52 rounded-[var(--radius-card)] border border-border bg-surface p-1.5 shadow-raised',
+            'border-border bg-surface shadow-raised absolute top-full z-50 mt-2 min-w-52 rounded-[var(--radius-card)] border p-1.5',
             'animate-[pop-in_150ms_ease-out]',
             align === 'end' ? 'end-0' : 'start-0',
           )}
@@ -96,4 +96,4 @@ export function Dropdown({
 }
 
 export const dropdownItemClass =
-  'flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2.5 text-start text-small text-fg outline-none transition-colors hover:bg-subtle focus-visible:bg-subtle';
+  'flex w-full items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2.5 text-start text-small text-fg outline-none transition-colors hover:bg-subtle focus-visible:bg-subtle';

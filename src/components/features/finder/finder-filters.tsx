@@ -1,7 +1,7 @@
 'use client';
 
 import { SlidersHorizontal } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,6 @@ export function FinderFilters({
 }) {
   const t = useTranslations('finder');
   const tc = useTranslations('common');
-  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
@@ -44,7 +43,10 @@ export function FinderFilters({
   const { me } = useMe();
 
   const navigate = (next: Params) => {
-    const query = Object.fromEntries(Object.entries(next).filter(([, v]) => v)) as Record<string, string>;
+    const query = Object.fromEntries(Object.entries(next).filter(([, v]) => v)) as Record<
+      string,
+      string
+    >;
     startTransition(() => router.push({ pathname, query }, { scroll: false }));
   };
   const patch = (changes: Params) => navigate({ ...params, ...changes });
@@ -83,11 +85,11 @@ export function FinderFilters({
             id="city-quick"
             value={params.city ?? cities[0]?.slug ?? ''}
             onChange={(e) => navigate({ city: e.target.value, gender: params.gender })}
-            className="h-9 rounded-full text-small"
+            className="text-small h-9 rounded-full"
           >
             {cities.map((c) => (
               <option key={c.id} value={c.slug}>
-                {localName(c, locale)}
+                {localName(c)}
               </option>
             ))}
           </Select>
@@ -120,7 +122,7 @@ export function FinderFilters({
           <SlidersHorizontal aria-hidden className="size-4" />
           {t('filters')}
           {count > 0 && (
-            <span className="ltr-nums grid size-5 place-items-center rounded-full bg-primary text-[0.6875rem] text-on-primary">
+            <span className="bg-primary text-on-primary grid size-5 place-items-center rounded-full text-[0.6875rem]">
               {count}
             </span>
           )}
@@ -133,11 +135,13 @@ export function FinderFilters({
             id="sort"
             value={params.sort ?? ''}
             onChange={(e) => patch({ sort: e.target.value || undefined })}
-            className="h-9 rounded-full text-small"
+            className="text-small h-9 rounded-full"
           >
             <option value="">{t('sortRecommended')}</option>
             <option value="RENT_ASC">{t('sortRent')}</option>
-            {(params.university || params.metro) && <option value="DISTANCE">{t('sortDistance')}</option>}
+            {(params.university || params.metro) && (
+              <option value="DISTANCE">{t('sortDistance')}</option>
+            )}
           </Select>
         </div>
       </div>
@@ -171,11 +175,15 @@ export function FinderFilters({
         <div className="space-y-6 pb-2">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field id="f-area" label={t('area')}>
-              <Select id="f-area" value={draft.area ?? ''} onChange={(e) => set('area', e.target.value)}>
+              <Select
+                id="f-area"
+                value={draft.area ?? ''}
+                onChange={(e) => set('area', e.target.value)}
+              >
                 <option value="">{t('any')}</option>
                 {areas.map((a) => (
                   <option key={a.id} value={a.slug}>
-                    {localName(a, locale)}
+                    {localName(a)}
                   </option>
                 ))}
               </Select>
@@ -189,7 +197,7 @@ export function FinderFilters({
                 <option value="">{t('any')}</option>
                 {universities.map((u) => (
                   <option key={u.id} value={u.slug}>
-                    {localName(u, locale)}
+                    {localName(u)}
                   </option>
                 ))}
               </Select>
@@ -197,7 +205,7 @@ export function FinderFilters({
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-small font-medium">{t('gender')}</legend>
+            <legend className="text-small mb-2 font-medium">{t('gender')}</legend>
             <div className="flex flex-wrap gap-2">
               {[
                 [ANY, t('any')],
@@ -216,25 +224,25 @@ export function FinderFilters({
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-small font-medium">{t('rent')}</legend>
+            <legend className="text-small mb-2 font-medium">{t('rent')}</legend>
             <div className="grid grid-cols-2 gap-3">
-              <Field id="f-rmin" label={<span className="text-xs text-muted">{t('rentMin')}</span>}>
+              <Field id="f-rmin" label={<span className="text-muted text-xs">{t('rentMin')}</span>}>
                 <Input
                   id="f-rmin"
                   inputMode="numeric"
                   pattern="[0-9]*"
-                  className="ltr-nums"
+
                   value={draft.rentMin ?? ''}
                   onChange={(e) => set('rentMin', e.target.value.replace(/\D/g, ''))}
                   placeholder="8000"
                 />
               </Field>
-              <Field id="f-rmax" label={<span className="text-xs text-muted">{t('rentMax')}</span>}>
+              <Field id="f-rmax" label={<span className="text-muted text-xs">{t('rentMax')}</span>}>
                 <Input
                   id="f-rmax"
                   inputMode="numeric"
                   pattern="[0-9]*"
-                  className="ltr-nums"
+
                   value={draft.rentMax ?? ''}
                   onChange={(e) => set('rentMax', e.target.value.replace(/\D/g, ''))}
                   placeholder="25000"
@@ -244,7 +252,7 @@ export function FinderFilters({
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-small font-medium">{t('seater')}</legend>
+            <legend className="text-small mb-2 font-medium">{t('seater')}</legend>
             <div className="flex flex-wrap gap-2">
               {SEATERS.map((n) => (
                 <Chip
@@ -259,12 +267,15 @@ export function FinderFilters({
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-small font-medium">{t('availability')}</legend>
+            <legend className="text-small mb-2 font-medium">{t('availability')}</legend>
             <div className="flex flex-wrap gap-2">
               <Chip selected={!draft.availability} onClick={() => set('availability', undefined)}>
                 {t('any')}
               </Chip>
-              <Chip selected={draft.availability === 'now'} onClick={() => set('availability', 'now')}>
+              <Chip
+                selected={draft.availability === 'now'}
+                onClick={() => set('availability', 'now')}
+              >
                 {t('availableNow')}
               </Chip>
               <Chip
@@ -277,9 +288,12 @@ export function FinderFilters({
           </fieldset>
 
           <fieldset>
-            <legend className="mb-2 text-small font-medium">{t('facilities')}</legend>
+            <legend className="text-small mb-2 font-medium">{t('facilities')}</legend>
             <div className="flex flex-wrap gap-2">
-              <Chip selected={draft.ac === '1'} onClick={() => set('ac', draft.ac === '1' ? undefined : '1')}>
+              <Chip
+                selected={draft.ac === '1'}
+                onClick={() => set('ac', draft.ac === '1' ? undefined : '1')}
+              >
                 {t('acRooms')}
               </Chip>
               {facilities
@@ -290,7 +304,7 @@ export function FinderFilters({
                     selected={(draft.facilities ?? '').split(',').includes(f.code)}
                     onClick={() => toggleFacility(f.code)}
                   >
-                    {localName(f, locale)}
+                    {localName(f)}
                   </Chip>
                 ))}
             </div>

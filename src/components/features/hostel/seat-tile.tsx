@@ -1,5 +1,5 @@
 import { BedSingle } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import type { SeatStatus } from '@/lib/api/types';
 import { cn } from '@/lib/utils/cn';
@@ -35,20 +35,19 @@ export function SeatTile({
   selected?: boolean;
 }) {
   const t = useTranslations('hostel');
-  const locale = useLocale();
   const text =
     status === 'AVAILABLE'
       ? t('seatAvailable')
       : status === 'NEXT_MONTH'
         ? availableFrom
-          ? t('seatNextMonth', { date: formatShortDate(availableFrom, locale) })
+          ? t('seatNextMonth', { date: formatShortDate(availableFrom) })
           : t('legendNext')
         : t('seatOccupied');
 
   const content = (
     <>
       <BedSingle aria-hidden className="size-4 opacity-80" />
-      <span className="ltr-nums text-small font-semibold text-fg">{label}</span>
+      <span className="text-small text-fg font-semibold">{label}</span>
       <span className="text-[0.75rem] leading-tight font-medium">{text}</span>
     </>
   );
@@ -66,8 +65,8 @@ export function SeatTile({
         aria-label={`${label} — ${text}`}
         className={cn(
           classes,
-          'transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-card active:translate-y-0',
-          selected && 'ring-2 ring-primary ring-offset-2 ring-offset-surface',
+          'hover:shadow-card transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 active:translate-y-0',
+          selected && 'ring-accent ring-offset-surface ring-2 ring-offset-2',
         )}
       >
         {content}
@@ -89,7 +88,7 @@ export function SeatLegend({ className }: { className?: string }) {
     ['OCCUPIED', t('legendOccupied')],
   ];
   return (
-    <ul className={cn('flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted', className)}>
+    <ul className={cn('text-muted flex flex-wrap gap-x-4 gap-y-1 text-xs', className)}>
       {items.map(([status, label]) => (
         <li key={status} className="inline-flex items-center gap-1.5">
           <span aria-hidden className={cn('size-2.5 rounded-full', seatDot[status])} />

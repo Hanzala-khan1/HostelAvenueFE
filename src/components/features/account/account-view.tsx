@@ -50,11 +50,11 @@ export function AccountView() {
   return (
     <div className="space-y-6">
       <header className="flex items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-full bg-primary text-h3 text-on-primary">
+        <span className="grid size-14 place-items-center rounded-full bg-night font-display text-h2 text-accent ring-4 ring-accent/20">
           {me.user.name.slice(0, 1).toUpperCase()}
         </span>
         <div className="min-w-0">
-          <h1 className="truncate text-h1">{me.user.name}</h1>
+          <h1 className="text-h1 truncate">{me.user.name}</h1>
           <p className="text-small text-muted">{t('subtitle')}</p>
         </div>
       </header>
@@ -62,15 +62,18 @@ export function AccountView() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardTitle className="flex items-center gap-2">
-            <UserRound aria-hidden className="size-5 text-primary-text" />
+            <UserRound aria-hidden className="text-primary-text size-5" />
             {t('profile')}
           </CardTitle>
-          <dl className="divide-y divide-border text-small">
-            <Row label={t('phone')} value={<span className="ltr-nums">{formatPhone(me.user.phone)}</span>} />
-            <Row label={t('email')} value={me.user.email ? <span className="ltr-nums">{me.user.email}</span> : '—'} />
+          <dl className="divide-border text-small divide-y">
+            <Row label={t('phone')} value={<span>{formatPhone(me.user.phone)}</span>} />
+            <Row label={t('email')} value={me.user.email ? <span>{me.user.email}</span> : '—'} />
             {profile && (
               <>
-                <Row label={t('gender')} value={profile.gender === 'MALE' ? tc('male') : tc('female')} />
+                <Row
+                  label={t('gender')}
+                  value={profile.gender === 'MALE' ? tc('male') : tc('female')}
+                />
                 <Row label={t('occupation')} value={occupation} />
                 {profile.occupation === 'OTHER' ? (
                   <Row label={t('occupationNote')} value={profile.occupationNote ?? '—'} />
@@ -81,7 +84,9 @@ export function AccountView() {
                       <>
                         {profile.organizationName ?? '—'}
                         {profile.organizationLocation && (
-                          <span className="block text-xs text-muted">{profile.organizationLocation}</span>
+                          <span className="text-muted block text-xs">
+                            {profile.organizationLocation}
+                          </span>
                         )}
                       </>
                     }
@@ -90,16 +95,16 @@ export function AccountView() {
               </>
             )}
           </dl>
-          <p className="mt-4 text-xs text-muted">{t('profileEditSoon')}</p>
+          <p className="text-muted mt-4 text-xs">{t('profileEditSoon')}</p>
         </Card>
 
         <Card>
           <CardTitle className="flex items-center gap-2">
-            <Building2 aria-hidden className="size-5 text-primary-text" />
+            <Building2 aria-hidden className="text-primary-text size-5" />
             {t('myHostel')}
           </CardTitle>
-          <div className="flex items-start gap-3 rounded-[var(--radius-control)] bg-subtle p-4">
-            <BedDouble aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" />
+          <div className="bg-subtle flex items-start gap-3 rounded-[var(--radius-control)] p-4">
+            <BedDouble aria-hidden className="text-muted mt-0.5 size-5 shrink-0" />
             <p className="text-small text-muted">{t('myHostelEmpty')}</p>
           </div>
           <Button asChild variant="soft" className="mt-4">
@@ -110,7 +115,7 @@ export function AccountView() {
 
       <Card>
         <CardTitle className="flex items-center gap-2">
-          <ClipboardList aria-hidden className="size-5 text-primary-text" />
+          <ClipboardList aria-hidden className="text-primary-text size-5" />
           {t('myRequests')}
           <Badge tone="accent" className="ms-1">
             {t('comingSoon')}
@@ -120,7 +125,7 @@ export function AccountView() {
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <ChangePasswordCard icon={<KeyRound aria-hidden className="size-5 text-primary-text" />} />
+        <ChangePasswordCard icon={<KeyRound aria-hidden className="text-primary-text size-5" />} />
         <DeleteAccountCard />
       </div>
     </div>

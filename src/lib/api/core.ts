@@ -27,7 +27,11 @@ export async function request<T>(url: string, init: RequestInit): Promise<T> {
   const text = await response.text();
   const body: unknown = text ? safeJson(text) : null;
   if (!response.ok) {
-    throw new ApiError(response.status, body as ConstructorParameters<typeof ApiError>[1], response.statusText);
+    throw new ApiError(
+      response.status,
+      body as ConstructorParameters<typeof ApiError>[1],
+      response.statusText,
+    );
   }
   return body as T;
 }

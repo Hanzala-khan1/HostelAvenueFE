@@ -1,7 +1,7 @@
 'use client';
 
 import { Bath, DoorOpen, Snowflake, StickyNote } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
 import { Chip } from '@/components/ui/chip';
@@ -27,12 +27,14 @@ export function RoomsExplorer({
   genderType: GenderType;
 }) {
   const t = useTranslations();
-  const locale = useLocale();
   const [seater, setSeater] = useState<number | null>(null);
   const [onlyFree, setOnlyFree] = useState(false);
   const [selected, setSelected] = useState<{ room: PublicRoom; seat: PublicSeat } | null>(null);
 
-  const types = useMemo(() => [...new Set(rooms.map((r) => r.seater))].sort((a, b) => a - b), [rooms]);
+  const types = useMemo(
+    () => [...new Set(rooms.map((r) => r.seater))].sort((a, b) => a - b),
+    [rooms],
+  );
 
   const floors = useMemo(() => {
     const visible = rooms.filter(
@@ -49,7 +51,11 @@ export function RoomsExplorer({
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label={t('hostel.filterRooms')}>
+      <div
+        className="mb-4 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label={t('hostel.filterRooms')}
+      >
         <Chip selected={seater === null} onClick={() => setSeater(null)}>
           {t('hostel.allTypes')}
         </Chip>
@@ -58,7 +64,7 @@ export function RoomsExplorer({
             {t('common.seater', { count: n })}
           </Chip>
         ))}
-        <span aria-hidden className="mx-1 hidden h-6 w-px bg-border sm:block" />
+        <span aria-hidden className="bg-border mx-1 hidden h-6 w-px sm:block" />
         <Chip selected={onlyFree} onClick={() => setOnlyFree((v) => !v)}>
           {t('hostel.onlyFree')}
         </Chip>
@@ -71,9 +77,9 @@ export function RoomsExplorer({
         <div className="space-y-8">
           {floors.map(([floor, floorRooms]) => (
             <section key={floor} aria-labelledby={`floor-${floor}`}>
-              <h3 id={`floor-${floor}`} className="mb-3 flex items-center gap-3 text-h4">
+              <h3 id={`floor-${floor}`} className="text-h4 mb-3 flex items-center gap-3">
                 {t('hostel.floor', { floor })}
-                <span aria-hidden className="h-px flex-1 bg-border" />
+                <span aria-hidden className="bg-border h-px flex-1" />
               </h3>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {floorRooms.map((room) => {
@@ -83,17 +89,17 @@ export function RoomsExplorer({
                   return (
                     <li
                       key={room.id}
-                      className="rounded-[var(--radius-card)] border border-border bg-surface p-4 shadow-card"
+                      className="border-border bg-surface shadow-card rounded-[var(--radius-card)] border p-4"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="text-h4">
                             {t('hostel.room', { number: room.roomNumber })}
-                            <span className="ms-2 text-small font-normal text-muted">
+                            <span className="text-small text-muted ms-2 font-normal">
                               {t('common.seater', { count: room.seater })}
                             </span>
                           </p>
-                          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                          <p className="text-muted mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                             {room.hasAc && (
                               <span className="inline-flex items-center gap-1">
                                 <Snowflake aria-hidden className="size-3.5" />
@@ -118,16 +124,17 @@ export function RoomsExplorer({
                         </div>
                         {rents.length > 0 && (
                           <p className="shrink-0 text-end">
-                            <span className="ltr-nums block font-semibold">
-                              {formatRent(minRent, locale)}
-                            </span>
-                            <span className="text-xs text-muted">{t('common.perSeat')}</span>
+                            <span className="block font-semibold">{formatRent(minRent)}</span>
+                            <span className="text-muted text-xs">{t('common.perSeat')}</span>
                           </p>
                         )}
                       </div>
                       {room.notes && (
-                        <p className="mt-3 flex gap-2 rounded-[8px] bg-accent-soft/70 px-3 py-2 text-xs text-fg">
-                          <StickyNote aria-hidden className="mt-0.5 size-3.5 shrink-0 text-accent-hover" />
+                        <p className="bg-accent-soft/70 text-fg mt-3 flex gap-2 rounded-[var(--radius-control)] px-3 py-2 text-xs">
+                          <StickyNote
+                            aria-hidden
+                            className="text-accent-text mt-0.5 size-3.5 shrink-0"
+                          />
                           {room.notes}
                         </p>
                       )}

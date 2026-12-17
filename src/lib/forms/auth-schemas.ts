@@ -5,13 +5,7 @@ import { z } from 'zod';
 // the form via `validation.*`.
 
 export type Msg =
-  | 'required'
-  | 'phone'
-  | 'email'
-  | 'passwordMin'
-  | 'nameMin'
-  | 'acceptTerms'
-  | 'passwordMatch';
+  'required' | 'phone' | 'email' | 'passwordMin' | 'nameMin' | 'acceptTerms' | 'passwordMatch';
 
 const msg = (key: Msg) => ({ message: key });
 
@@ -47,7 +41,8 @@ export const signupSchema = z
   })
   .superRefine((v, ctx) => {
     if (v.occupation === 'OTHER') {
-      if (v.occupationNote.length < 2) ctx.addIssue({ code: 'custom', path: ['occupationNote'], ...msg('required') });
+      if (v.occupationNote.length < 2)
+        ctx.addIssue({ code: 'custom', path: ['occupationNote'], ...msg('required') });
       return;
     }
     if (v.organizationName.length < 2)

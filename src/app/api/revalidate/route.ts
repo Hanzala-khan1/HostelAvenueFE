@@ -12,7 +12,12 @@ import { routing } from '@/i18n/routing';
  */
 const bodySchema = z.object({
   paths: z
-    .array(z.string().regex(/^\/[A-Za-z0-9\-_/]*$/).max(300))
+    .array(
+      z
+        .string()
+        .regex(/^\/[A-Za-z0-9\-_/]*$/)
+        .max(300),
+    )
     .min(1)
     .max(100),
 });

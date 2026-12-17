@@ -9,7 +9,7 @@ export default function RootNotFound() {
       <body className="grid min-h-dvh place-items-center p-6 text-center">
         <div>
           <h1 className="text-h2">404</h1>
-          <Link href="/" className="mt-4 inline-block text-primary-text underline">
+          <Link href="/" className="text-primary-text mt-4 inline-block underline">
             Hostel Avenue
           </Link>
         </div>

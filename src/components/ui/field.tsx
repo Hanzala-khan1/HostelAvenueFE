@@ -21,9 +21,9 @@ export function Field({
 }) {
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={id} className="block text-small font-medium text-fg">
+      <label htmlFor={id} className="text-small text-fg block font-medium">
         {label}
-        {optionalLabel && <span className="ms-1 font-normal text-muted">({optionalLabel})</span>}
+        {optionalLabel && <span className="text-muted ms-1 font-normal">({optionalLabel})</span>}
       </label>
       {children}
       {error ? (

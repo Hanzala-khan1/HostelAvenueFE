@@ -1,28 +1,73 @@
+import { BedDouble, ShieldCheck, Sparkles } from 'lucide-react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Suspense } from 'react';
 
-import { LanguageSwitcher } from '@/components/layout/language-switcher';
+import authRoom from '@/assets/photos/auth-room.jpg';
 import { Logo } from '@/components/layout/logo';
 import { Link } from '@/i18n/navigation';
 
-/** Focused layout for login / signup / password screens. */
+/**
+ * Login / signup / password screens. Desktop: split layout with a photographic brand panel.
+ * Mobile: a short photo band above the form card.
+ */
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  const t = useTranslations('nav');
+  const t = useTranslations('authLayout');
+  const tn = useTranslations('nav');
+  const points = [
+    { Icon: BedDouble, text: t('point1') },
+    { Icon: ShieldCheck, text: t('point2') },
+    { Icon: Sparkles, text: t('point3') },
+  ];
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
-      <div aria-hidden className="hero-gradient h-44 sm:h-56" />
-      <div className="mx-auto -mt-36 flex w-full max-w-md flex-1 flex-col px-4 pb-10 sm:-mt-44">
-        <div className="mb-5 flex items-center justify-between">
-          <Link href="/" aria-label={t('home')} className="rounded-[var(--radius-control)]">
+    <div className="bg-bg grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      {/* Brand panel */}
+      <aside className="bg-night text-night-fg relative overflow-hidden lg:sticky lg:top-0 lg:h-dvh">
+        <Image
+          src={authRoom}
+          alt=""
+          priority
+          placeholder="blur"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-[rgb(16_28_44/0.95)] via-[rgb(16_28_44/0.6)] to-[rgb(16_28_44/0.45)]"
+        />
+        <div className="relative flex h-full flex-col px-5 pt-6 pb-24 sm:px-10 lg:px-14 lg:py-12">
+          <Link href="/" aria-label={tn('home')} className="self-start rounded-[var(--radius-control)]">
             <Logo inverse />
           </Link>
-          <Suspense>
-            <LanguageSwitcher className="text-white hover:bg-white/15 [&_svg]:text-white/80" />
-          </Suspense>
+          <div className="mt-auto hidden max-w-md lg:block">
+            <p className="text-eyebrow text-accent flex items-center gap-3">
+              <span aria-hidden className="gold-rule" />
+              {t('eyebrow')}
+            </p>
+            <h2 className="text-h1 mt-4 text-balance">
+              {t.rich('title', { gold: (c) => <em className="text-gold">{c}</em> })}
+            </h2>
+            <ul className="mt-8 space-y-4">
+              {points.map(({ Icon, text }) => (
+                <li key={text} className="text-night-fg/85 flex items-center gap-4">
+                  <span className="border-accent/50 text-accent grid size-10 shrink-0 place-items-center rounded-full border">
+                    <Icon aria-hidden className="size-4" />
+                  </span>
+                  {text}
+                </li>
+              ))}
+            </ul>
+            <p className="text-night-muted mt-12 border-t border-white/15 pt-6 text-xs tracking-[0.2em] uppercase">
+              {t('footer')}
+            </p>
+          </div>
         </div>
+      </aside>
+
+      {/* Form */}
+      <div className="relative -mt-16 flex justify-center px-4 pb-12 lg:mt-0 lg:items-center lg:px-10 lg:py-16">
         <main
           id="main"
-          className="rounded-[var(--radius-card)] border border-border bg-surface p-5 shadow-raised sm:p-8"
+          className="border-border bg-surface shadow-raised w-full max-w-md rounded-[var(--radius-card)] border p-6 motion-safe:animate-[rise_500ms_ease-out] sm:p-9 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
         >
           {children}
         </main>

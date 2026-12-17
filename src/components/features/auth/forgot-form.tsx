@@ -57,7 +57,7 @@ export function ForgotFormView() {
           {...fieldAria('identifier', err('identifier'))}
           {...form.register('identifier')}
           autoComplete="username"
-          className="ltr-nums"
+
           autoFocus
         />
       </Field>
@@ -66,9 +66,14 @@ export function ForgotFormView() {
         {t('forgotButton')}
       </Button>
       {support && (
-        <p className="text-center text-small text-muted">
+        <p className="text-small text-muted text-center">
           {t('noEmail')}{' '}
-          <a href={support} target="_blank" rel="noopener noreferrer" className="font-medium text-primary-text hover:underline">
+          <a
+            href={support}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary-text font-medium hover:underline"
+          >
             {t('supportWhatsapp')}
           </a>
         </p>

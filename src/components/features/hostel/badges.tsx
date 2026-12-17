@@ -1,5 +1,5 @@
 import { BadgeCheck, Clock, Sparkles } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { Badge } from '@/components/ui/badge';
 import type { Freshness, GenderType } from '@/lib/api/types';
@@ -16,7 +16,7 @@ export function VerifiedBadge({ glass }: { glass?: boolean }) {
   const t = useTranslations('hostel');
   return (
     <Badge tone={glass ? 'glass' : 'primary'}>
-      <BadgeCheck aria-hidden className="size-3.5 text-primary-text" />
+      <BadgeCheck aria-hidden className="text-primary-text size-3.5" />
       {t('verified')}
     </Badge>
   );
@@ -25,7 +25,7 @@ export function VerifiedBadge({ glass }: { glass?: boolean }) {
 export function FeaturedBadge() {
   const t = useTranslations('hostel');
   return (
-    <Badge className="bg-accent text-on-accent">
+    <Badge className="bg-night text-accent ring-1 ring-accent/40">
       <Sparkles aria-hidden className="size-3.5" />
       {t('featured')}
     </Badge>
@@ -41,10 +41,9 @@ export function FreshnessLabel({
   freshness: Freshness;
 }) {
   const t = useTranslations('hostel');
-  const locale = useLocale();
   if (freshness === 'VERY_STALE' || !updatedAt) {
     return (
-      <span className="inline-flex items-center gap-1 text-xs font-medium text-seat-next-fg">
+      <span className="text-seat-next-fg inline-flex items-center gap-1 text-xs font-medium">
         <Clock aria-hidden className="size-3.5" />
         {updatedAt ? t('confirmWithOwner') : t('neverUpdated')}
       </span>
@@ -54,12 +53,12 @@ export function FreshnessLabel({
     <span
       className={
         freshness === 'STALE'
-          ? 'inline-flex items-center gap-1 text-xs text-seat-next-fg'
-          : 'inline-flex items-center gap-1 text-xs text-muted'
+          ? 'text-seat-next-fg inline-flex items-center gap-1 text-xs'
+          : 'text-muted inline-flex items-center gap-1 text-xs'
       }
     >
       <Clock aria-hidden className="size-3.5" />
-      {t('lastUpdated', { when: formatRelativeDays(updatedAt, locale) })}
+      {t('lastUpdated', { when: formatRelativeDays(updatedAt) })}
     </span>
   );
 }

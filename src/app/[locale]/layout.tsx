@@ -1,48 +1,41 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Noto_Nastaliq_Urdu } from 'next/font/google';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { publicEnv } from '@/config/env';
-import { directionOf, routing } from '@/i18n/routing';
+import { routing } from '@/i18n/routing';
 import { AppProviders } from '@/providers/app-providers';
 
 import '../globals.css';
 
+// Inter for UI / body, Cormorant Garamond (editorial serif) for headings.
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const nastaliq = Noto_Nastaliq_Urdu({
-  subsets: ['arabic'],
-  weight: ['400', '600', '700'],
-  variable: '--font-nastaliq',
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  variable: '--font-cormorant',
   display: 'swap',
-  preload: false,
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
 });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'meta' });
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('meta');
   return {
     metadataBase: new URL(publicEnv.siteUrl),
     title: { default: `${t('siteName')} — ${t('tagline')}`, template: `%s · ${t('siteName')}` },
     description: t('description'),
     applicationName: t('siteName'),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ur: '/ur', en: '/en', 'x-default': '/ur' },
-    },
+    alternates: { canonical: '/' },
     openGraph: {
       type: 'website',
       siteName: t('siteName'),
-      locale: locale === 'ur' ? 'ur_PK' : 'en_PK',
+      locale: 'en_PK',
     },
     appleWebApp: { capable: true, title: t('siteName'), statusBarStyle: 'default' },
     formatDetection: { telephone: false },
@@ -54,8 +47,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#0F766E' },
-    { media: '(prefers-color-scheme: dark)', color: '#0B1220' },
+    { media: '(prefers-color-scheme: light)', color: '#F8F6F0' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B131E' },
   ],
 };
 
@@ -71,12 +64,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html
-      lang={locale}
-      dir={directionOf(locale)}
-      className={`${inter.variable} ${nastaliq.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang={locale} dir="ltr" className={`${inter.variable} ${cormorant.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <AppProviders>{children}</AppProviders>

@@ -19,7 +19,7 @@ import type { FinderPage, FinderQuery } from '@/lib/api/types';
 // Leaflet only loads when the map is opened (TECH_STACK §13.7).
 const FinderMap = dynamic(() => import('./finder-map').then((m) => m.FinderMap), {
   ssr: false,
-  loading: () => <div className="h-[70dvh] animate-pulse rounded-[var(--radius-card)] bg-subtle" />,
+  loading: () => <div className="bg-subtle h-[70dvh] animate-pulse rounded-[var(--radius-card)]" />,
 });
 
 /**
@@ -87,7 +87,7 @@ export function ResultsList({ initial, query }: { initial: FinderPage; query: Fi
       {view === 'map' ? (
         <FinderMap hostels={hostels} />
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {hostels.map((hostel, i) => (
             <li key={hostel.id} className="flex">
               <HostelCard hostel={hostel} priority={i < 3} from="finder" />
@@ -121,7 +121,7 @@ export function ResultsList({ initial, query }: { initial: FinderPage; query: Fi
         </div>
       )}
       {view === 'map' && results.hasNextPage && (
-        <p className="mt-3 text-center text-xs text-muted">{t('mapLoadedOnly')}</p>
+        <p className="text-muted mt-3 text-center text-xs">{t('mapLoadedOnly')}</p>
       )}
     </div>
   );

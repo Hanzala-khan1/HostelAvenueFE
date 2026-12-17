@@ -9,7 +9,9 @@ export function useErrorMessage() {
   const t = useTranslations('errors');
   return (error: unknown): string => {
     if (error instanceof ApiError) {
-      return t.has(error.code) ? t(error.code) : t('INTERNAL_ERROR');
+      // Codes without a translation fall back to a generic message.
+      const key = error.code as Parameters<typeof t>[0];
+      return t.has(key) ? t(key) : t('INTERNAL_ERROR');
     }
     return t('INTERNAL_ERROR');
   };

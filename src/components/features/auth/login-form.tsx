@@ -51,7 +51,7 @@ export function LoginFormView() {
           inputMode="tel"
           autoComplete="tel"
           placeholder={t('identifierPlaceholder')}
-          className="ltr-nums"
+
           autoFocus
         />
       </Field>
@@ -63,7 +63,10 @@ export function LoginFormView() {
         />
       </Field>
       <div className="flex justify-end">
-        <Link href="/forgot-password" className="text-small font-medium text-primary-text hover:underline">
+        <Link
+          href="/forgot-password"
+          className="text-small text-primary-text font-medium hover:underline"
+        >
           {t('forgot')}
         </Link>
       </div>

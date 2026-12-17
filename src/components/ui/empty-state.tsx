@@ -18,15 +18,15 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center rounded-[var(--radius-card)] border border-dashed border-border-strong bg-surface px-6 py-12 text-center',
+        'border-border-strong bg-surface flex flex-col items-center rounded-[var(--radius-card)] border border-dashed px-6 py-12 text-center',
         className,
       )}
     >
-      <span className="mb-4 grid size-14 place-items-center rounded-full bg-primary-soft text-primary-text">
+      <span className="bg-accent-soft text-accent-text ring-8 ring-accent-soft/40 mb-4 grid size-14 place-items-center rounded-full">
         <Icon aria-hidden className="size-6" />
       </span>
-      <h2 className="text-h3 text-fg">{title}</h2>
-      {text && <p className="mt-2 max-w-md text-muted">{text}</p>}
+      <h2 className="text-h2 text-fg">{title}</h2>
+      {text && <p className="text-muted mt-2 max-w-md">{text}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
   );

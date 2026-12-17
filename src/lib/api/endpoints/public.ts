@@ -1,7 +1,15 @@
 import 'server-only';
 
 import { serverGet } from '../server';
-import type { Area, City, FacilityOption, FinderPage, FinderQuery, Landmark, PublicHostel } from '../types';
+import type {
+  Area,
+  City,
+  FacilityOption,
+  FinderPage,
+  FinderQuery,
+  Landmark,
+  PublicHostel,
+} from '../types';
 
 // `/public/*` — no login, used by Server Components with ISR (APPLICATION_FLOWS Module 10).
 
@@ -19,7 +27,11 @@ export function getPublicHostel(slug: string) {
 
 /** FR-57 – FR-59: first page of the finder (later pages load in the browser). */
 export function searchHostels(query: FinderQuery) {
-  return serverGet<FinderPage>('/public/hostels/search', { query, revalidate: 60, tags: ['finder'] });
+  return serverGet<FinderPage>('/public/hostels/search', {
+    query,
+    revalidate: 60,
+    tags: ['finder'],
+  });
 }
 
 export async function getCities() {

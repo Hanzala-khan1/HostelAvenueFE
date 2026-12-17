@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Briefcase, GraduationCap, Shapes } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 
@@ -34,7 +34,6 @@ export interface UniversityGroup {
 /** FR-100: student account = name, phone, password, optional email + required profile. */
 export function SignupFormView({ universityGroups }: { universityGroups: UniversityGroup[] }) {
   const t = useTranslations('auth');
-  const locale = useLocale();
   const router = useRouter();
   const next = useSearchParams().get('next');
   const register = useRegisterStudent();
@@ -66,8 +65,8 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
     for (const group of universityGroups) {
       const uni = group.universities.find((u) => u.id === id);
       if (uni) {
-        form.setValue('organizationName', localName(uni, 'en'), { shouldValidate: true });
-        form.setValue('organizationLocation', localName(group.city, 'en'), { shouldValidate: true });
+        form.setValue('organizationName', localName(uni), { shouldValidate: true });
+        form.setValue('organizationLocation', localName(group.city), { shouldValidate: true });
         return;
       }
     }
@@ -96,8 +95,10 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
     register.mutate(input, {
       onSuccess: () => router.replace(safeNextPath(next)),
       onError: (error) => {
-        if (isApiError(error, 'PHONE_TAKEN')) form.setError('phone', { message: errorMessage(error) });
-        else if (isApiError(error, 'EMAIL_TAKEN')) form.setError('email', { message: errorMessage(error) });
+        if (isApiError(error, 'PHONE_TAKEN'))
+          form.setError('phone', { message: errorMessage(error) });
+        else if (isApiError(error, 'EMAIL_TAKEN'))
+          form.setError('email', { message: errorMessage(error) });
         else
           applyApiFieldErrors(error, form.setError, [
             'name',
@@ -121,7 +122,12 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <Field id="name" label={t('name')} error={err('name')}>
-        <Input {...fieldAria('name', err('name'))} {...form.register('name')} autoComplete="name" autoFocus />
+        <Input
+          {...fieldAria('name', err('name'))}
+          {...form.register('name')}
+          autoComplete="name"
+          autoFocus
+        />
       </Field>
       <Field id="phone" label={t('phone')} error={err('phone')} hint={t('phoneHint')}>
         <Input
@@ -131,7 +137,6 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
           inputMode="tel"
           autoComplete="tel"
           placeholder={t('identifierPlaceholder')}
-          className="ltr-nums"
         />
       </Field>
       <Field
@@ -146,10 +151,14 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
           {...form.register('email')}
           type="email"
           autoComplete="email"
-          className="ltr-nums"
         />
       </Field>
-      <Field id="password" label={t('newPassword')} error={err('password')} hint={t('passwordHint')}>
+      <Field
+        id="password"
+        label={t('newPassword')}
+        error={err('password')}
+        hint={t('passwordHint')}
+      >
         <PasswordInput
           {...fieldAria('password', err('password'), true)}
           {...form.register('password')}
@@ -158,16 +167,16 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
       </Field>
 
       <fieldset aria-describedby="gender-hint">
-        <legend className="mb-1.5 text-small font-medium">{t('gender')}</legend>
+        <legend className="text-small mb-1.5 font-medium">{t('gender')}</legend>
         <div className="grid grid-cols-2 gap-2">
           {(['MALE', 'FEMALE'] as const).map((g) => (
             <label
               key={g}
               className={cn(
-                'flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] border text-small font-medium transition-colors',
-                'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary',
+                'text-small flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] border font-medium transition-colors',
+                'has-[:focus-visible]:outline-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2',
                 gender === g
-                  ? 'border-primary bg-primary-soft text-primary-text'
+                  ? 'border-primary bg-primary text-on-primary shadow-card'
                   : 'border-border-strong hover:bg-subtle',
               )}
             >
@@ -177,31 +186,36 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
           ))}
         </div>
         {err('gender') ? (
-          <p role="alert" className="mt-1.5 text-small text-danger-fg">
+          <p role="alert" className="text-small text-danger-fg mt-1.5">
             {err('gender')}
           </p>
         ) : (
-          <p id="gender-hint" className="mt-1.5 text-small text-muted">
+          <p id="gender-hint" className="text-small text-muted mt-1.5">
             {t('genderHint')}
           </p>
         )}
       </fieldset>
 
       <fieldset>
-        <legend className="mb-1.5 text-small font-medium">{t('occupation')}</legend>
+        <legend className="text-small mb-1.5 font-medium">{t('occupation')}</legend>
         <div className="grid grid-cols-3 gap-2">
           {occupations.map(({ value, label, Icon }) => (
             <label
               key={value}
               className={cn(
-                'flex cursor-pointer flex-col items-center gap-1 rounded-[var(--radius-control)] border px-2 py-2.5 text-small font-medium transition-colors',
-                'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary',
+                'text-small flex cursor-pointer flex-col items-center gap-1 rounded-[var(--radius-control)] border px-2 py-2.5 font-medium transition-colors',
+                'has-[:focus-visible]:outline-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2',
                 occupation === value
-                  ? 'border-primary bg-primary-soft text-primary-text'
+                  ? 'border-primary bg-primary text-on-primary shadow-card'
                   : 'border-border-strong hover:bg-subtle',
               )}
             >
-              <input type="radio" value={value} {...form.register('occupation')} className="sr-only" />
+              <input
+                type="radio"
+                value={value}
+                {...form.register('occupation')}
+                className="sr-only"
+              />
               <Icon aria-hidden className="size-5" />
               {label}
             </label>
@@ -209,7 +223,7 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
         </div>
       </fieldset>
 
-      <div className="space-y-4 rounded-[var(--radius-card)] bg-subtle p-4">
+      <div className="bg-subtle space-y-4 rounded-[var(--radius-card)] p-4">
         {occupation === 'STUDENT' && (
           <Field id="universityId" label={t('university')}>
             <Select
@@ -219,10 +233,10 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
             >
               <option value="">{t('pickUniversity')}</option>
               {universityGroups.map((group) => (
-                <optgroup key={group.city.id} label={localName(group.city, locale)}>
+                <optgroup key={group.city.id} label={localName(group.city)}>
                   {group.universities.map((u) => (
                     <option key={u.id} value={u.id}>
-                      {localName(u, locale)}
+                      {localName(u)}
                     </option>
                   ))}
                 </optgroup>
@@ -269,7 +283,7 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
       </div>
 
       <div>
-        <label className="flex items-start gap-3 text-small">
+        <label className="text-small flex items-start gap-3">
           <Checkbox
             {...form.register('acceptTerms')}
             aria-invalid={err('acceptTerms') ? true : undefined}
@@ -278,12 +292,20 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
           <span>
             {t.rich('acceptTerms', {
               terms: (chunks) => (
-                <Link href="/terms" target="_blank" className="font-medium text-primary-text underline">
+                <Link
+                  href="/terms"
+                  target="_blank"
+                  className="text-primary-text font-medium underline"
+                >
                   {chunks}
                 </Link>
               ),
               privacy: (chunks) => (
-                <Link href="/privacy" target="_blank" className="font-medium text-primary-text underline">
+                <Link
+                  href="/privacy"
+                  target="_blank"
+                  className="text-primary-text font-medium underline"
+                >
                   {chunks}
                 </Link>
               ),
@@ -291,7 +313,7 @@ export function SignupFormView({ universityGroups }: { universityGroups: Univers
           </span>
         </label>
         {err('acceptTerms') && (
-          <p role="alert" className="mt-1.5 text-small text-danger-fg">
+          <p role="alert" className="text-small text-danger-fg mt-1.5">
             {err('acceptTerms')}
           </p>
         )}

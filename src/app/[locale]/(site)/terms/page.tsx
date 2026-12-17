@@ -9,7 +9,7 @@ type Props = { params: Promise<{ locale: Locale }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'legal.terms' });
-  return { title: t('title'), alternates: { canonical: `/${locale}/terms` } };
+  return { title: t('title'), alternates: { canonical: '/terms' } };
 }
 
 export default async function Page({ params }: Props) {

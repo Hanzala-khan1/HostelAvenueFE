@@ -37,7 +37,7 @@ export function HostelPhoto({
         role="img"
         aria-label={alt}
         className={cn(
-          'grid place-items-center bg-gradient-to-br from-primary-soft to-subtle text-primary-text/50',
+          'grid place-items-center bg-gradient-to-br from-subtle via-bg to-accent-soft text-accent-text/50',
           className,
         )}
       >
@@ -46,7 +46,7 @@ export function HostelPhoto({
     );
   }
   return (
-    <div className={cn('relative overflow-hidden bg-subtle', className)}>
+    <div className={cn('bg-subtle relative overflow-hidden', className)}>
       <Image src={url} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
     </div>
   );

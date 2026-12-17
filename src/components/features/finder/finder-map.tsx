@@ -4,7 +4,7 @@ import 'leaflet/dist/leaflet.css';
 
 import { divIcon, latLngBounds } from 'leaflet';
 import { MapPinOff } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { MapContainer, Marker, Popup, TileLayer } from 'react-leaflet';
 
@@ -31,13 +31,14 @@ function escapeHtml(text: string): string {
  */
 export function FinderMap({ hostels }: { hostels: FinderCard[] }) {
   const t = useTranslations();
-  const locale = useLocale();
   const located = useMemo(() => hostels.filter((h) => h.location), [hostels]);
 
   const bounds = useMemo(
     () =>
       located.length
-        ? latLngBounds(located.map((h) => [h.location!.lat, h.location!.lng] as [number, number])).pad(0.2)
+        ? latLngBounds(
+            located.map((h) => [h.location!.lat, h.location!.lng] as [number, number]),
+          ).pad(0.2)
         : null,
     [located],
   );
@@ -47,7 +48,7 @@ export function FinderMap({ hostels }: { hostels: FinderCard[] }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-card)] border border-border shadow-card">
+    <div className="border-border shadow-card overflow-hidden rounded-[var(--radius-card)] border">
       <MapContainer
         bounds={bounds}
         maxZoom={17}
@@ -60,11 +61,11 @@ export function FinderMap({ hostels }: { hostels: FinderCard[] }) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         />
         {located.map((h) => {
-          const label = h.rent ? formatRent(h.rent.min, locale) : h.name;
+          const label = h.rent ? formatRent(h.rent.min) : h.name;
           const icon = divIcon({
             className: '',
             iconSize: undefined,
-            html: `<span class="ltr-nums inline-flex -translate-x-1/2 -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-white px-2.5 py-1 text-xs font-semibold text-white shadow-[0_4px_12px_rgb(15_23_42/0.25)] ${pinClass(h)}">${escapeHtml(label)}</span>`,
+            html: `<span class="inline-flex -translate-x-1/2 -translate-y-full items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-white px-2.5 py-1 text-xs font-semibold text-white shadow-[0_4px_12px_rgb(15_23_42/0.25)] ${pinClass(h)}">${escapeHtml(label)}</span>`,
           });
           return (
             <Marker
@@ -78,7 +79,7 @@ export function FinderMap({ hostels }: { hostels: FinderCard[] }) {
               <Popup>
                 <div className="min-w-44 space-y-1 font-sans">
                   <p className="text-sm font-semibold text-slate-900">{h.name}</p>
-                  <p className="text-xs text-slate-500">{localName(h.area, locale)}</p>
+                  <p className="text-xs text-slate-500">{localName(h.area)}</p>
                   <p className="text-xs font-medium text-green-700">
                     {t('hostel.freeCount', { count: h.seats.available })}
                   </p>

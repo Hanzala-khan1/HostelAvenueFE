@@ -37,7 +37,7 @@ export function Tabs<T extends string>({
       ref={listRef}
       role="tablist"
       aria-label={label}
-      className={cn('inline-flex rounded-[var(--radius-control)] bg-subtle p-1', className)}
+      className={cn('bg-subtle inline-flex rounded-[var(--radius-control)] p-1', className)}
     >
       {options.map((option, index) => {
         const selected = option.value === value;
@@ -50,19 +50,16 @@ export function Tabs<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             onKeyDown={(e) => {
-              const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
-              const next = rtl ? 'ArrowLeft' : 'ArrowRight';
-              const prev = rtl ? 'ArrowRight' : 'ArrowLeft';
-              if (e.key === next) focusAt(index + 1);
-              else if (e.key === prev) focusAt(index - 1);
+              if (e.key === 'ArrowRight') focusAt(index + 1);
+              else if (e.key === 'ArrowLeft') focusAt(index - 1);
               else if (e.key === 'Home') focusAt(0);
               else if (e.key === 'End') focusAt(options.length - 1);
               else return;
               e.preventDefault();
             }}
             className={cn(
-              'inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3.5 text-small font-medium transition-all duration-150',
-              selected ? 'bg-surface text-fg shadow-card' : 'text-muted hover:text-fg',
+              'text-small inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] px-3.5 font-medium transition-all duration-150',
+              selected ? 'bg-surface text-fg shadow-card ring-1 ring-black/5' : 'text-muted hover:text-fg',
             )}
           >
             {option.icon}
