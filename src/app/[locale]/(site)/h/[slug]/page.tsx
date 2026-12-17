@@ -22,6 +22,13 @@ import { formatRent, formatRentRange, localName } from '@/lib/utils/format';
 // (POST /api/revalidate after seat / profile changes — TECH_STACK §4).
 export const revalidate = 60;
 
+// No hostel is built ahead of time: each page renders on its first visit and is then cached
+// (ISR: 60 s, plus on-demand revalidation by tag via /api/revalidate). Without this, Next.js
+// renders the dynamic segment on every request.
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
+
 type Params = Promise<{ locale: Locale; slug: string }>;
 
 async function load(slug: string): Promise<PublicHostel | null> {

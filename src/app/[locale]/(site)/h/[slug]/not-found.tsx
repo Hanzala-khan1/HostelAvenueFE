@@ -1,3 +1,9 @@
+'use client';
+
+// Client Component on purpose: Next.js renders this boundary eagerly with every hostel page, and
+// as a Server Component its translations had no request locale, so next-intl fell back to
+// `headers()` and turned the whole route dynamic (no ISR). On the client it reads the locale from
+// the NextIntlClientProvider in the locale layout.
 import { SearchX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 

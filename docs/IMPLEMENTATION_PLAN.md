@@ -85,6 +85,7 @@ Browser ──► Next.js (RSC + ISR) ──server fetch (lib/api/server.ts)─�
 | D7  | `npm run build` rewrites `.next/` and breaks a running `next dev` on :3000. The user must restart it after builds | process                                 |
 | D8  | The public theme now differs from the dashboard app (which still uses Avenue Teal)                                | cross-app                               |
 | D9  | **No page is prerendered.** `getTranslations('meta')` in `generateMetadata` (locale layout + home) runs without a locale, and the `(site)` / `(auth)` layouts never call `setRequestLocale`, so next-intl reads request headers and every `/en/*` page renders on demand. ISR (`revalidate`) and `/api/revalidate` have no effect. Found during T5.3 | `[locale]/layout.tsx`, `(site)/page.tsx`, `(site)/layout.tsx`, `(auth)/layout.tsx` |
+| D10 | `/h/[slug]` HTML is not cached as a full page (always `no-store`), though its data fetch is cached by tag. Cause not yet found (see progress T5.5) | `(site)/h/[slug]/*` |
 
 ---
 
@@ -162,6 +163,7 @@ Status legend (used in `IMPLEMENTATION_PROGRESS.md`): `[ ]` pending · `[~]` in 
 | T5.2 | `npm run typecheck`                                                              | 0 errors                             |
 | T5.3 | `npm run build` (in an isolated copy, so the user's dev server isn't broken; D7) | Build succeeds; route table recorded |
 | T5.4 | Restore static + ISR rendering (D9): pass `locale` to `getTranslations` in `generateMetadata`; call `setRequestLocale` in the group layouts | `prerender-manifest.json` lists `/en`, `/en/privacy`, `/en/terms`, auth pages with the expected `revalidate`; `/en/hostels` stays dynamic; hostel pages are cached on demand |
+| T5.5 | Full-page ISR for `/h/[slug]` (D10) | `x-nextjs-cache: MISS` then `HIT` on repeated requests to a production build |
 
 ### Phase 6 — Documentation sync (depends on Phase 5)
 

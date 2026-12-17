@@ -60,7 +60,20 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 - [x] **T5.1** `npm run format` + `npm run lint`. _Verified:_ Prettier rewrote 20 files (formatting only); `eslint . --max-warnings 0` reports 0 problems; `prettier --check` is clean.
 - [x] **T5.2** `npm run typecheck`. _Verified:_ `tsc --noEmit` exit 0.
 - [x] **T5.3** `npm run build` (isolated copy `/tmp/ha-build`). _Verified:_ build succeeds; 105 kB shared JS; middleware 51.8 kB; largest route `/account` 193 kB first load. **But** `prerender-manifest.json` shows no `/en/*` page was prerendered, so I logged **D9** and added T5.4.
-- [~] **T5.4** Restore static + ISR rendering (D9). _(in progress)_
+- [x] **T5.4** Restore static + ISR rendering (D9). _Verified on a production build (`next start`, response headers):_
+  - Fixes:
+    - `generateMetadata` now passes `locale` to `getTranslations`
+    - the `(site)` / `(auth)` layouts call `setRequestLocale`
+    - the hostel `not-found.tsx` is a Client Component (as a Server Component it read `headers()` with every hostel page)
+    - the hostel route has `generateStaticParams() { return [] }` (on-demand)
+  - Results:
+    - Prerendered: `/en` (ISR 60 s: `x-nextjs-cache: HIT`, later `STALE`, i.e. background regeneration), `/en/privacy`, `/en/terms`, forgot, reset and the account shell (`HIT`).
+    - `/en/hostels` stays dynamic by design.
+    - `/login` and `/signup` stay dynamic on purpose: they read `?next=` on the server; light pages, no API calls.
+    - Hostel pages: the API data is cached per hostel under the tag `hostel:<slug>` (cache debug log shows the fetch-cache hit on the 2nd request).
+    - `/api/revalidate`: 401 with a wrong secret, `{"revalidated":1}` with the right one.
+  - Home `revalidate` aligned to 60 s (Next.js uses the shortest fetch revalidate on the page).
+- [~] **T5.5** Full-page (HTML) ISR cache for `/h/[slug]` (**D10**, open). Responses are still `Cache-Control: no-store` with no `x-nextjs-cache`, although `dynamic = 'error'` renders without complaint and the route is registered as on-demand ISR (`fallback: null`). Ruled out: next-intl header fallback (one source fixed), dynamic APIs, the locale middleware cookie (home / privacy set it too and are cached), streaming via `loading.tsx`. _Impact:_ the HTML renders per request; the data is still cached and tag-invalidated, so API load is unaffected. _Next step:_ reproduce in a minimal route (with and without the `[locale]` parent's `generateStaticParams`) or try Next's `dynamicParams` explicitly.
 
 ## Phase 6 — Documentation sync
 
