@@ -1,0 +1,6 @@
+.next
+node_modules
+src/lib/api/schema.d.ts
+public/sw.js
+public/swe-worker-*.js
+package-lock.json

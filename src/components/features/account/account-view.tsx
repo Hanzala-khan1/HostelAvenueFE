@@ -1,0 +1,137 @@
+'use client';
+
+import { BedDouble, Building2, ClipboardList, KeyRound, UserRound } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
+import { Alert } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useRequireStudent } from '@/hooks/use-require-student';
+import { Link } from '@/i18n/navigation';
+import { formatPhone } from '@/lib/utils/format';
+import { dashboardUrl } from '@/lib/utils/links';
+
+import { ChangePasswordCard } from './change-password-card';
+import { DeleteAccountCard } from './delete-account-card';
+
+export function AccountView() {
+  const t = useTranslations('account');
+  const tc = useTranslations('auth');
+  const { me, isPending, isStudent } = useRequireStudent();
+
+  if (isPending || !me) {
+    return (
+      <div className="space-y-4">
+        <Skeleton className="h-10 w-56" />
+        <Skeleton className="h-48" />
+        <Skeleton className="h-32" />
+      </div>
+    );
+  }
+
+  if (!isStudent) {
+    return (
+      <Alert>
+        {t('notStudent')}{' '}
+        <a href={dashboardUrl()} className="font-medium underline">
+          {t('openDashboard')}
+        </a>
+      </Alert>
+    );
+  }
+
+  const profile = me.studentProfile;
+  const occupation = profile
+    ? { STUDENT: tc('occStudent'), JOB: tc('occJob'), OTHER: tc('occOther') }[profile.occupation]
+    : null;
+
+  return (
+    <div className="space-y-6">
+      <header className="flex items-center gap-4">
+        <span className="grid size-14 place-items-center rounded-full bg-primary text-h3 text-on-primary">
+          {me.user.name.slice(0, 1).toUpperCase()}
+        </span>
+        <div className="min-w-0">
+          <h1 className="truncate text-h1">{me.user.name}</h1>
+          <p className="text-small text-muted">{t('subtitle')}</p>
+        </div>
+      </header>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardTitle className="flex items-center gap-2">
+            <UserRound aria-hidden className="size-5 text-primary-text" />
+            {t('profile')}
+          </CardTitle>
+          <dl className="divide-y divide-border text-small">
+            <Row label={t('phone')} value={<span className="ltr-nums">{formatPhone(me.user.phone)}</span>} />
+            <Row label={t('email')} value={me.user.email ? <span className="ltr-nums">{me.user.email}</span> : '—'} />
+            {profile && (
+              <>
+                <Row label={t('gender')} value={profile.gender === 'MALE' ? tc('male') : tc('female')} />
+                <Row label={t('occupation')} value={occupation} />
+                {profile.occupation === 'OTHER' ? (
+                  <Row label={t('occupationNote')} value={profile.occupationNote ?? '—'} />
+                ) : (
+                  <Row
+                    label={t('organization')}
+                    value={
+                      <>
+                        {profile.organizationName ?? '—'}
+                        {profile.organizationLocation && (
+                          <span className="block text-xs text-muted">{profile.organizationLocation}</span>
+                        )}
+                      </>
+                    }
+                  />
+                )}
+              </>
+            )}
+          </dl>
+          <p className="mt-4 text-xs text-muted">{t('profileEditSoon')}</p>
+        </Card>
+
+        <Card>
+          <CardTitle className="flex items-center gap-2">
+            <Building2 aria-hidden className="size-5 text-primary-text" />
+            {t('myHostel')}
+          </CardTitle>
+          <div className="flex items-start gap-3 rounded-[var(--radius-control)] bg-subtle p-4">
+            <BedDouble aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" />
+            <p className="text-small text-muted">{t('myHostelEmpty')}</p>
+          </div>
+          <Button asChild variant="soft" className="mt-4">
+            <Link href="/hostels">{t('findHostel')}</Link>
+          </Button>
+        </Card>
+      </div>
+
+      <Card>
+        <CardTitle className="flex items-center gap-2">
+          <ClipboardList aria-hidden className="size-5 text-primary-text" />
+          {t('myRequests')}
+          <Badge tone="accent" className="ms-1">
+            {t('comingSoon')}
+          </Badge>
+        </CardTitle>
+        <p className="text-small text-muted">{t('myRequestsEmpty')}</p>
+      </Card>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <ChangePasswordCard icon={<KeyRound aria-hidden className="size-5 text-primary-text" />} />
+        <DeleteAccountCard />
+      </div>
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex justify-between gap-4 py-3">
+      <dt className="text-muted">{label}</dt>
+      <dd className="min-w-0 text-end font-medium break-words">{value}</dd>
+    </div>
+  );
+}

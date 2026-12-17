@@ -1,0 +1,293 @@
+import { ExternalLink, MapPin, StickyNote } from 'lucide-react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+
+import { AvailabilityTable } from '@/components/features/hostel/availability-table';
+import { FreshnessLabel, GenderBadge, VerifiedBadge } from '@/components/features/hostel/badges';
+import { ContactOwner } from '@/components/features/hostel/contact-owner';
+import { FacilityIcon } from '@/components/features/hostel/facility-icon';
+import { PhotoGallery } from '@/components/features/hostel/photo-gallery';
+import { RoomsExplorer } from '@/components/features/hostel/rooms-explorer';
+import { ShareButton } from '@/components/features/hostel/share-button';
+import { publicEnv } from '@/config/env';
+import type { Locale } from '@/i18n/routing';
+import { getPublicHostel } from '@/lib/api/endpoints/public';
+import { isApiError } from '@/lib/api/errors';
+import type { PublicHostel } from '@/lib/api/types';
+import { formatRent, formatRentRange, localName } from '@/lib/utils/format';
+
+// ISR: rendered on first visit, cached, refreshed every 60 s and on demand by the API
+// (POST /api/revalidate after seat / profile changes — TECH_STACK §4).
+export const revalidate = 60;
+
+type Params = Promise<{ locale: Locale; slug: string }>;
+
+async function load(slug: string): Promise<PublicHostel | null> {
+  try {
+    return await getPublicHostel(slug);
+  } catch (error) {
+    if (isApiError(error) && error.status === 404) return null;
+    throw error;
+  }
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const hostel = await load(slug);
+  const t = await getTranslations({ locale, namespace: 'hostel' });
+  if (!hostel) return { title: t('notListedTitle'), robots: { index: false } };
+
+  const area = localName(hostel.area, locale);
+  const city = localName(hostel.city, locale);
+  const description = t('metaDescription', {
+    name: hostel.name,
+    area,
+    city,
+    available: hostel.seats.available,
+    rent: hostel.rent ? formatRent(hostel.rent.min, locale) : '—',
+  });
+  const cover = hostel.photos[0];
+  return {
+    title: `${hostel.name} — ${area}, ${city}`,
+    description,
+    alternates: {
+      canonical: `/${locale}/h/${slug}`,
+      languages: { ur: `/ur/h/${slug}`, en: `/en/h/${slug}`, 'x-default': `/ur/h/${slug}` },
+    },
+    openGraph: {
+      type: 'website',
+      title: hostel.name,
+      description,
+      url: `/${locale}/h/${slug}`,
+      images: cover ? [{ url: cover.url, width: cover.width, height: cover.height }] : undefined,
+    },
+    twitter: { card: cover ? 'summary_large_image' : 'summary' },
+  };
+}
+
+export default async function HostelPage({ params }: { params: Params }) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const hostel = await load(slug);
+  if (!hostel) notFound();
+
+  const t = await getTranslations('hostel');
+  const tc = await getTranslations('common');
+  const area = localName(hostel.area, locale);
+  const city = localName(hostel.city, locale);
+  const mapsUrl = hostel.location
+    ? `https://www.google.com/maps/search/?api=1&query=${hostel.location.lat},${hostel.location.lng}`
+    : null;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Hostel',
+    name: hostel.name,
+    url: `${publicEnv.siteUrl}/${locale}/h/${slug}`,
+    description: hostel.description ?? undefined,
+    image: hostel.photos.map((p) => p.url),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: hostel.address,
+      addressLocality: hostel.city.nameEn,
+      addressRegion: hostel.area.nameEn,
+      addressCountry: 'PK',
+    },
+    geo: hostel.location
+      ? { '@type': 'GeoCoordinates', latitude: hostel.location.lat, longitude: hostel.location.lng }
+      : undefined,
+    amenityFeature: hostel.facilities.map((f) => ({
+      '@type': 'LocationFeatureSpecification',
+      name: f.nameEn,
+      value: true,
+    })),
+    priceRange: hostel.rent ? `PKR ${hostel.rent.min}–${hostel.rent.max} / month` : undefined,
+  };
+
+  return (
+    <div data-sticky-bar className="mx-auto max-w-6xl px-4 pt-4 pb-28 sm:px-6 sm:pt-8 lg:pb-16">
+      <script
+        type="application/ld+json"
+        // JSON-LD for search engines (FR-60 SEO). Escape "<" so content can't close the tag.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+
+      <PhotoGallery photos={hostel.photos} name={hostel.name} />
+
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
+        <div className="min-w-0 space-y-10">
+          {/* Title block */}
+          <header className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <GenderBadge type={hostel.genderType} />
+              {hostel.verified && <VerifiedBadge />}
+              <FreshnessLabel
+                updatedAt={hostel.availabilityUpdatedAt}
+                freshness={hostel.freshness}
+              />
+            </div>
+            <h1 className="text-h1">{hostel.name}</h1>
+            <p className="flex items-start gap-1.5 text-muted">
+              <MapPin aria-hidden className="mt-1 size-4 shrink-0" />
+              <span>
+                {area}, {city}
+                <span className="block text-small">{hostel.address}</span>
+              </span>
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <ShareButton url={hostel.shareUrl} title={hostel.name} />
+              {mapsUrl && (
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] px-3 text-small font-medium text-primary-text hover:bg-primary-soft"
+                >
+                  <ExternalLink aria-hidden className="size-4" />
+                  {t('openMap')}
+                </a>
+              )}
+            </div>
+            {/* Seat summary */}
+            <dl className="grid grid-cols-3 gap-2 pt-2">
+              <Stat label={t('statFree')} value={hostel.seats.available} tone="available" />
+              <Stat label={t('statNext')} value={hostel.seats.nextMonth} tone="next" />
+              <Stat label={t('statTotal')} value={hostel.seats.total} />
+            </dl>
+          </header>
+
+          {hostel.description && (
+            <section aria-labelledby="about">
+              <h2 id="about" className="mb-3 text-h2">
+                {t('aboutTitle')}
+              </h2>
+              <p className="whitespace-pre-line text-fg/90">{hostel.description}</p>
+            </section>
+          )}
+
+          <section aria-labelledby="availability">
+            <h2 id="availability" className="mb-1 text-h2">
+              {t('availabilityTitle')}
+            </h2>
+            <p className="mb-4 text-small text-muted">{t('availabilityHint')}</p>
+            <AvailabilityTable types={hostel.byRoomType} />
+          </section>
+
+          {(hostel.facilities.length > 0 || hostel.notesForStudents) && (
+            <section aria-labelledby="facilities">
+              <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 id="facilities" className="text-h2">
+                  {t('facilitiesTitle')}
+                </h2>
+                <span className="text-small font-medium text-seat-available-fg">
+                  {t('includedInRent')}
+                </span>
+              </div>
+              {hostel.facilities.length > 0 && (
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {hostel.facilities.map((f) => (
+                    <li
+                      key={f.code}
+                      className="flex items-center gap-2.5 rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2.5 text-small"
+                    >
+                      <span className="grid size-8 shrink-0 place-items-center rounded-[8px] bg-primary-soft text-primary-text">
+                        <FacilityIcon icon={f.icon} className="size-4" />
+                      </span>
+                      {localName(f, locale)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {hostel.notesForStudents && (
+                <div className="mt-4 rounded-[var(--radius-card)] border border-accent/30 bg-accent-soft/60 p-4">
+                  <h3 className="mb-1.5 flex items-center gap-2 text-h4">
+                    <StickyNote aria-hidden className="size-4 text-accent-hover" />
+                    {t('notesTitle')}
+                  </h3>
+                  <p className="whitespace-pre-line text-small text-fg/90">
+                    {hostel.notesForStudents}
+                  </p>
+                </div>
+              )}
+            </section>
+          )}
+
+          <section aria-labelledby="rooms">
+            <h2 id="rooms" className="mb-1 text-h2">
+              {t('roomsTitle')}
+            </h2>
+            <p className="mb-4 text-small text-muted">{t('roomsHint')}</p>
+            <RoomsExplorer rooms={hostel.rooms} slug={slug} genderType={hostel.genderType} />
+          </section>
+        </div>
+
+        {/* Contact — sticky sidebar on desktop */}
+        <aside id="contact" className="scroll-mt-24 lg:relative">
+          <div className="rounded-[var(--radius-card)] border border-border bg-surface p-5 shadow-raised lg:sticky lg:top-24">
+            {hostel.rent && (
+              <p className="mb-4">
+                <span className="text-small text-muted">{t('rentRange')}</span>
+                <span className="ltr-nums block text-h2">
+                  {formatRentRange(hostel.rent.min, hostel.rent.max, locale)}
+                </span>
+                <span className="text-xs text-muted">{tc('perSeat')}</span>
+              </p>
+            )}
+            <h2 className="mb-3 text-h4">{t('contactTitle')}</h2>
+            <ContactOwner slug={slug} hasWhatsapp={hostel.hasWhatsapp} />
+          </div>
+        </aside>
+      </div>
+
+      {/* Mobile sticky bar */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            {hostel.rent ? (
+              <p className="ltr-nums truncate font-semibold">
+                {formatRentRange(hostel.rent.min, hostel.rent.max, locale)}
+              </p>
+            ) : null}
+            <p className="truncate text-xs text-seat-available-fg">
+              {t('freeCount', { count: hostel.seats.available })}
+            </p>
+          </div>
+          <a
+            href="#contact"
+            className="inline-flex h-11 shrink-0 items-center rounded-[var(--radius-control)] bg-primary px-5 font-medium text-on-primary shadow-card"
+          >
+            {t('contactTitle')}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: number;
+  tone?: 'available' | 'next';
+}) {
+  return (
+    <div className="rounded-[var(--radius-control)] border border-border bg-surface px-3 py-2.5">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd
+        className={
+          tone === 'available'
+            ? 'ltr-nums text-h3 text-seat-available-fg'
+            : tone === 'next'
+              ? 'ltr-nums text-h3 text-seat-next-fg'
+              : 'ltr-nums text-h3'
+        }
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}
