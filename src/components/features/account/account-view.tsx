@@ -49,12 +49,16 @@ export function AccountView() {
 
   return (
     <div className="space-y-6">
-      <header className="flex items-center gap-4">
-        <span className="grid size-14 place-items-center rounded-full bg-night font-display text-h2 text-accent ring-4 ring-accent/20">
+      <header className="border-border flex items-center gap-5 border-b pb-8">
+        <span className="bg-night font-display text-accent ring-accent/30 grid size-16 shrink-0 place-items-center rounded-full text-[1.75rem] ring-1 ring-offset-4 ring-offset-[var(--bg)]">
           {me.user.name.slice(0, 1).toUpperCase()}
         </span>
         <div className="min-w-0">
-          <h1 className="text-h1 truncate">{me.user.name}</h1>
+          <p className="text-eyebrow text-accent-text flex items-center gap-3">
+            <span aria-hidden className="gold-rule" />
+            {t('title')}
+          </p>
+          <h1 className="text-h1 text-heading mt-2 truncate">{me.user.name}</h1>
           <p className="text-small text-muted">{t('subtitle')}</p>
         </div>
       </header>

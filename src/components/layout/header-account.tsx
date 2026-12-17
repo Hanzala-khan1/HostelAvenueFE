@@ -10,6 +10,7 @@ import { useToast } from '@/components/ui/toast';
 import { useLogout } from '@/hooks/use-auth';
 import { useMe } from '@/hooks/use-me';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
+import { formatPhone } from '@/lib/utils/format';
 import { dashboardUrl } from '@/lib/utils/links';
 
 export function HeaderAccount() {
@@ -54,7 +55,7 @@ export function HeaderAccount() {
     >
       <div className="border-border border-b px-3 pt-1.5 pb-2.5">
         <p className="text-small truncate font-semibold">{me.user.name}</p>
-        <p className="text-muted truncate text-xs">{me.user.phone}</p>
+        <p className="text-muted ltr-nums truncate text-xs">{formatPhone(me.user.phone)}</p>
       </div>
       <div className="pt-1.5">
         {me.user.role === 'STUDENT' ? (

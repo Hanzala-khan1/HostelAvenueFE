@@ -19,9 +19,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     { Icon: Sparkles, text: t('point3') },
   ];
   return (
-    <div className="bg-bg grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="bg-bg grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-1">
       {/* Brand panel */}
-      <aside className="bg-night text-night-fg relative overflow-hidden lg:sticky lg:top-0 lg:h-dvh">
+      <aside className="bg-night text-night-fg relative min-h-56 overflow-hidden lg:sticky lg:top-0 lg:h-dvh lg:min-h-0">
         <Image
           src={authRoom}
           alt=""
@@ -64,7 +64,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </aside>
 
       {/* Form */}
-      <div className="relative -mt-16 flex justify-center px-4 pb-12 lg:mt-0 lg:items-center lg:px-10 lg:py-16">
+      <div className="relative -mt-16 flex items-start justify-center px-4 pb-12 lg:mt-0 lg:items-center lg:px-10 lg:py-16">
         <main
           id="main"
           className="border-border bg-surface shadow-raised w-full max-w-md rounded-[var(--radius-card)] border p-6 motion-safe:animate-[rise_500ms_ease-out] sm:p-9 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"

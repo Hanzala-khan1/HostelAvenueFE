@@ -243,17 +243,15 @@ export default async function HostelPage({ params }: { params: Params }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="min-w-0">
             {hostel.rent ? (
-              <p className="truncate">
-                <span className="text-muted text-[0.625rem] font-semibold tracking-[0.2em] uppercase">
-                  {t('from')}
-                </span>{' '}
-                <span className="font-display text-heading ltr-nums text-[1.375rem] leading-none font-medium">
-                  {formatRent(hostel.rent.min)}
-                </span>
+              <p className="font-display text-heading ltr-nums truncate text-[1.375rem] leading-tight font-medium">
+                {formatRent(hostel.rent.min)}
               </p>
             ) : null}
-            <p className="text-seat-available-fg truncate text-xs">
-              {t('freeCount', { count: hostel.seats.available })}
+            <p className="truncate text-xs">
+              {hostel.rent && <span className="text-muted">{t('from')} · </span>}
+              <span className="text-seat-available-fg">
+                {t('freeCount', { count: hostel.seats.available })}
+              </span>
             </p>
           </div>
           <a

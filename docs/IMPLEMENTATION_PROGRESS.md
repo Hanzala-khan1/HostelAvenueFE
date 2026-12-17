@@ -23,11 +23,22 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 - [x] **T3.1** Landing page. _Verified:_ desktop + 390 px, `scrollWidth` 1440 / 390 (no overflow), live featured hostels and cities from the API, duplicate photo removed. With the API stopped, `/` still returns 200 and the featured section hides (page 11.7k → 7k px tall).
 - [x] **T3.2** Hostel card. _Verified:_ in the home featured row and the finder list at 390 + 1440 px; full-card link; skeleton aspect matches.
 - [x] **T3.3** Finder page. _Verified:_ editorial header + sticky filter offset (390 + 1440 px), filter sheet, map tab with price pins (1440 px), empty state (`?rentMax=1000`, 390 px), error state (API stopped). Skeleton aligned to the new header width; grid gap 6. _Not exercisable:_ load more (3 hostels < page size 20; code unchanged since W5).
-- [~] **T3.4** Hostel page. _(in progress)_ Heading done. Open: **D3** dev-overlay "1 issue", **D4** room-type cell wraps at 390 px, sticky contact bar styling, gallery, seat sheet.
-- [~] **T3.5** Auth pages. Photo split layout + serif titles; signup verified at 390 px. Still to verify: login / forgot / reset at 390 + 1440 px, error display.
-- [ ] **T3.6** Account page (needs a student session).
-- [~] **T3.7** Legal pages. Code done; not yet viewed.
-- [ ] **T3.8** System states (404, error, loading, toast, dialog).
+- [x] **T3.4** Hostel page. _Verified:_
+  - **D3 fixed.** The hydration mismatch came from `ContactOwner`: the server renders the "pending" skeleton, but `/me` could settle before that subtree hydrated. `useMe` now reports pending until hydration ends (`useSyncExternalStore`), which fixes every consumer. No console exceptions on `/h/…`, `/` or `/hostels`.
+  - **D4 fixed.** The seater label no longer breaks; the AC badge sits below it on phones; rent ranges can wrap at the dash.
+  - **New bug found and fixed.** The page grid had no explicit mobile column, so the main column grew to 387 px at a 360 px viewport. Added `grid-cols-1`; `scrollWidth` is now 360.
+  - **Seat tiles.** Clickable (free) tiles were narrower than taken ones (`w-full` added).
+  - **Sticky contact bar.** Now "Rs 12,000 / from · 5 free seats" plus the shared button style; it no longer truncates at 360 px.
+  - **Seat sheet.** Opens as a bottom sheet with a serif title (390 px).
+- [x] **T3.5** Auth pages. _Verified:_ login (1440 + 390 px), signup / forgot / reset (390 px). Wrong credentials show the translated API error ("Wrong phone number or password."); an empty signup submit shows per-field validation. Fixed: the mobile photo band height varied per page (grid row stretch → `grid-rows-[auto_1fr]`, `min-h-56`), and the card stretched to the screen bottom (`items-start`).
+- [x] **T3.6** Account page. _Verified with a real student session_ (demo student `0300 7770001` created through the signup UI against the local API). Signup redirects to `/hostels?gender=BOYS`. The account page shows correctly at 1440 + 390 px. The header menu works both over the hero (clear mode) and on solid pages. Contact reveal on `/h/…` returns call + WhatsApp. Polish: account header eyebrow, badges always in Inter (one had inherited the serif), menu phone formatted via `formatPhone`.
+- [x] **T3.7** Legal pages. _Verified:_ privacy (390 px) and terms (1440 px): eyebrow, serif title, gold italic section numbers, readable measure (max-w-3xl).
+- [x] **T3.8** System states. _Verified:_
+  - **404.** App-level 404 (390 px) and hostel "not listed" (1440 px).
+  - **Toast.** "You are logged out." appears after a real logout from the header menu, which redirects to `/`.
+  - **Dialog / sheet.** Checked in T2.3 / T3.4.
+  - **Error boundary.** With the API stopped, an uncached hostel page shows "Something went wrong". _Fixed:_ the only boundary was at locale level and dropped the header and footer, so I added `(site)/error.tsx`, sharing a new `ErrorView` with the locale boundary.
+  - **Loading skeletons.** Reviewed in code only (too brief to capture); their widths match their pages (finder `max-w-7xl`, hostel `max-w-6xl`).
 
 ## Phase 4 — Responsive, accessibility & motion QA
 
@@ -80,4 +91,6 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 | 2026-12-18 | T2.2       | Section titles size                      | ❌ → fixed (`extendTailwindMerge`) → ✅                       |
 | 2026-12-18 | T2.4       | Mobile header                            | ❌ "For hostel owners" visible → fixed with `cn()` → ✅      |
 | 2026-12-18 | T3.1       | API stopped: `/`, `/hostels`, `/h/…`      | ✅ 200 everywhere; featured hidden; finder shows "could not load"; hostel page served from ISR cache |
-| 2026-12-18 | T3.4       | `/h/margalla…` at 390 px                 | ⚠️ dev overlay "1 issue" (D3), table wrap (D4), still open   |
+| 2026-12-18 | T3.4       | `/h/margalla…` at 390 px                 | ⚠️ dev overlay "1 issue" (D3), table wrap (D4)               |
+| 2026-12-18 | T3.4       | DevTools console on `/h/…`, `/`, `/hostels` | ✅ no exceptions after the `useMe` hydration guard (only the expected guest 401s on `/me` + refresh) |
+| 2026-12-18 | T3.4       | `/h/…` at 360 px                          | ❌ scrollWidth 387 → `grid-cols-1` → ✅ 360                    |
