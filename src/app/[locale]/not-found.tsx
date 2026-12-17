@@ -14,6 +14,7 @@ export default function NotFound() {
       <SiteHeader />
       <main id="main" className="mx-auto w-full max-w-2xl flex-1 px-4 py-16">
         <EmptyState
+          titleAs="h1"
           icon={Compass}
           title={t('title')}
           text={t('text')}

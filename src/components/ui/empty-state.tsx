@@ -8,12 +8,15 @@ export function EmptyState({
   text,
   action,
   className,
+  titleAs: Title = 'h2',
 }: {
   icon: LucideIcon;
   title: string;
   text?: React.ReactNode;
   action?: React.ReactNode;
   className?: string;
+  /** `h1` when the empty state is the whole page (404s), so every page has one `h1`. */
+  titleAs?: 'h1' | 'h2';
 }) {
   return (
     <div
@@ -25,7 +28,7 @@ export function EmptyState({
       <span className="bg-accent-soft text-accent-text ring-accent-soft/40 mb-4 grid size-14 place-items-center rounded-full ring-8">
         <Icon aria-hidden className="size-6" />
       </span>
-      <h2 className="text-h2 text-fg">{title}</h2>
+      <Title className="text-h2 text-heading">{title}</Title>
       {text && <p className="text-muted mt-2 max-w-md">{text}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>

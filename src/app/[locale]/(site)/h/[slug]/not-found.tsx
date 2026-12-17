@@ -17,6 +17,7 @@ export default function HostelNotListed() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-16">
       <EmptyState
+        titleAs="h1"
         icon={SearchX}
         title={t('notListedTitle')}
         text={t('notListedText')}

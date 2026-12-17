@@ -55,6 +55,8 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
   - **Reduced motion:** all 14 `.reveal` sections are at opacity 1 and the hero animation is neutralised.
 - [x] **T4.4** Browser console. _Verified:_ 12 routes as a guest and 5 as a logged-in student show **no** exceptions, errors or warnings. The only network log lines are the expected guest `401`s on `/me` + one refresh attempt (session probe by design). Fixed the Next.js `scroll-behavior: smooth` warning (`data-scroll-behavior="smooth"` on `<html>`). Also re-verified: login with `?next=/account` lands on `/account`.
 
+- [x] **T4.3a** (follow-up found during the T5.4 regression pass) 404 pages had no `h1`. `EmptyState` now takes `titleAs`, and both not-found pages use `h1`. _Verified:_ `/nope` → h1 "Page not found", `/h/no-such-hostel-xyz` → h1 "This hostel isn't listed".
+
 ## Phase 5 — Quality gates
 
 - [x] **T5.1** `npm run format` + `npm run lint`. _Verified:_ Prettier rewrote 20 files (formatting only); `eslint . --max-warnings 0` reports 0 problems; `prettier --check` is clean.
@@ -77,10 +79,10 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 
 ## Phase 6 — Documentation sync
 
-- [ ] **T6.1** `CLAUDE.md` (English-only, Avenue Luxe)
-- [ ] **T6.2** `FRONTEND_PLAN.md` statuses + log
-- [ ] **T6.3** `API_GAPS.md` review
-- [ ] **T6.4** Final review + summary
+- [x] **T6.1** `CLAUDE.md`. _Verified:_ the stack, layout, i18n rule (en-only + `setRequestLocale` / metadata-locale / client not-found lessons from D9), the §5 design system (Avenue Luxe palette, fonts, shape, imagery, motion, focus/contrast rules) and the DoD (light + dark, progress file) are all rewritten. `grep` finds Urdu/Teal only in intentional mentions ("added later", "dashboard still uses Avenue Teal").
+- [x] **T6.2** `FRONTEND_PLAN.md`. _Verified:_ statuses match the code: W1–W5 ✅ (W2: live prices ⛔ G9; W4: D10 open), W6 / W7 🔄 (blocked parts), W8–W10 ⛔. Old theme, Urdu and RTL references removed; progress log filled.
+- [x] **T6.3** `API_GAPS.md` review. _Verified:_ G1–G10 still accurate; nothing found in this pass is an API gap (D9 / D10 are frontend; the empty university list in the local DB is seed data, not an endpoint problem).
+- [x] **T6.4** Final review. _Verified on the final code:_ `npm run lint` clean, `npm run typecheck` 0 errors, production build OK (isolated copy; 105 kB shared JS). Preview server, temporary API and headless Chrome stopped. Open items carried forward: **T5.5 / D10** and Phase 7 (API-blocked).
 
 ## Phase 7 — Blocked on the API
 
@@ -94,6 +96,8 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 ---
 
 ## Decisions log
+
+_Docs index:_ `docs/README.md` (added 2026-12-18 at the user's request) explains every document and the status workflow.
 
 | Date       | Decision                                                                                                                                                              |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
