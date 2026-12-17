@@ -52,7 +52,7 @@ export function SeatTile({
     </>
   );
   const classes = cn(
-    'flex min-h-[4.5rem] flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] border px-1.5 py-2 text-center',
+    'flex min-h-[4.5rem] w-full flex-col items-center justify-center gap-0.5 rounded-[var(--radius-control)] border px-1.5 py-2 text-center',
     seatTone[status],
   );
 

@@ -10,6 +10,7 @@ import { FacilityIcon } from '@/components/features/hostel/facility-icon';
 import { PhotoGallery } from '@/components/features/hostel/photo-gallery';
 import { RoomsExplorer } from '@/components/features/hostel/rooms-explorer';
 import { ShareButton } from '@/components/features/hostel/share-button';
+import { buttonClasses } from '@/components/ui/button';
 import { publicEnv } from '@/config/env';
 import type { Locale } from '@/i18n/routing';
 import { getPublicHostel } from '@/lib/api/endpoints/public';
@@ -242,8 +243,13 @@ export default async function HostelPage({ params }: { params: Params }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
           <div className="min-w-0">
             {hostel.rent ? (
-              <p className="truncate font-semibold">
-                {formatRentRange(hostel.rent.min, hostel.rent.max)}
+              <p className="truncate">
+                <span className="text-muted text-[0.625rem] font-semibold tracking-[0.2em] uppercase">
+                  {t('from')}
+                </span>{' '}
+                <span className="font-display text-heading ltr-nums text-[1.375rem] leading-none font-medium">
+                  {formatRent(hostel.rent.min)}
+                </span>
               </p>
             ) : null}
             <p className="text-seat-available-fg truncate text-xs">
@@ -252,7 +258,7 @@ export default async function HostelPage({ params }: { params: Params }) {
           </div>
           <a
             href="#contact"
-            className="bg-primary text-on-primary shadow-card inline-flex h-11 shrink-0 items-center rounded-[var(--radius-control)] px-5 font-medium"
+            className={buttonClasses({ size: 'md', className: 'px-5' })}
           >
             {t('contactTitle')}
           </a>
