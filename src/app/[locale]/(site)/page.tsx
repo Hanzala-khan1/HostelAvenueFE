@@ -33,13 +33,15 @@ import type { City, FacilityOption, FinderCard } from '@/lib/api/types';
 import { localName } from '@/lib/utils/format';
 import { dashboardUrl, supportWhatsappUrl } from '@/lib/utils/links';
 
-// Landing page (FR-94). Cities, facilities and featured hostels refresh in the background.
-export const revalidate = 600;
+// Landing page (FR-94), ISR. Next.js uses the shortest revalidate of the page's fetches, and the
+// featured-hostels query (finder) revalidates every 60 s, so the page does too.
+export const revalidate = 60;
 
 type Props = { params: Promise<{ locale: Locale }> };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('meta');
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
   return {
     title: { absolute: `${t('siteName')} — ${t('tagline')}` },
     alternates: { canonical: '/' },
@@ -474,7 +476,11 @@ export default async function HomePage({ params }: Props) {
                     className={i === 0 ? 'bg-night text-night-fg p-4' : 'bg-surface p-4'}
                   >
                     <p className="font-display text-xl font-medium">{tier.name}</p>
-                    <p className={i === 0 ? 'text-accent mt-0.5 text-xs' : 'text-muted mt-0.5 text-xs'}>
+                    <p
+                      className={
+                        i === 0 ? 'text-accent mt-0.5 text-xs' : 'text-muted mt-0.5 text-xs'
+                      }
+                    >
                       {tier.seats}
                     </p>
                   </li>

@@ -13,10 +13,13 @@ export function PhotoGallery({ photos, name }: { photos: PublicHostel['photos'];
   const t = useTranslations('hostel');
   if (photos.length === 0) {
     return (
-      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-border bg-gradient-to-br from-subtle via-bg to-accent-soft sm:h-44">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(201_161_91/0.18)_1px,transparent_0)] [background-size:18px_18px]" />
-        <p className="relative inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-small text-muted shadow-card ring-1 ring-black/5">
-          <Images aria-hidden className="size-4 text-accent-text" />
+      <div className="border-border from-subtle via-bg to-accent-soft relative flex h-36 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border bg-gradient-to-br sm:h-44">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(201_161_91/0.18)_1px,transparent_0)] [background-size:18px_18px]"
+        />
+        <p className="bg-surface/90 text-small text-muted shadow-card relative inline-flex items-center gap-2 rounded-full px-4 py-2 ring-1 ring-black/5">
+          <Images aria-hidden className="text-accent-text size-4" />
           {t('noPhotos')}
         </p>
       </div>

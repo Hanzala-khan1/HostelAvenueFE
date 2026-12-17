@@ -189,7 +189,7 @@ export default async function HostelPage({ params }: { params: Params }) {
                       key={f.code}
                       className="border-border bg-surface text-small flex items-center gap-2.5 rounded-[var(--radius-control)] border px-3 py-2.5"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)] bg-night text-accent">
+                      <span className="bg-night text-accent grid size-9 shrink-0 place-items-center rounded-[var(--radius-control)]">
                         <FacilityIcon icon={f.icon} className="size-4" />
                       </span>
                       {localName(f)}
@@ -254,10 +254,7 @@ export default async function HostelPage({ params }: { params: Params }) {
               </span>
             </p>
           </div>
-          <a
-            href="#contact"
-            className={buttonClasses({ size: 'md', className: 'px-5' })}
-          >
+          <a href="#contact" className={buttonClasses({ size: 'md', className: 'px-5' })}>
             {t('contactTitle')}
           </a>
         </div>

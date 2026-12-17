@@ -42,16 +42,25 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 
 ## Phase 4 — Responsive, accessibility & motion QA
 
-- [ ] **T4.1** 360 px sweep of every route.
-- [ ] **T4.2** Dark-mode sweep.
-- [ ] **T4.3** Accessibility (contrast, focus, alt, headings, reduced motion).
-- [ ] **T4.4** Browser console clean on every route.
+- [x] **T4.1** 360 px sweep. _Verified:_ `scrollWidth == 360` on all 14 routes (`/`, `/hostels`, `/hostels?city=rawalpindi`, 3 hostel pages, login, signup, forgot, reset, privacy, terms, `/account` → login redirect for guests, 404). Home hero and signup reviewed visually at 360 px.
+- [x] **T4.2** Dark-mode sweep. _Verified_ (`prefers-color-scheme: dark`): home, finder, hostel page (1440 px), login (390 px). Tokens swap correctly, gold CTAs read on dark, seat tiles stay legible, no navy-on-navy text.
+- [x] **T4.3** Accessibility. _Verified:_
+  - **Contrast** calculated for 18 colour pairs. Fixed three failures:
+    - free-seat text 4.42 → `#147A3B` 4.77:1
+    - gold focus ring 2.16:1 → two-tone navy ring + ivory gap 15.9:1, visible on ivory **and** navy
+    - input borders 1.65:1 → new `border-control` token `#958A74` (3.4:1); input focus is now a navy border instead of gold
+  - **Keyboard:** real Tab presses over DevTools reach the skip link → logo → hero CTAs → search fields in a logical order, with the ring visible over the photo. Hero search selects now show an inset 2px focus outline (they had only a 1.1:1 tint).
+  - **Headings:** `/hostels` was h1→h3, so the results count is now an `h2`. On auth pages a decorative brand `h2` came before the `h1`, so it is now a `<p>`.
+  - **Images and labels:** all images have `alt`; every signup field has a label.
+  - **Reduced motion:** all 14 `.reveal` sections are at opacity 1 and the hero animation is neutralised.
+- [x] **T4.4** Browser console. _Verified:_ 12 routes as a guest and 5 as a logged-in student show **no** exceptions, errors or warnings. The only network log lines are the expected guest `401`s on `/me` + one refresh attempt (session probe by design). Fixed the Next.js `scroll-behavior: smooth` warning (`data-scroll-behavior="smooth"` on `<html>`). Also re-verified: login with `?next=/account` lands on `/account`.
 
 ## Phase 5 — Quality gates
 
-- [ ] **T5.1** `npm run format` + `npm run lint`
-- [ ] **T5.2** `npm run typecheck`
-- [ ] **T5.3** `npm run build` (isolated copy)
+- [x] **T5.1** `npm run format` + `npm run lint`. _Verified:_ Prettier rewrote 20 files (formatting only); `eslint . --max-warnings 0` reports 0 problems; `prettier --check` is clean.
+- [x] **T5.2** `npm run typecheck`. _Verified:_ `tsc --noEmit` exit 0.
+- [x] **T5.3** `npm run build` (isolated copy `/tmp/ha-build`). _Verified:_ build succeeds; 105 kB shared JS; middleware 51.8 kB; largest route `/account` 193 kB first load. **But** `prerender-manifest.json` shows no `/en/*` page was prerendered, so I logged **D9** and added T5.4.
+- [~] **T5.4** Restore static + ISR rendering (D9). _(in progress)_
 
 ## Phase 6 — Documentation sync
 
@@ -73,24 +82,24 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 
 ## Decisions log
 
-| Date       | Decision                                                                                                                                                                                                 |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-18 | English only for now; next-intl kept with a single `en` locale (user request).                                                                                                                            |
-| 2026-12-18 | "Midnight & Champagne" replaced by **Avenue Luxe** (user's luxury-hotel brief + palette). Cormorant Garamond + Inter.                                                                                     |
-| 2026-12-18 | Hotel-only features (date booking, spa, dining, testimonials, about/gallery/offers pages) **not built**: no API or content behind them; they would be fake (plan §2).                                    |
-| 2026-12-18 | Scroll reveals use CSS `animation-timeline: view()` inside `@supports`, so there is no JS cost and content still shows where unsupported.                                                                 |
-| 2026-12-18 | Photos are static imports from `src/assets/photos` (blur placeholder, no remote host config).                                                                                                             |
-| 2026-12-18 | Visual QA uses DevTools device emulation; headless `--window-size` clamps at 500 px and gave false "overflow" crops.                                                                                       |
+| Date       | Decision                                                                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | English only for now; next-intl kept with a single `en` locale (user request).                                                                                        |
+| 2026-12-18 | "Midnight & Champagne" replaced by **Avenue Luxe** (user's luxury-hotel brief + palette). Cormorant Garamond + Inter.                                                 |
+| 2026-12-18 | Hotel-only features (date booking, spa, dining, testimonials, about/gallery/offers pages) **not built**: no API or content behind them; they would be fake (plan §2). |
+| 2026-12-18 | Scroll reveals use CSS `animation-timeline: view()` inside `@supports`, so there is no JS cost and content still shows where unsupported.                             |
+| 2026-12-18 | Photos are static imports from `src/assets/photos` (blur placeholder, no remote host config).                                                                         |
+| 2026-12-18 | Visual QA uses DevTools device emulation; headless `--window-size` clamps at 500 px and gave false "overflow" crops.                                                  |
 
 ## Test log
 
-| Date       | Task       | Check                                   | Result                                                        |
-| ---------- | ---------- | --------------------------------------- | ------------------------------------------------------------- |
-| 2026-12-18 | T2.1–T3.1  | `npx tsc --noEmit`                      | ✅ 0 errors                                                   |
-| 2026-12-18 | T3.1       | `/` at 1440 × full page, 390 × full page | ✅ scrollWidth 1440 / 390                                     |
-| 2026-12-18 | T2.2       | Section titles size                      | ❌ → fixed (`extendTailwindMerge`) → ✅                       |
-| 2026-12-18 | T2.4       | Mobile header                            | ❌ "For hostel owners" visible → fixed with `cn()` → ✅      |
-| 2026-12-18 | T3.1       | API stopped: `/`, `/hostels`, `/h/…`      | ✅ 200 everywhere; featured hidden; finder shows "could not load"; hostel page served from ISR cache |
-| 2026-12-18 | T3.4       | `/h/margalla…` at 390 px                 | ⚠️ dev overlay "1 issue" (D3), table wrap (D4)               |
-| 2026-12-18 | T3.4       | DevTools console on `/h/…`, `/`, `/hostels` | ✅ no exceptions after the `useMe` hydration guard (only the expected guest 401s on `/me` + refresh) |
-| 2026-12-18 | T3.4       | `/h/…` at 360 px                          | ❌ scrollWidth 387 → `grid-cols-1` → ✅ 360                    |
+| Date       | Task      | Check                                       | Result                                                                                               |
+| ---------- | --------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | T2.1–T3.1 | `npx tsc --noEmit`                          | ✅ 0 errors                                                                                          |
+| 2026-12-18 | T3.1      | `/` at 1440 × full page, 390 × full page    | ✅ scrollWidth 1440 / 390                                                                            |
+| 2026-12-18 | T2.2      | Section titles size                         | ❌ → fixed (`extendTailwindMerge`) → ✅                                                              |
+| 2026-12-18 | T2.4      | Mobile header                               | ❌ "For hostel owners" visible → fixed with `cn()` → ✅                                              |
+| 2026-12-18 | T3.1      | API stopped: `/`, `/hostels`, `/h/…`        | ✅ 200 everywhere; featured hidden; finder shows "could not load"; hostel page served from ISR cache |
+| 2026-12-18 | T3.4      | `/h/margalla…` at 390 px                    | ⚠️ dev overlay "1 issue" (D3), table wrap (D4)                                                       |
+| 2026-12-18 | T3.4      | DevTools console on `/h/…`, `/`, `/hostels` | ✅ no exceptions after the `useMe` hydration guard (only the expected guest 401s on `/me` + refresh) |
+| 2026-12-18 | T3.4      | `/h/…` at 360 px                            | ❌ scrollWidth 387 → `grid-cols-1` → ✅ 360                                                          |

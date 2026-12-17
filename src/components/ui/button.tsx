@@ -12,8 +12,7 @@ const variants = {
   danger: 'bg-danger text-white shadow-card hover:brightness-110 active:scale-[0.98]',
   link: 'h-auto p-0 text-[length:inherit] tracking-normal normal-case font-semibold text-primary-text underline-offset-4 hover:underline',
   /** Solid light button on midnight surfaces. */
-  inverse:
-    'bg-night-fg text-night hover:bg-white active:scale-[0.98]',
+  inverse: 'bg-night-fg text-night hover:bg-white active:scale-[0.98]',
   /** Translucent button on midnight surfaces. */
   glass:
     'border border-white/35 bg-white/[0.04] text-night-fg backdrop-blur-sm hover:border-white hover:bg-white hover:text-night active:scale-[0.98]',

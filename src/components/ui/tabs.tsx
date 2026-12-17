@@ -59,7 +59,9 @@ export function Tabs<T extends string>({
             }}
             className={cn(
               'text-small inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-control)] px-3.5 font-medium transition-all duration-150',
-              selected ? 'bg-surface text-fg shadow-card ring-1 ring-black/5' : 'text-muted hover:text-fg',
+              selected
+                ? 'bg-surface text-fg shadow-card ring-1 ring-black/5'
+                : 'text-muted hover:text-fg',
             )}
           >
             {option.icon}

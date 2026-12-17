@@ -24,8 +24,18 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('meta');
+// Pass the locale explicitly: without it next-intl reads request headers, which opts every
+// page out of static rendering / ISR.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({
+    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
+    namespace: 'meta',
+  });
   return {
     metadataBase: new URL(publicEnv.siteUrl),
     title: { default: `${t('siteName')} — ${t('tagline')}`, template: `%s · ${t('siteName')}` },
@@ -64,7 +74,13 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} dir="ltr" className={`${inter.variable} ${cormorant.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir="ltr"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${cormorant.variable}`}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <AppProviders>{children}</AppProviders>

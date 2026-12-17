@@ -2,10 +2,10 @@
 
 Stock photography from [Unsplash](https://unsplash.com) under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required). Source IDs:
 
-| File              | Unsplash photo                |
-| ----------------- | ----------------------------- |
+| File              | Unsplash photo                   |
+| ----------------- | -------------------------------- |
 | hero-room.jpg     | photo-1631049307264-da0ec9d70304 |
-| bunk-room.jpg     | photo-1555854877-bab0e564b8d5 |
+| bunk-room.jpg     | photo-1555854877-bab0e564b8d5    |
 | cozy-bed.jpg      | photo-1522771739844-6a9f6d5f14af |
 | dining.jpg        | photo-1617806118233-18e1de247200 |
 | lounge.jpg        | photo-1502672260266-1c1ef2d93688 |

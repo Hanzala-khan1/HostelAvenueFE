@@ -1,18 +1,27 @@
 import { BedDouble, ShieldCheck, Sparkles } from 'lucide-react';
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import authRoom from '@/assets/photos/auth-room.jpg';
 import { Logo } from '@/components/layout/logo';
 import { Link } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/routing';
 
 /**
  * Login / signup / password screens. Desktop: split layout with a photographic brand panel.
  * Mobile: a short photo band above the form card.
  */
-export default function AuthLayout({ children }: { children: React.ReactNode }) {
-  const t = useTranslations('authLayout');
-  const tn = useTranslations('nav');
+export default async function AuthLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  // Layouts render independently of pages, so each one sets the locale for static rendering.
+  setRequestLocale((await params).locale as Locale);
+  const t = await getTranslations('authLayout');
+  const tn = await getTranslations('nav');
   const points = [
     { Icon: BedDouble, text: t('point1') },
     { Icon: ShieldCheck, text: t('point2') },
@@ -35,7 +44,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           className="absolute inset-0 bg-gradient-to-t from-[rgb(16_28_44/0.95)] via-[rgb(16_28_44/0.6)] to-[rgb(16_28_44/0.45)]"
         />
         <div className="relative flex h-full flex-col px-5 pt-6 pb-24 sm:px-10 lg:px-14 lg:py-12">
-          <Link href="/" aria-label={tn('home')} className="self-start rounded-[var(--radius-control)]">
+          <Link
+            href="/"
+            aria-label={tn('home')}
+            className="self-start rounded-[var(--radius-control)]"
+          >
             <Logo inverse />
           </Link>
           <div className="mt-auto hidden max-w-md lg:block">
@@ -43,9 +56,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               <span aria-hidden className="gold-rule" />
               {t('eyebrow')}
             </p>
-            <h2 className="text-h1 mt-4 text-balance">
+            <p className="text-h1 mt-4 text-balance">
               {t.rich('title', { gold: (c) => <em className="text-gold">{c}</em> })}
-            </h2>
+            </p>
             <ul className="mt-8 space-y-4">
               {points.map(({ Icon, text }) => (
                 <li key={text} className="text-night-fg/85 flex items-center gap-4">

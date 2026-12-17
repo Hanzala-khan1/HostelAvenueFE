@@ -25,7 +25,7 @@ export function VerifiedBadge({ glass }: { glass?: boolean }) {
 export function FeaturedBadge() {
   const t = useTranslations('hostel');
   return (
-    <Badge className="bg-night text-accent ring-1 ring-accent/40">
+    <Badge className="bg-night text-accent ring-accent/40 ring-1">
       <Sparkles aria-hidden className="size-3.5" />
       {t('featured')}
     </Badge>

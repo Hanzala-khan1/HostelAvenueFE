@@ -8,7 +8,7 @@ import { localName } from '@/lib/utils/format';
 const fieldSelect =
   'h-8 border-0 bg-transparent px-0 pe-7 text-[1rem] font-medium shadow-none focus:ring-0';
 const fieldLabel =
-  'block px-5 py-3.5 transition-colors hover:bg-subtle focus-within:bg-subtle sm:py-4';
+  'block px-5 py-3.5 transition-[background-color,box-shadow] hover:bg-subtle focus-within:bg-subtle focus-within:shadow-[inset_0_0_0_2px_var(--focus-ring)] sm:py-4';
 
 /** FR-57 search box. A plain GET form → /hostels?city=&gender=&rentMax= (works without JS). */
 export function HeroSearch({ cities }: { cities: City[] }) {
@@ -32,7 +32,7 @@ export function HeroSearch({ cities }: { cities: City[] }) {
           ))}
         </Select>
       </label>
-      <label className={`${fieldLabel} border-border border-t sm:border-t-0 sm:border-s`}>
+      <label className={`${fieldLabel} border-border border-t sm:border-s sm:border-t-0`}>
         <span className="text-eyebrow text-accent-text block">{t('searchFor')}</span>
         <Select name="gender" defaultValue="" className={fieldSelect}>
           <option value="">{t('searchAny')}</option>
@@ -41,7 +41,7 @@ export function HeroSearch({ cities }: { cities: City[] }) {
         </Select>
       </label>
       <label
-        className={`${fieldLabel} border-border border-t sm:col-span-2 lg:col-span-1 lg:border-t-0 lg:border-s`}
+        className={`${fieldLabel} border-border border-t sm:col-span-2 lg:col-span-1 lg:border-s lg:border-t-0`}
       >
         <span className="text-eyebrow text-accent-text block">{t('searchBudget')}</span>
         <Select name="rentMax" defaultValue="" className={fieldSelect}>

@@ -22,7 +22,7 @@ export function EmptyState({
         className,
       )}
     >
-      <span className="bg-accent-soft text-accent-text ring-8 ring-accent-soft/40 mb-4 grid size-14 place-items-center rounded-full">
+      <span className="bg-accent-soft text-accent-text ring-accent-soft/40 mb-4 grid size-14 place-items-center rounded-full ring-8">
         <Icon aria-hidden className="size-6" />
       </span>
       <h2 className="text-h2 text-fg">{title}</h2>

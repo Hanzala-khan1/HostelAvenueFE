@@ -28,7 +28,7 @@ export function Logo({
           >
             HOSTEL
           </span>
-          <span className="mt-0.5 text-[0.5625rem] font-semibold tracking-[0.42em] text-accent">
+          <span className="text-accent mt-0.5 text-[0.5625rem] font-semibold tracking-[0.42em]">
             AVENUE
           </span>
         </span>

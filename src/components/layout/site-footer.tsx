@@ -19,7 +19,7 @@ export function SiteFooter() {
     <footer className="bg-night text-night-fg relative mt-auto overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Tagline band */}
-        <div className="flex flex-col gap-8 border-b border-white/10 py-14 md:flex-row md:items-end md:justify-between sm:py-16">
+        <div className="flex flex-col gap-8 border-b border-white/10 py-14 sm:py-16 md:flex-row md:items-end md:justify-between">
           <p className="font-display max-w-xl text-[2.25rem] leading-[1.08] font-medium text-balance sm:text-[2.75rem]">
             {t.rich('tagline', { gold: (c) => <em className="text-gold">{c}</em> })}
           </p>

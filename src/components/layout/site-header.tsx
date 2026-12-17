@@ -24,10 +24,13 @@ export function SiteHeader() {
             <Search aria-hidden className="size-4 sm:hidden" />
             <span className="sr-only sm:not-sr-only">{t('findHostels')}</span>
           </Link>
-          <Link href={{ pathname: '/', hash: 'owners' }} className={cn(navLink, 'hidden md:inline-flex')}>
+          <Link
+            href={{ pathname: '/', hash: 'owners' }}
+            className={cn(navLink, 'hidden md:inline-flex')}
+          >
             {t('forOwners')}
           </Link>
-          <span aria-hidden className="mx-2 hidden h-5 w-px bg-border-strong sm:block" />
+          <span aria-hidden className="bg-border-strong mx-2 hidden h-5 w-px sm:block" />
           <HeaderAccount />
         </nav>
       </div>

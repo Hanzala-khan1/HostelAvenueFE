@@ -33,7 +33,9 @@ export function AvailabilityTable({ types }: { types: PublicRoomType[] }) {
           {types.map((type) => (
             <tr key={type.seater} className="bg-surface">
               <th scope="row" className="px-3 py-3 text-start font-semibold sm:px-4">
-                <span className="whitespace-nowrap">{t('common.seater', { count: type.seater })}</span>
+                <span className="whitespace-nowrap">
+                  {t('common.seater', { count: type.seater })}
+                </span>
                 {type.hasAc && (
                   <span className="bg-accent-soft text-accent-text mt-1 block w-fit rounded px-1.5 py-0.5 text-[0.6875rem] font-medium sm:ms-1.5 sm:mt-0 sm:inline">
                     {t('hostel.acRoom')}

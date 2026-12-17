@@ -3,10 +3,10 @@ import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
 const control = cn(
-  'w-full rounded-[var(--radius-control)] border border-border-strong bg-surface text-fg',
+  'w-full rounded-[var(--radius-control)] border border-border-control bg-surface text-fg',
   'placeholder:text-muted transition-[border-color,box-shadow] duration-150',
   'shadow-[inset_0_1px_2px_rgb(var(--shadow-color)/0.04)]',
-  'focus:border-accent focus:outline-none focus:ring-[3px] focus:ring-accent/25',
+  'focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary/15',
   'aria-invalid:border-danger aria-invalid:focus:ring-danger/20',
   'disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-70',
 );
@@ -42,7 +42,7 @@ export function Checkbox({
     <input
       type="checkbox"
       className={cn(
-        'border-border-strong size-5 shrink-0 cursor-pointer rounded-[6px] accent-[var(--primary)]',
+        'border-border-control size-5 shrink-0 cursor-pointer rounded-[var(--radius-control)] accent-[var(--primary)]',
         className,
       )}
       {...props}

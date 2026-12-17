@@ -70,9 +70,9 @@ export function ResultsList({ initial, query }: { initial: FinderPage; query: Fi
   return (
     <div>
       <div className="mb-4 flex items-center justify-between gap-3">
-        <p className="text-small text-muted" aria-live="polite">
+        <h2 className="text-small text-muted font-normal" aria-live="polite">
           {t('showing', { count: hostels.length })}
-        </p>
+        </h2>
         <Tabs
           label={t('viewLabel')}
           value={view}

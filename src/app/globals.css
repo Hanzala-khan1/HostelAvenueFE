@@ -28,13 +28,16 @@
   --subtle: #f1ece3;
   --border: #e9e1d4; /* soft beige */
   --border-strong: #d5c8b2;
+  --border-control: #958a74; /* form field outlines: 3:1 on white + ivory (WCAG 1.4.11) */
+  --focus-ring: #101c2c; /* two-tone focus: dark ring + light gap, visible on ivory and navy */
+  --focus-gap: #f8f6f0;
   --fg: #242424; /* charcoal */
   --heading: #101c2c;
   --muted: #66615a;
 
   /* Seat status — semantic, identical in tiles, pins and badges. *-fg = AA text. */
   --seat-available: #16a34a;
-  --seat-available-fg: #15803d;
+  --seat-available-fg: #147a3b;
   --seat-available-soft: #e3f5e8;
   --seat-next: #d97706;
   --seat-next-fg: #a85207;
@@ -72,6 +75,12 @@
     --subtle: #182433;
     --border: #233144;
     --border-strong: #33445c;
+    --border-control: #5d6f86;
+    --focus-ring: #dcc08a;
+    --focus-gap: #0b131e;
+    --border-control: #5d6f86;
+    --focus-ring: #dcc08a;
+    --focus-gap: #0b131e;
     --fg: #ece7dd;
     --heading: #f8f6f0;
     --muted: #a39e94;
@@ -103,6 +112,9 @@
   --subtle: #182433;
   --border: #233144;
   --border-strong: #33445c;
+  --border-control: #5d6f86;
+  --focus-ring: #dcc08a;
+  --focus-gap: #0b131e;
   --fg: #ece7dd;
   --heading: #f8f6f0;
   --muted: #a39e94;
@@ -137,6 +149,7 @@
   --color-subtle: var(--subtle);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
   --color-fg: var(--fg);
   --color-heading: var(--heading);
   --color-muted: var(--muted);
@@ -248,7 +261,12 @@
 /* Cinematic scrim over photography: readable text at the start and bottom edges. */
 @utility photo-scrim {
   background-image:
-    linear-gradient(90deg, rgb(16 28 44 / 0.88) 0%, rgb(16 28 44 / 0.55) 50%, rgb(16 28 44 / 0.2) 100%),
+    linear-gradient(
+      90deg,
+      rgb(16 28 44 / 0.88) 0%,
+      rgb(16 28 44 / 0.55) 50%,
+      rgb(16 28 44 / 0.2) 100%
+    ),
     linear-gradient(0deg, rgb(16 28 44 / 0.7) 0%, transparent 45%);
 }
 
@@ -297,8 +315,9 @@
     color: var(--fg);
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--focus-gap);
   }
   @media (prefers-reduced-motion: reduce) {
     html {

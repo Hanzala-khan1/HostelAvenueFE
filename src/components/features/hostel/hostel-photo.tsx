@@ -37,7 +37,7 @@ export function HostelPhoto({
         role="img"
         aria-label={alt}
         className={cn(
-          'grid place-items-center bg-gradient-to-br from-subtle via-bg to-accent-soft text-accent-text/50',
+          'from-subtle via-bg to-accent-soft text-accent-text/50 grid place-items-center bg-gradient-to-br',
           className,
         )}
       >
