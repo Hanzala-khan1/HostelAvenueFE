@@ -52,6 +52,6 @@ npm run build                   # production build
 
 - **Built:** landing, finder (list + map), hostel page, student auth, account, seat requests, legal pages and PWA. All are on the **Avenue Luxe** design system: midnight navy, ivory, champagne gold; Cormorant Garamond headings with Inter body text.
 - **English only for now:** a single `en` locale is kept in next-intl, so Urdu can be added later.
-- **API ready, UI to build:** click tracking, map bounding-box / radius search, landmarks, seat photos, profile edit and "my hostel".
+- **API ready, UI to build:** map bounding-box / radius search, landmarks and seat photos.
 - **Blocked on the API:** live pricing (G9) and floor order (G10); see `API_GAPS.md`.
 - **Open technical items:** see "Technical debt" in `IMPLEMENTATION_PLAN.md` and any `[~]` tasks in `IMPLEMENTATION_PROGRESS.md`.

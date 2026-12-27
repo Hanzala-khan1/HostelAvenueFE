@@ -7,21 +7,32 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useErrorMessage } from '@/hooks/use-error-message';
+import { useHostelReturnPath } from '@/hooks/use-hostel-return-path';
 import { useMe } from '@/hooks/use-me';
 import { useRevealContact } from '@/hooks/use-owner-contact';
 import { Link } from '@/i18n/navigation';
 import { currentSource } from '@/lib/utils/contact-source';
 import { formatPhone } from '@/lib/utils/format';
 import { dashboardUrl } from '@/lib/utils/links';
+import { trackHostelEvent } from '@/lib/utils/track';
 
 /**
  * FR-62: owner phone / WhatsApp for logged-in students only. Guests see "Log in to contact
  * owner"; the API never sends a phone number to a guest.
  */
-export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp: boolean }) {
+export function ContactOwner({
+  hostelId,
+  slug,
+  hasWhatsapp,
+}: {
+  hostelId: string;
+  slug: string;
+  hasWhatsapp: boolean;
+}) {
   const t = useTranslations('hostel');
   const { me, isPending, isStudent } = useMe();
   const reveal = useRevealContact(slug);
+  const returnPath = useHostelReturnPath(slug);
   const errorMessage = useErrorMessage();
 
   if (isPending) {
@@ -37,7 +48,7 @@ export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp:
     return (
       <div className="space-y-3">
         <Button asChild size="lg" className="w-full">
-          <Link href={{ pathname: '/login', query: { next: `/h/${slug}` } }}>
+          <Link href={{ pathname: '/login', query: { next: returnPath } }}>
             <LogIn aria-hidden className="size-4" />
             {t('loginToContact')}
           </Link>
@@ -45,7 +56,7 @@ export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp:
         <p className="text-small text-muted">{t('loginToContactHint')}</p>
         <p className="text-small">
           <Link
-            href={{ pathname: '/signup', query: { next: `/h/${slug}` } }}
+            href={{ pathname: '/signup', query: { next: returnPath } }}
             className="text-primary-text font-medium hover:underline"
           >
             {t('createFreeAccount')}
@@ -71,14 +82,19 @@ export function ContactOwner({ slug, hasWhatsapp }: { slug: string; hasWhatsapp:
     return (
       <div className="space-y-2.5">
         <Button asChild size="lg" className="w-full">
-          <a href={`tel:${contact.phone}`}>
+          <a href={`tel:${contact.phone}`} onClick={() => trackHostelEvent(hostelId, 'CALL_CLICK')}>
             <Phone aria-hidden className="size-4" />
             {t('call')} <span>{formatPhone(contact.phone)}</span>
           </a>
         </Button>
         {contact.whatsappUrl && (
           <Button asChild size="lg" variant="outline" className="w-full">
-            <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <a
+              href={contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackHostelEvent(hostelId, 'WHATSAPP_CLICK')}
+            >
               <MessageCircle aria-hidden className="size-4 text-[#25D366]" />
               {t('whatsapp')}
             </a>

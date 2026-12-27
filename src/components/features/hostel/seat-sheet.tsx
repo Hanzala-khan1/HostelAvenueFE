@@ -7,6 +7,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useHostelReturnPath } from '@/hooks/use-hostel-return-path';
 import { useMe } from '@/hooks/use-me';
 import { Link } from '@/i18n/navigation';
 import type { GenderType, PublicRoom, PublicSeat } from '@/lib/api/types';
@@ -32,6 +33,7 @@ export function SeatSheet({
 }) {
   const t = useTranslations();
   const { me, isPending, isStudent } = useMe();
+  const returnPath = useHostelReturnPath(slug);
 
   const seat = selection?.seat;
   const room = selection?.room;
@@ -69,7 +71,7 @@ export function SeatSheet({
             <Skeleton className="h-11" />
           ) : !me ? (
             <Button asChild className="w-full">
-              <Link href={{ pathname: '/login', query: { next: `/h/${slug}` } }}>
+              <Link href={{ pathname: '/login', query: { next: returnPath } }}>
                 <LogIn aria-hidden className="size-4" />
                 {t('hostel.loginToRequest')}
               </Link>

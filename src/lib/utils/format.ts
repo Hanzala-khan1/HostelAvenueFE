@@ -21,6 +21,16 @@ export function formatShortDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** "1 Feb 2027" from an ISO date (yyyy-mm-dd) or datetime. */
+export function formatDate(iso: string): string {
+  return new Intl.DateTimeFormat(LOCALE, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: TIME_ZONE,
+  }).format(new Date(iso));
+}
+
 /** Today's date in Pakistan as yyyy-mm-dd (the format of date inputs and API dates). */
 export function todayIso(): string {
   return new Intl.DateTimeFormat('en-CA', {

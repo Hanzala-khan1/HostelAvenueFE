@@ -1,25 +1,29 @@
 'use client';
 
-import { BedDouble, Building2, ClipboardList, KeyRound, UserRound } from 'lucide-react';
+import { ClipboardList, KeyRound, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useRequireStudent } from '@/hooks/use-require-student';
-import { Link } from '@/i18n/navigation';
 import { formatPhone } from '@/lib/utils/format';
-import { dashboardUrl } from '@/lib/utils/links';
+import { dashboardUrl, supportWhatsappUrl } from '@/lib/utils/links';
 
 import { ChangePasswordCard } from './change-password-card';
 import { DeleteAccountCard } from './delete-account-card';
+import { DetailRow } from './detail-row';
+import { EditProfileDialog } from './edit-profile-dialog';
+import { MyHostelCard } from './my-hostel-card';
 import { SeatRequestsList } from './seat-requests-list';
 
 export function AccountView() {
   const t = useTranslations('account');
   const tc = useTranslations('auth');
   const { me, isPending, isStudent } = useRequireStudent();
+  const [editing, setEditing] = useState(false);
 
   if (isPending || !me) {
     return (
@@ -43,6 +47,7 @@ export function AccountView() {
   }
 
   const profile = me.studentProfile;
+  const support = supportWhatsappUrl(t('supportMessage'));
   const occupation = profile
     ? { STUDENT: tc('occStudent'), JOB: tc('occJob'), OTHER: tc('occOther') }[profile.occupation]
     : null;
@@ -70,19 +75,22 @@ export function AccountView() {
             {t('profile')}
           </CardTitle>
           <dl className="divide-border text-small divide-y">
-            <Row label={t('phone')} value={<span>{formatPhone(me.user.phone)}</span>} />
-            <Row label={t('email')} value={me.user.email ? <span>{me.user.email}</span> : '—'} />
+            <DetailRow label={t('phone')} value={<span>{formatPhone(me.user.phone)}</span>} />
+            <DetailRow
+              label={t('email')}
+              value={me.user.email ? <span>{me.user.email}</span> : '—'}
+            />
             {profile && (
               <>
-                <Row
+                <DetailRow
                   label={t('gender')}
                   value={profile.gender === 'MALE' ? tc('male') : tc('female')}
                 />
-                <Row label={t('occupation')} value={occupation} />
+                <DetailRow label={t('occupation')} value={occupation} />
                 {profile.occupation === 'OTHER' ? (
-                  <Row label={t('occupationNote')} value={profile.occupationNote ?? '—'} />
+                  <DetailRow label={t('occupationNote')} value={profile.occupationNote ?? '—'} />
                 ) : (
-                  <Row
+                  <DetailRow
                     label={t('organization')}
                     value={
                       <>
@@ -99,22 +107,34 @@ export function AccountView() {
               </>
             )}
           </dl>
-          <p className="text-muted mt-4 text-xs">{t('profileEditSoon')}</p>
+          {profile && (
+            <>
+              <Button variant="soft" className="mt-4" onClick={() => setEditing(true)}>
+                {t('editProfile')}
+              </Button>
+              <EditProfileDialog
+                open={editing}
+                onClose={() => setEditing(false)}
+                profile={profile}
+              />
+            </>
+          )}
+          <p className="text-muted mt-4 text-xs">
+            {t('fixedDetails')}{' '}
+            {support && (
+              <a
+                href={support}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary-text font-medium underline"
+              >
+                {tc('supportWhatsapp')}
+              </a>
+            )}
+          </p>
         </Card>
 
-        <Card>
-          <CardTitle className="flex items-center gap-2">
-            <Building2 aria-hidden className="text-primary-text size-5" />
-            {t('myHostel')}
-          </CardTitle>
-          <div className="bg-subtle flex items-start gap-3 rounded-[var(--radius-control)] p-4">
-            <BedDouble aria-hidden className="text-muted mt-0.5 size-5 shrink-0" />
-            <p className="text-small text-muted">{t('myHostelEmpty')}</p>
-          </div>
-          <Button asChild variant="soft" className="mt-4">
-            <Link href="/hostels">{t('findHostel')}</Link>
-          </Button>
-        </Card>
+        <MyHostelCard stay={me.currentStay} />
       </div>
 
       <Card>
@@ -129,15 +149,6 @@ export function AccountView() {
         <ChangePasswordCard icon={<KeyRound aria-hidden className="text-primary-text size-5" />} />
         <DeleteAccountCard />
       </div>
-    </div>
-  );
-}
-
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="flex justify-between gap-4 py-3">
-      <dt className="text-muted">{label}</dt>
-      <dd className="min-w-0 text-end font-medium break-words">{value}</dd>
     </div>
   );
 }

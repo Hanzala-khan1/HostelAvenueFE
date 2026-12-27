@@ -12,6 +12,8 @@ export type User = SessionResponse['user'];
 export type UserRole = User['role'];
 export type MeResponse = Schemas['MeResponseDto'];
 export type StudentProfile = NonNullable<MeResponse['studentProfile']>;
+export type CurrentStay = NonNullable<MeResponse['currentStay']>;
+export type UpdateStudentProfileInput = Schemas['UpdateStudentProfileDto'];
 
 export type LoginInput = Schemas['LoginDto'];
 export type RegisterStudentInput = Schemas['RegisterStudentDto'];
@@ -35,6 +37,8 @@ export type OwnerContact = Schemas['OwnerContactDto'];
 export type ContactSource = NonNullable<
   NonNullable<operations['StudentHostelsController_contact']['parameters']['query']>['source']
 >;
+
+export type PublicEventInput = Schemas['PublicEventDto'];
 
 export type CreateSeatRequestInput = Schemas['CreateSeatRequestDto'];
 export type SeatRequest = Schemas['StudentSeatRequestDto'];

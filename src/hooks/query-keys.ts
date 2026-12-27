@@ -2,5 +2,6 @@
 export const queryKeys = {
   me: ['me'] as const,
   seatRequests: ['seat-requests'] as const,
+  universities: ['universities'] as const,
   ownerContact: (slug: string) => ['owner-contact', slug] as const,
 };

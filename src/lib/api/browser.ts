@@ -21,6 +21,8 @@ interface Options {
   signal?: AbortSignal;
   /** Do not try a refresh on 401 (auth endpoints themselves). */
   skipRefresh?: boolean;
+  /** Let the request finish after the page is left (small tracking calls only). */
+  keepalive?: boolean;
 }
 
 let refreshing: Promise<boolean> | null = null;
@@ -44,6 +46,7 @@ async function call<T>(method: Method, path: string, options: Options = {}): Pro
     method,
     credentials: 'include',
     signal: options.signal,
+    keepalive: options.keepalive,
     headers:
       method === 'GET' ? { Accept: 'application/json' } : { 'Content-Type': 'application/json' },
     body: options.body === undefined ? undefined : JSON.stringify(options.body),

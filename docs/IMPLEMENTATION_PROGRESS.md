@@ -87,10 +87,10 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 ## Phase 7 — Features that waited for the API
 
 - [x] **T7.1** Seat requests + "My requests" (FR-101, G1). Form in the seat sheet, `/account/seat-requests` (status, cancel, contact), latest 3 on `/account`, header menu link. _Verified:_ scripted browser run against a copy of the dev database (send, duplicate, limit, accept, reject, cancel, cancel after accept, gender rule, guest login), list at 360 px without overflow, form and list in dark at 360 px, account in light at 1280 px. _Not exercised:_ load more, and the "closed by hostel" state.
-- [ ] **T7.2** Click tracking. G2 (now in the API; UI not started)
+- [x] **T7.2** Click tracking (FR-70, G2). Page view, call and WhatsApp clicks on the hostel page go to `POST /public/events` (`fetch` + `keepalive`, failures ignored) with the source from `?from=` (or `?src=share`). Login links on the hostel page keep the source. _Verified:_ scripted browser run against a copy of the dev database (every source, finder → login → reveal → call → WhatsApp, repeat click stored once, tracking down, unlisted page). No visual change. _Not checked:_ the owner's "Leads" page in the dashboard.
 - [ ] **T7.3** Map bbox / radius / draw. G3, G4 (now in the API; UI not started)
 - [ ] **T7.4** Landmarks + seat photos. G5, G6 (now in the API; UI not started)
-- [ ] **T7.5** Profile edit / "My hostel". G7, G8 (now in the API; UI not started)
+- [x] **T7.5** Profile edit + "My hostel" (FR-100, G7, G8). "Edit profile" dialog on `/account` (occupation, university / company, location) and a "My hostel" card (room, seat, since, status). The occupation fields are now one component shared with signup; switching occupation there clears the other occupation's values. _Verified:_ scripted browser run against a copy of the dev database (all occupations saved, listed / unlisted university, required and API errors, list failure + retry, cancel, live stay, notice given, no stay, signup), 360 px without overflow; dialog viewed at 360 px dark and 1280 px light, account page in light at both widths. _Not checked:_ the stay was linked directly in the copy, not through the owner's "Add as resident".
 - [!] **T7.6** Live pricing on the landing page. G9
 
 ---
@@ -110,16 +110,21 @@ _Docs index:_ `docs/README.md` (added 2026-12-18 at the user's request) explains
 
 ## Test log
 
-| Date       | Task      | Check                                       | Result                                                                                               |
-| ---------- | --------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 2026-12-18 | T2.1–T3.1 | `npx tsc --noEmit`                          | ✅ 0 errors                                                                                          |
-| 2026-12-18 | T3.1      | `/` at 1440 × full page, 390 × full page    | ✅ scrollWidth 1440 / 390                                                                            |
-| 2026-12-18 | T2.2      | Section titles size                         | ❌ → fixed (`extendTailwindMerge`) → ✅                                                              |
-| 2026-12-18 | T2.4      | Mobile header                               | ❌ "For hostel owners" visible → fixed with `cn()` → ✅                                              |
-| 2026-12-18 | T3.1      | API stopped: `/`, `/hostels`, `/h/…`        | ✅ 200 everywhere; featured hidden; finder shows "could not load"; hostel page served from ISR cache |
-| 2026-12-18 | T3.4      | `/h/margalla…` at 390 px                    | ⚠️ dev overlay "1 issue" (D3), table wrap (D4)                                                       |
-| 2026-12-18 | T3.4      | DevTools console on `/h/…`, `/`, `/hostels` | ✅ no exceptions after the `useMe` hydration guard (only the expected guest 401s on `/me` + refresh) |
-| 2026-12-18 | T3.4      | `/h/…` at 360 px                            | ❌ scrollWidth 387 → `grid-cols-1` → ✅ 360                                                          |
-| 2026-12-27 | T7.1      | ESLint, Prettier, `tsc --noEmit`            | ✅ clean                                                                                             |
-| 2026-12-27 | T7.1      | Production build (isolated copy)            | ✅ `/account/seat-requests` 177 kB, `/h/[slug]` 201 kB first load, shared 105 kB                     |
-| 2026-12-27 | T7.1      | Seat request browser run (23 checks)        | ✅ all pass; no unexpected console errors                                                            |
+| Date       | Task      | Check                                                              | Result                                                                                               |
+| ---------- | --------- | ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| 2026-12-18 | T2.1–T3.1 | `npx tsc --noEmit`                                                 | ✅ 0 errors                                                                                          |
+| 2026-12-18 | T3.1      | `/` at 1440 × full page, 390 × full page                           | ✅ scrollWidth 1440 / 390                                                                            |
+| 2026-12-18 | T2.2      | Section titles size                                                | ❌ → fixed (`extendTailwindMerge`) → ✅                                                              |
+| 2026-12-18 | T2.4      | Mobile header                                                      | ❌ "For hostel owners" visible → fixed with `cn()` → ✅                                              |
+| 2026-12-18 | T3.1      | API stopped: `/`, `/hostels`, `/h/…`                               | ✅ 200 everywhere; featured hidden; finder shows "could not load"; hostel page served from ISR cache |
+| 2026-12-18 | T3.4      | `/h/margalla…` at 390 px                                           | ⚠️ dev overlay "1 issue" (D3), table wrap (D4)                                                       |
+| 2026-12-18 | T3.4      | DevTools console on `/h/…`, `/`, `/hostels`                        | ✅ no exceptions after the `useMe` hydration guard (only the expected guest 401s on `/me` + refresh) |
+| 2026-12-18 | T3.4      | `/h/…` at 360 px                                                   | ❌ scrollWidth 387 → `grid-cols-1` → ✅ 360                                                          |
+| 2026-12-27 | T7.1      | ESLint, Prettier, `tsc --noEmit`                                   | ✅ clean                                                                                             |
+| 2026-12-27 | T7.1      | Production build (isolated copy)                                   | ✅ `/account/seat-requests` 177 kB, `/h/[slug]` 201 kB first load, shared 105 kB                     |
+| 2026-12-27 | T7.1      | Seat request browser run (23 checks)                               | ✅ all pass; no unexpected console errors                                                            |
+| 2026-12-27 | T7.5      | ESLint, Prettier, `tsc --noEmit`, production build (isolated copy) | ✅ clean; `/account` 199 kB, `/signup` 186 kB first load                                             |
+| 2026-12-27 | T7.5      | Switching occupation back                                          | ❌ saved values not restored (radios share one `onChange`) → fixed → ✅                              |
+| 2026-12-27 | T7.5      | Profile + "My hostel" + signup browser run                         | ✅ (one check failed on a date hardcoded in the script; the page matched the database)               |
+| 2026-12-27 | T7.2      | ESLint, Prettier, `tsc --noEmit`, production build (isolated copy) | ✅ clean; `/h/[slug]` 202 kB first load                                                              |
+| 2026-12-27 | T7.2      | Tracking browser run (15 checks)                                   | ✅ all pass; found API timestamps 5 h early → G11                                                    |

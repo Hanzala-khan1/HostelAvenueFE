@@ -7,6 +7,7 @@ import { AvailabilityTable } from '@/components/features/hostel/availability-tab
 import { FreshnessLabel, GenderBadge, VerifiedBadge } from '@/components/features/hostel/badges';
 import { ContactOwner } from '@/components/features/hostel/contact-owner';
 import { FacilityIcon } from '@/components/features/hostel/facility-icon';
+import { PageView } from '@/components/features/hostel/page-view';
 import { PhotoGallery } from '@/components/features/hostel/photo-gallery';
 import { RoomsExplorer } from '@/components/features/hostel/rooms-explorer';
 import { ShareButton } from '@/components/features/hostel/share-button';
@@ -118,6 +119,7 @@ export default async function HostelPage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
+      <PageView hostelId={hostel.id} />
       <PhotoGallery photos={hostel.photos} name={hostel.name} />
 
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-12">
@@ -240,7 +242,7 @@ export default async function HostelPage({ params }: { params: Params }) {
               </p>
             )}
             <h2 className="text-h4 mb-3">{t('contactTitle')}</h2>
-            <ContactOwner slug={slug} hasWhatsapp={hostel.hasWhatsapp} />
+            <ContactOwner hostelId={hostel.id} slug={slug} hasWhatsapp={hostel.hasWhatsapp} />
           </div>
         </aside>
       </div>

@@ -1,10 +1,25 @@
 import type { ContactSource } from '@/lib/api/types';
 
-/** Where the visitor came from (FR-70): our own links add `?from=finder|map|share`. Browser only. */
+export const SOURCE_PARAM = 'from';
+
+const SOURCES: Record<string, ContactSource> = {
+  finder: 'FINDER',
+  map: 'MAP',
+  share: 'SHARE_LINK',
+};
+
+/**
+ * The known source in the current URL, or null. Our own links add `?from=finder|map|share`;
+ * `?src=share` is the form in the API docs (FR-11). Browser only.
+ */
+export function sourceParam(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  const value = params.get(SOURCE_PARAM) ?? params.get('src');
+  return value !== null && Object.hasOwn(SOURCES, value) ? value : null;
+}
+
+/** Where the visitor came from (FR-70). Browser only. */
 export function currentSource(): ContactSource {
-  const from = new URLSearchParams(window.location.search).get('from');
-  if (from === 'finder') return 'FINDER';
-  if (from === 'map') return 'MAP';
-  if (from === 'share') return 'SHARE_LINK';
-  return 'DIRECT';
+  const value = sourceParam();
+  return (value && SOURCES[value]) || 'DIRECT';
 }

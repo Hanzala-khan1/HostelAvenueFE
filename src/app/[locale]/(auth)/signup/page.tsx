@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Suspense } from 'react';
 
-import { SignupFormView, type UniversityGroup } from '@/components/features/auth/signup-form';
+import type { UniversityGroup } from '@/components/features/auth/occupation-fields';
+import { SignupFormView } from '@/components/features/auth/signup-form';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
