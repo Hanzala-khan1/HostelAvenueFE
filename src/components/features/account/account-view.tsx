@@ -4,7 +4,6 @@ import { BedDouble, Building2, ClipboardList, KeyRound, UserRound } from 'lucide
 import { useTranslations } from 'next-intl';
 
 import { Alert } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -15,6 +14,7 @@ import { dashboardUrl } from '@/lib/utils/links';
 
 import { ChangePasswordCard } from './change-password-card';
 import { DeleteAccountCard } from './delete-account-card';
+import { SeatRequestsList } from './seat-requests-list';
 
 export function AccountView() {
   const t = useTranslations('account');
@@ -121,11 +121,8 @@ export function AccountView() {
         <CardTitle className="flex items-center gap-2">
           <ClipboardList aria-hidden className="text-primary-text size-5" />
           {t('myRequests')}
-          <Badge tone="accent" className="ms-1">
-            {t('comingSoon')}
-          </Badge>
         </CardTitle>
-        <p className="text-small text-muted">{t('myRequestsEmpty')}</p>
+        <SeatRequestsList preview={3} />
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">

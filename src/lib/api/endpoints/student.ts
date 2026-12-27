@@ -1,5 +1,11 @@
 import { api } from '../browser';
-import type { ContactSource, OwnerContact } from '../types';
+import type {
+  ContactSource,
+  CreateSeatRequestInput,
+  OwnerContact,
+  SeatRequest,
+  SeatRequestPage,
+} from '../types';
 
 // `/student/*` — role STUDENT (APPLICATION_FLOWS FR-62, FR-101).
 
@@ -10,6 +16,15 @@ export const studentApi = {
       query: { source },
     }),
 
-  // FR-101 seat requests (POST/GET /student/seat-requests, POST .../:id/cancel) are added here
-  // once backend task 4.3 ships and `npm run api:types` picks them up.
+  /** FR-101: ask the hostel for a seat; the owner / warden accepts or rejects it. */
+  createSeatRequest: (input: CreateSeatRequestInput) =>
+    api.post<SeatRequest>('/student/seat-requests', input),
+
+  /** My requests, newest first. */
+  seatRequests: (cursor?: string, signal?: AbortSignal) =>
+    api.get<SeatRequestPage>('/student/seat-requests', { query: { cursor }, signal }),
+
+  /** Pending requests only (`409 CONFLICT` otherwise). */
+  cancelSeatRequest: (id: string) =>
+    api.post<SeatRequest>(`/student/seat-requests/${encodeURIComponent(id)}/cancel`),
 };

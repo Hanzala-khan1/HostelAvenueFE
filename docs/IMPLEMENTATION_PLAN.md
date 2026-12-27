@@ -104,7 +104,7 @@ The user asked for a premium, boutique-hotel aesthetic, referencing Star Hotels,
 
 **Not built, because this is a hostel finder, not a hotel.** Building these would mean fake content or invented backend features, which the brief itself forbids ("do not replace functional backend features with static mockups"):
 
-- **Date-range booking, check-in/out, guest counts:** the product rents seats per month. Seat requests are FR-101, blocked on G1.
+- **Date-range booking, check-in/out, guest counts:** the product rents seats per month. Seat requests (FR-101) are the equivalent, built in T7.1.
 - **Spa, dining and restaurant pages:** not part of the product.
 - **Guest testimonials:** there are no real reviews in the API, and invented ones would be fake.
 - **About / Gallery / Contact / Offers pages:** there is no matching content or route in the spec. The owner "founding partner" offer and pricing already live on `/` (#owners).
@@ -174,7 +174,7 @@ Status legend (used in `IMPLEMENTATION_PROGRESS.md`): `[ ]` pending · `[~]` in 
 | T6.3 | `API_GAPS.md` reviewed; new gaps appended                               | Up to date                                  |
 | T6.4 | Final review + summary to the user                                      | Report delivered                            |
 
-### Phase 7 — Blocked on the API (no frontend work possible until the gap is closed)
+### Phase 7 — Features that waited for the API (G1–G8 are available since 2026-12-27; G9 is still open)
 
 | ID   | Feature                                            | Gap    |
 | ---- | -------------------------------------------------- | ------ |
@@ -194,7 +194,7 @@ T1.* ─► T2.1 ─► T2.2 ─► T2.3 ─► T2.4 ─► T3.1 … T3.8 ─►
                   │                ▲
                   └──── T2.5 ──────┘ (photos needed by T3.1, T3.5)
 T3.2 (card) ─► T3.1 (featured row) and T3.3 (finder)
-T7.* ─ blocked externally (API_GAPS), independent of the redesign
+T7.6 ─ blocked externally (API_GAPS G9); T7.1–T7.5 are independent of the redesign
 ```
 
 ## 5. Testing strategy

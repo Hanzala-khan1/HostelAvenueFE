@@ -16,7 +16,8 @@
     "logout": "Log out",
     "loggedOut": "You are logged out.",
     "skipToContent": "Skip to content",
-    "forOwners": "For hostel owners"
+    "forOwners": "For hostel owners",
+    "seatRequests": "My seat requests"
   },
   "common": {
     "close": "Close",
@@ -24,7 +25,9 @@
     "boys": "Boys",
     "girls": "Girls",
     "seater": "{count}-seater",
-    "perSeat": "per seat / month"
+    "perSeat": "per seat / month",
+    "optional": "optional",
+    "retry": "Try again"
   },
   "home": {
     "eyebrow": "Islamabad · Rawalpindi",
@@ -212,9 +215,7 @@
     "legendOccupied": "Taken",
     "noRooms": "No rooms match these filters.",
     "seatTitle": "Seat {seat} · Room {room}",
-    "requestSeat": "Request this seat",
     "loginToRequest": "Log in to request this seat",
-    "requestSoon": "Seat requests open soon. For now, call or WhatsApp the owner.",
     "genderMismatch": "This is a {type} hostel, so seat requests are not available for your account.",
     "studentsOnly": "Only student accounts can contact hostel owners here.",
     "openDashboard": "Open your dashboard",
@@ -313,8 +314,6 @@
     "myHostelEmpty": "When a hostel adds you as a resident, it will show here.",
     "findHostel": "Find a hostel",
     "myRequests": "My seat requests",
-    "comingSoon": "Coming soon",
-    "myRequestsEmpty": "Soon you'll be able to request a seat from a hostel page and follow its status here.",
     "changePassword": "Change password",
     "currentPassword": "Current password",
     "newPassword": "New password",
@@ -326,6 +325,43 @@
     "deleteConfirm": "Enter your password to confirm",
     "deleteButton": "Delete account",
     "deleted": "Your account has been deleted."
+  },
+  "seatRequest": {
+    "moveInDate": "Move-in date",
+    "message": "Message to the hostel",
+    "messagePlaceholder": "Anything the hostel should know?",
+    "privacy": "The hostel sees your name, gender, occupation and university / company. Your phone number is shared only after it accepts.",
+    "send": "Request this seat",
+    "sentTitle": "Request sent",
+    "sentText": "The hostel will review it. If it doesn't reply by {date}, the request expires.",
+    "viewMine": "See my requests",
+    "viewAll": "View all requests",
+    "loadMore": "Load more",
+    "findHostel": "Find a hostel",
+    "empty": "You haven't requested a seat yet. Open a hostel page and tap a free seat to send a request.",
+    "seat": "Seat {seat} · Room {room}",
+    "moveIn": "Move in {date}",
+    "sentOn": "Sent {date}",
+    "status": {
+      "PENDING": "Waiting for reply",
+      "ACCEPTED": "Accepted",
+      "REJECTED": "Not accepted",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired",
+      "CONVERTED": "Added as resident"
+    },
+    "closedByHostel": "Closed by hostel",
+    "notePending": "Expires on {date} if the hostel doesn't reply.",
+    "noteAccepted": "The hostel can now see your phone number. Contact it to confirm your move-in.",
+    "noteRejected": "Reason: {reason}",
+    "noteExpired": "The hostel didn't reply in time. You can request the seat again.",
+    "noteClosed": "The hostel closed this request.",
+    "contactHostel": "Contact the hostel",
+    "cancel": "Cancel request",
+    "keep": "Keep request",
+    "cancelTitle": "Cancel this request?",
+    "cancelText": "{hostel} will no longer see it as pending.",
+    "cancelled": "Request cancelled."
   },
   "terms": {
     "updateTitle": "Our terms have been updated",
@@ -433,7 +469,9 @@
     "passwordMin": "Use at least 8 characters",
     "nameMin": "Enter at least 2 characters",
     "acceptTerms": "Please accept the terms to continue",
-    "passwordMatch": "Passwords don't match"
+    "passwordMatch": "Passwords don't match",
+    "moveInDate": "Choose a date on or after the day this seat is free",
+    "messageMax": "Use at most 1000 characters"
   },
   "errors": {
     "VALIDATION_ERROR": "Please check the highlighted fields.",
@@ -455,7 +493,8 @@
     "GENDER_MISMATCH": "You can only request seats in hostels for your gender.",
     "SEAT_NOT_AVAILABLE": "This seat is no longer free.",
     "REQUEST_EXISTS": "You have already requested this seat.",
-    "REQUEST_LIMIT": "You have too many pending requests. Wait for a reply or cancel one."
+    "REQUEST_LIMIT": "You have too many pending requests. Wait for a reply or cancel one.",
+    "INVALID_DATE": "This date is not possible. Please choose another one."
   },
   "authLayout": {
     "title": "Your next room is <gold>one tap</gold> away.",

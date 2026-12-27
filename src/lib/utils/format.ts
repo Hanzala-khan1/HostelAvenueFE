@@ -21,6 +21,16 @@ export function formatShortDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+/** Today's date in Pakistan as yyyy-mm-dd (the format of date inputs and API dates). */
+export function todayIso(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone: TIME_ZONE,
+  }).format(new Date());
+}
+
 /** "0300 1234567" from E.164 "+923001234567". */
 export function formatPhone(e164: string): string {
   const m = /^\+92(\d{3})(\d{7})$/.exec(e164);

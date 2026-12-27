@@ -84,13 +84,13 @@ A task becomes `[x]` only after its "done when" criteria in the plan pass. Updat
 - [x] **T6.3** `API_GAPS.md` review. _Verified:_ G1–G10 still accurate; nothing found in this pass is an API gap (D9 / D10 are frontend; the empty university list in the local DB is seed data, not an endpoint problem).
 - [x] **T6.4** Final review. _Verified on the final code:_ `npm run lint` clean, `npm run typecheck` 0 errors, production build OK (isolated copy; 105 kB shared JS). Preview server, temporary API and headless Chrome stopped. Open items carried forward: **T5.5 / D10** and Phase 7 (API-blocked).
 
-## Phase 7 — Blocked on the API
+## Phase 7 — Features that waited for the API
 
-- [!] **T7.1** Seat requests + "My requests". G1
-- [!] **T7.2** Click tracking. G2
-- [!] **T7.3** Map bbox / radius / draw. G3, G4
-- [!] **T7.4** Landmarks + seat photos. G5, G6
-- [!] **T7.5** Profile edit / "My hostel". G7, G8
+- [x] **T7.1** Seat requests + "My requests" (FR-101, G1). Form in the seat sheet, `/account/seat-requests` (status, cancel, contact), latest 3 on `/account`, header menu link. _Verified:_ scripted browser run against a copy of the dev database (send, duplicate, limit, accept, reject, cancel, cancel after accept, gender rule, guest login), list at 360 px without overflow, form and list in dark at 360 px, account in light at 1280 px. _Not exercised:_ load more, and the "closed by hostel" state.
+- [ ] **T7.2** Click tracking. G2 (now in the API; UI not started)
+- [ ] **T7.3** Map bbox / radius / draw. G3, G4 (now in the API; UI not started)
+- [ ] **T7.4** Landmarks + seat photos. G5, G6 (now in the API; UI not started)
+- [ ] **T7.5** Profile edit / "My hostel". G7, G8 (now in the API; UI not started)
 - [!] **T7.6** Live pricing on the landing page. G9
 
 ---
@@ -120,3 +120,6 @@ _Docs index:_ `docs/README.md` (added 2026-12-18 at the user's request) explains
 | 2026-12-18 | T3.4      | `/h/margalla…` at 390 px                    | ⚠️ dev overlay "1 issue" (D3), table wrap (D4)                                                       |
 | 2026-12-18 | T3.4      | DevTools console on `/h/…`, `/`, `/hostels` | ✅ no exceptions after the `useMe` hydration guard (only the expected guest 401s on `/me` + refresh) |
 | 2026-12-18 | T3.4      | `/h/…` at 360 px                            | ❌ scrollWidth 387 → `grid-cols-1` → ✅ 360                                                          |
+| 2026-12-27 | T7.1      | ESLint, Prettier, `tsc --noEmit`            | ✅ clean                                                                                             |
+| 2026-12-27 | T7.1      | Production build (isolated copy)            | ✅ `/account/seat-requests` 177 kB, `/h/[slug]` 201 kB first load, shared 105 kB                     |
+| 2026-12-27 | T7.1      | Seat request browser run (23 checks)        | ✅ all pass; no unexpected console errors                                                            |

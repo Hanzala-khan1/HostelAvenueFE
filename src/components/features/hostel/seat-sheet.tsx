@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarClock, Info, LogIn } from 'lucide-react';
+import { CalendarClock, LogIn } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Alert } from '@/components/ui/alert';
@@ -12,12 +12,12 @@ import { Link } from '@/i18n/navigation';
 import type { GenderType, PublicRoom, PublicSeat } from '@/lib/api/types';
 import { formatRent, formatShortDate } from '@/lib/utils/format';
 
+import { SeatRequestForm } from './seat-request-form';
 import { seatTone } from './seat-tile';
 
 /**
- * Seat details + "Request this seat" (FR-101). The request endpoints are not in the API yet
- * (API_GAPS G1), so students see a "coming soon" note pointing to the owner contact.
- * The gender rule is enforced by the API; the web only hides the button (APPLICATION_FLOWS FR-101).
+ * Seat details + "Request this seat" (FR-101): guests log in first, students get the form.
+ * The gender rule is enforced by the API; the web only hides the form (APPLICATION_FLOWS FR-101).
  */
 export function SeatSheet({
   selection,
@@ -83,18 +83,7 @@ export function SeatSheet({
               })}
             </Alert>
           ) : (
-            <>
-              <Button className="w-full" disabled aria-describedby="request-soon">
-                {t('hostel.requestSeat')}
-              </Button>
-              <p id="request-soon" className="text-small text-muted flex gap-2">
-                <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
-                {t('hostel.requestSoon')}
-              </p>
-              <Button asChild variant="outline" className="w-full" onClick={onClose}>
-                <a href="#contact">{t('hostel.contactTitle')}</a>
-              </Button>
-            </>
+            <SeatRequestForm key={seat.id} seat={seat} onClose={onClose} />
           )}
         </div>
       )}

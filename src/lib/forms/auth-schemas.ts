@@ -5,9 +5,17 @@ import { z } from 'zod';
 // the form via `validation.*`.
 
 export type Msg =
-  'required' | 'phone' | 'email' | 'passwordMin' | 'nameMin' | 'acceptTerms' | 'passwordMatch';
+  | 'required'
+  | 'phone'
+  | 'email'
+  | 'passwordMin'
+  | 'nameMin'
+  | 'acceptTerms'
+  | 'passwordMatch'
+  | 'moveInDate'
+  | 'messageMax';
 
-const msg = (key: Msg) => ({ message: key });
+export const msg = (key: Msg) => ({ message: key });
 
 /** Pakistani mobile in any common form (0300…, +92300…, 92300…). Display check only. */
 const PK_MOBILE = /^(?:\+92|0092|92|0)?3\d{9}$/;

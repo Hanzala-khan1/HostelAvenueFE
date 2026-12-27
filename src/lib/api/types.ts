@@ -36,6 +36,11 @@ export type ContactSource = NonNullable<
   NonNullable<operations['StudentHostelsController_contact']['parameters']['query']>['source']
 >;
 
+export type CreateSeatRequestInput = Schemas['CreateSeatRequestDto'];
+export type SeatRequest = Schemas['StudentSeatRequestDto'];
+export type SeatRequestPage = Schemas['StudentSeatRequestPageDto'];
+export type SeatRequestStatus = SeatRequest['status'];
+
 export type FinderPage = Schemas['FinderPageDto'];
 export type FinderCard = FinderPage['data'][number];
 export type FinderQuery = NonNullable<

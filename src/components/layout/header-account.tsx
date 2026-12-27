@@ -1,6 +1,6 @@
 'use client';
 
-import { LogOut, UserRound, LayoutDashboard } from 'lucide-react';
+import { ClipboardList, LayoutDashboard, LogOut, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
@@ -59,10 +59,16 @@ export function HeaderAccount() {
       </div>
       <div className="pt-1.5">
         {me.user.role === 'STUDENT' ? (
-          <Link role="menuitem" href="/account" className={dropdownItemClass}>
-            <UserRound aria-hidden className="text-muted size-4" />
-            {t('account')}
-          </Link>
+          <>
+            <Link role="menuitem" href="/account" className={dropdownItemClass}>
+              <UserRound aria-hidden className="text-muted size-4" />
+              {t('account')}
+            </Link>
+            <Link role="menuitem" href="/account/seat-requests" className={dropdownItemClass}>
+              <ClipboardList aria-hidden className="text-muted size-4" />
+              {t('seatRequests')}
+            </Link>
+          </>
         ) : (
           <a role="menuitem" href={dashboardUrl()} className={dropdownItemClass}>
             <LayoutDashboard aria-hidden className="text-muted size-4" />

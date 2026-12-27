@@ -10,18 +10,9 @@ import { useErrorMessage } from '@/hooks/use-error-message';
 import { useMe } from '@/hooks/use-me';
 import { useRevealContact } from '@/hooks/use-owner-contact';
 import { Link } from '@/i18n/navigation';
-import type { ContactSource } from '@/lib/api/types';
+import { currentSource } from '@/lib/utils/contact-source';
 import { formatPhone } from '@/lib/utils/format';
 import { dashboardUrl } from '@/lib/utils/links';
-
-/** Where the visitor came from (FR-70): our own links add `?from=finder|map|share`. */
-function currentSource(): ContactSource {
-  const from = new URLSearchParams(window.location.search).get('from');
-  if (from === 'finder') return 'FINDER';
-  if (from === 'map') return 'MAP';
-  if (from === 'share') return 'SHARE_LINK';
-  return 'DIRECT';
-}
 
 /**
  * FR-62: owner phone / WhatsApp for logged-in students only. Guests see "Log in to contact
