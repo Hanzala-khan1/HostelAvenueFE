@@ -64,6 +64,7 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
       isApiError(error) && (error.status === 400 || error.status === 404) ? 'invalid' : 'error';
   }
 
+  const pageCity = cities.find((c) => c.slug === page?.city.slug);
   const cityName = page ? localName(page.city) : city ? localName(city) : '';
 
   return (
@@ -90,7 +91,11 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
       </div>
 
       {page ? (
-        <ResultsList key={JSON.stringify(query)} initial={page} query={query} />
+        <ResultsList
+          initial={page}
+          query={query}
+          cityCenter={pageCity ? [pageCity.lat, pageCity.lng] : null}
+        />
       ) : (
         <EmptyState
           icon={failure === 'invalid' ? SearchX : ServerCrash}

@@ -349,17 +349,17 @@
   --subtle: #f1ece3;
 }
 
-/* Leaflet popups follow the theme. */
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
+/* Leaflet popups follow the theme. leaflet.css loads later, so these need the extra class. */
+.leaflet-container .leaflet-popup-content-wrapper,
+.leaflet-container .leaflet-popup-tip {
   background: var(--surface);
   color: var(--fg);
   box-shadow: var(--shadow-raised);
 }
-.leaflet-popup-content-wrapper {
+.leaflet-container .leaflet-popup-content-wrapper {
   border-radius: var(--radius-card);
 }
-.leaflet-container {
+.leaflet-container.leaflet-container {
   font-family: var(--font-sans);
 }
 

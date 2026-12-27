@@ -17,6 +17,9 @@ export const FILTER_KEYS = [
   'ac',
   'facilities',
   'availability',
+  'near',
+  'radiusKm',
+  'polygon',
   'sort',
 ] as const;
 export type FilterKey = (typeof FILTER_KEYS)[number];
@@ -27,16 +30,22 @@ export const ANY = 'any';
 const first = (v: string | string[] | undefined) =>
   (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
 const int = (v: string | undefined) => (v && /^\d+$/.test(v) ? Number(v) : undefined);
+const decimal = (v: string | undefined) => (v && /^\d+(\.\d+)?$/.test(v) ? Number(v) : undefined);
 
 export function toFinderQuery(params: SearchParams): FinderQuery {
   const gender = first(params.gender);
   const availability = first(params.availability);
   const sort = first(params.sort);
+  const university = first(params.university);
+  const metro = first(params.metro);
+  const near = first(params.near);
+  // "Nearest" needs a place: it falls back to the default order when the place is removed.
+  const hasPlace = Boolean(university || metro || near);
   return {
     city: first(params.city),
     area: first(params.area),
-    university: first(params.university),
-    metro: first(params.metro),
+    university,
+    metro,
     gender: gender === 'BOYS' || gender === 'GIRLS' ? gender : undefined,
     rentMin: int(first(params.rentMin)),
     rentMax: int(first(params.rentMax)),
@@ -47,7 +56,11 @@ export function toFinderQuery(params: SearchParams): FinderQuery {
       availability === 'now' || availability === 'next_month'
         ? (availability as FinderAvailability)
         : undefined,
-    sort: sort === 'RENT_ASC' || sort === 'DISTANCE' ? (sort as FinderSort) : undefined,
+    near,
+    radiusKm: decimal(first(params.radiusKm)),
+    polygon: first(params.polygon),
+    sort:
+      sort === 'RENT_ASC' || (sort === 'DISTANCE' && hasPlace) ? (sort as FinderSort) : undefined,
   };
 }
 
@@ -61,9 +74,14 @@ export function filterParams(params: SearchParams): Partial<Record<FilterKey, st
   return out;
 }
 
-/** Number of active filters (for the "Filters (3)" badge). City and sort don't count. */
+/** Number of active filters (for the "Filters (3)" badge). City and sort don't count; a radius counts once. */
 export function activeFilterCount(params: Partial<Record<FilterKey, string>>): number {
   return FILTER_KEYS.filter(
-    (k) => k !== 'city' && k !== 'sort' && params[k] && !(k === 'gender' && params[k] === ANY),
+    (k) =>
+      k !== 'city' &&
+      k !== 'sort' &&
+      k !== 'radiusKm' &&
+      params[k] &&
+      !(k === 'gender' && params[k] === ANY),
   ).length;
 }

@@ -2,6 +2,7 @@
 
 import { SlidersHorizontal } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, useTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -41,12 +42,13 @@ export function FinderFilters({
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Params>(params);
   const { me } = useMe();
+  const view = useSearchParams().get('view');
 
   const navigate = (next: Params) => {
-    const query = Object.fromEntries(Object.entries(next).filter(([, v]) => v)) as Record<
-      string,
-      string
-    >;
+    // The list / map choice is not a filter, but it stays while filters change.
+    const query = Object.fromEntries(
+      Object.entries({ ...next, view }).filter(([, v]) => v),
+    ) as Record<string, string>;
     startTransition(() => router.push({ pathname, query }, { scroll: false }));
   };
   const patch = (changes: Params) => navigate({ ...params, ...changes });
@@ -55,7 +57,11 @@ export function FinderFilters({
   const studentGender = me?.studentProfile?.gender;
   useEffect(() => {
     if (studentGender && !params.gender) {
-      const query = { ...params, gender: studentGender === 'MALE' ? 'BOYS' : 'GIRLS' };
+      const query = {
+        ...params,
+        gender: studentGender === 'MALE' ? 'BOYS' : 'GIRLS',
+        ...(view && { view }),
+      };
       router.replace({ pathname, query: query as Record<string, string> }, { scroll: false });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once the profile is known
@@ -139,7 +145,7 @@ export function FinderFilters({
           >
             <option value="">{t('sortRecommended')}</option>
             <option value="RENT_ASC">{t('sortRent')}</option>
-            {(params.university || params.metro) && (
+            {(params.university || params.metro || params.near) && (
               <option value="DISTANCE">{t('sortDistance')}</option>
             )}
           </Select>

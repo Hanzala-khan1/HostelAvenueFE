@@ -50,6 +50,9 @@ export type FinderCard = FinderPage['data'][number];
 export type FinderQuery = NonNullable<
   operations['PublicHostelsController_search']['parameters']['query']
 >;
+export type MapPinsPage = Schemas['FinderMapResponseDto'];
+export type MapPin = MapPinsPage['data'][number];
+export type MapQuery = operations['PublicHostelsController_map']['parameters']['query'];
 export type FinderSort = NonNullable<FinderQuery['sort']>;
 export type FinderAvailability = NonNullable<FinderQuery['availability']>;
 
