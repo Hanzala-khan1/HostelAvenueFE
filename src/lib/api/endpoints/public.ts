@@ -9,12 +9,14 @@ import type {
   FinderQuery,
   Landmark,
   PublicHostel,
+  PublicPlans,
 } from '../types';
 
 // `/public/*` — no login, used by Server Components with ISR (APPLICATION_FLOWS Module 10).
 
 const MASTER_DATA_REVALIDATE = 3600;
 
+export const PLANS_TAG = 'plans';
 export const publicHostelTag = (slug: string) => `hostel:${slug}`;
 
 /** FR-60 / FR-61. Throws ApiError 404 when the hostel is not listed. */
@@ -69,4 +71,12 @@ export async function getFacilities() {
     revalidate: MASTER_DATA_REVALIDATE,
   });
   return res.data;
+}
+
+/**
+ * FR-94: price list of the landing page. The API revalidates `/` when an admin changes it;
+ * `/api/revalidate` then drops this tag, because `revalidatePath` alone keeps the fetched data.
+ */
+export function getPublicPlans() {
+  return serverGet<PublicPlans>('/public/plans', { revalidate: 60, tags: [PLANS_TAG] });
 }

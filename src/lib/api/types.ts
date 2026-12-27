@@ -56,6 +56,7 @@ export type MapQuery = operations['PublicHostelsController_map']['parameters']['
 export type FinderSort = NonNullable<FinderQuery['sort']>;
 export type FinderAvailability = NonNullable<FinderQuery['availability']>;
 
+export type PublicPlans = Schemas['PublicPlansDto'];
 export type City = Schemas['PublicCityListDto']['data'][number];
 export type Area = Schemas['PublicAreaListDto']['data'][number];
 export type Landmark = Schemas['PublicLandmarkListDto']['data'][number];

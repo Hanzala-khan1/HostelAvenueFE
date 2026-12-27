@@ -23,12 +23,18 @@ import suite from '@/assets/photos/suite.jpg';
 import { FacilityIcon } from '@/components/features/hostel/facility-icon';
 import { HostelCard } from '@/components/features/hostel/hostel-card';
 import { HeroSearch } from '@/components/features/landing/hero-search';
+import { PricingPanel } from '@/components/features/landing/pricing-panel';
 import { SeatBoardPreview } from '@/components/features/landing/seat-board-preview';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
-import { getCities, getFacilities, searchHostels } from '@/lib/api/endpoints/public';
+import {
+  getCities,
+  getFacilities,
+  getPublicPlans,
+  searchHostels,
+} from '@/lib/api/endpoints/public';
 import type { City, FacilityOption, FinderCard } from '@/lib/api/types';
 import { localName } from '@/lib/utils/format';
 import { dashboardUrl, supportWhatsappUrl } from '@/lib/utils/links';
@@ -53,9 +59,10 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('home');
 
-  const [cities, facilities] = await Promise.all([
+  const [cities, facilities, pricing] = await Promise.all([
     getCities().catch((): City[] => []),
     getFacilities().catch((): FacilityOption[] => []),
+    getPublicPlans().catch(() => null),
   ]);
   const firstCity = cities[0];
   const featured: FinderCard[] = firstCity
@@ -77,13 +84,6 @@ export default async function HomePage({ params }: Props) {
     { Icon: Wallet, title: t('benefit1Title'), text: t('benefit1Text') },
     { Icon: Eye, title: t('benefit2Title'), text: t('benefit2Text') },
     { Icon: ClipboardList, title: t('benefit3Title'), text: t('benefit3Text') },
-  ];
-  const pricingPoints = [t('price1'), t('price2'), t('price3'), t('price4')];
-  const tiers = [
-    { name: t('tierTrial'), seats: t('tierTrialSeats') },
-    { name: t('tierBasic'), seats: t('tierBasicSeats') },
-    { name: t('tierStandard'), seats: t('tierStandardSeats') },
-    { name: t('tierPremium'), seats: t('tierPremiumSeats') },
   ];
 
   return (
@@ -450,44 +450,7 @@ export default async function HomePage({ params }: Props) {
 
           {/* Pricing model + founding partner offer */}
           <div className="mt-24 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-            <div className="reveal border-border bg-bg rounded-[var(--radius-card)] border p-7 sm:p-10">
-              <p className="text-eyebrow text-accent-text flex items-center gap-3">
-                <span aria-hidden className="gold-rule" />
-                {t('pricingEyebrow')}
-              </p>
-              <h3 className="text-h1 text-heading mt-4">{t('pricingTitle')}</h3>
-              <p className="text-muted mt-3">{t('pricingText')}</p>
-              <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
-                {pricingPoints.map((p) => (
-                  <li key={p} className="text-small flex gap-3">
-                    <Check aria-hidden className="text-accent-text mt-0.5 size-4 shrink-0" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <div className="border-accent bg-surface mt-8 border-s-2 px-5 py-4">
-                <p className="text-small font-semibold">{t('pricingExampleTitle')}</p>
-                <p className="text-small text-muted mt-1">{t('pricingExample')}</p>
-              </div>
-              <ul className="border-border bg-border mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border sm:grid-cols-4">
-                {tiers.map((tier, i) => (
-                  <li
-                    key={tier.name}
-                    className={i === 0 ? 'bg-night text-night-fg p-4' : 'bg-surface p-4'}
-                  >
-                    <p className="font-display text-xl font-medium">{tier.name}</p>
-                    <p
-                      className={
-                        i === 0 ? 'text-accent mt-0.5 text-xs' : 'text-muted mt-0.5 text-xs'
-                      }
-                    >
-                      {tier.seats}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-muted mt-5 text-xs">{t('pricingRateNote')}</p>
-            </div>
+            <PricingPanel pricing={pricing} />
 
             <div className="reveal night-gradient text-night-fg ring-accent/30 relative flex flex-col overflow-hidden rounded-[var(--radius-card)] p-7 ring-1 sm:p-10">
               <p className="border-accent/50 text-accent inline-flex items-center gap-2 self-start border px-3 py-1.5 text-[0.6875rem] font-semibold tracking-[0.2em] uppercase">

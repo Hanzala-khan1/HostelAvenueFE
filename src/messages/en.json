@@ -122,7 +122,18 @@
     "citiesTitle": "Where you'll find us",
     "citiesText": "Hostels close to universities, metro stations and the places you study and work.",
     "cityExplore": "Explore hostels",
-    "finalEyebrow": "Your next semester"
+    "finalEyebrow": "Your next semester",
+    "trialFeatures": "Every feature included",
+    "trialDays": "{count, plural, one {# day free} other {# days free}}",
+    "planUnlimited": "Any number of seats",
+    "planMaxSeats": "Up to {count} seats",
+    "planMinSeats": "Billed for at least {count} seats",
+    "perSeatMonth": "per seat / month",
+    "packagesTitle": "Pay in advance and save",
+    "packagePercent": "{months} months: {percent}% off",
+    "packageFreeMonths": "{months} months: {free, plural, one {# month} other {# months}} free",
+    "billingTitle": "How billing works",
+    "billingText": "You pay for every seat in your hostel, taken or free. Add a room later and the new seats are billed from the next bill."
   },
   "finder": {
     "metaTitle": "Hostels with free seats",

@@ -4,9 +4,10 @@ import { z } from 'zod';
 
 import { serverEnv } from '@/config/env';
 import { routing } from '@/i18n/routing';
+import { PLANS_TAG } from '@/lib/api/endpoints/public';
 
 /**
- * On-demand ISR, called by the API after a hostel's public data changes (TECH_STACK §4):
+ * On-demand ISR, called by the API after a hostel's public data or the plan prices change (TECH_STACK §4):
  * `POST /api/revalidate`, `Authorization: Bearer <REVALIDATE_SECRET>`, body
  * `{ "paths": ["/h/<slug>", …] }` (1–100 locale-less paths). Any 2xx = done.
  */
@@ -44,6 +45,7 @@ export async function POST(request: NextRequest) {
   for (const path of parsed.data.paths) {
     const hostel = /^\/h\/([^/]+)$/.exec(path);
     if (hostel?.[1]) revalidateTag(`hostel:${hostel[1]}`);
+    if (path === '/') revalidateTag(PLANS_TAG);
     for (const locale of routing.locales) revalidatePath(`/${locale}${path === '/' ? '' : path}`);
   }
   revalidateTag('finder');

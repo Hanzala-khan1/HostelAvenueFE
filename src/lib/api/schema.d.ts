@@ -1500,6 +1500,23 @@ export interface paths {
         patch: operations["AdminSubscriptionsController_updatePackage"];
         trace?: never;
     };
+    "/api/v1/public/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plans with a price, free trial days and prepaid discounts */
+        get: operations["PublicPlansController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/hostels/{hostelId}/residents": {
         parameters: {
             query?: never;
@@ -4398,6 +4415,36 @@ export interface components {
             /** @description Percent (1–100) or free months */
             discountValue?: number;
             isActive?: boolean;
+        };
+        PublicPlansDto: {
+            /** @description Free trial of a new hostel; null = no trial */
+            trialDays: number | null;
+            /** @description Active plans with a price, cheapest first; empty until the Super Admin sets one */
+            plans: {
+                code: string;
+                name: string;
+                /** @description null = unlimited */
+                maxSeats: number | null;
+                /** @description Per seat per month, unless the city has its own */
+                ratePerSeat: number;
+                /** @description A smaller hostel pays for this many seats */
+                minBillableSeats: number;
+                /** @description Active cities with their own rate */
+                cityRates: {
+                    citySlug: string;
+                    cityNameEn: string;
+                    cityNameUr: string;
+                    ratePerSeat: number;
+                }[];
+            }[];
+            /** @description Discounts for paying in advance, one per number of months */
+            packages: {
+                prepayMonths: number;
+                /** @enum {string} */
+                discountType: "PERCENT" | "FREE_MONTHS";
+                /** @description Percent, or free months */
+                discountValue: number;
+            }[];
         };
         CreateResidentDto: {
             fullName: string;
@@ -10449,6 +10496,34 @@ export interface operations {
             };
             /** @description NOT_FOUND */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    PublicPlansController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicPlansDto"];
+                };
+            };
+            /** @description TOO_MANY_REQUESTS */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

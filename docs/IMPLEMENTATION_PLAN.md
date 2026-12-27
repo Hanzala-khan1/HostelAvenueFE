@@ -174,7 +174,7 @@ Status legend (used in `IMPLEMENTATION_PROGRESS.md`): `[ ]` pending · `[~]` in 
 | T6.3 | `API_GAPS.md` reviewed; new gaps appended                               | Up to date                                  |
 | T6.4 | Final review + summary to the user                                      | Report delivered                            |
 
-### Phase 7 — Features that waited for the API (G1–G8 are available since 2026-12-27; G9 is still open)
+### Phase 7 — Features that waited for the API (G1–G9 are available since 2026-12-27)
 
 | ID   | Feature                                            | Gap    |
 | ---- | -------------------------------------------------- | ------ |
@@ -194,7 +194,7 @@ T1.* ─► T2.1 ─► T2.2 ─► T2.3 ─► T2.4 ─► T3.1 … T3.8 ─►
                   │                ▲
                   └──── T2.5 ──────┘ (photos needed by T3.1, T3.5)
 T3.2 (card) ─► T3.1 (featured row) and T3.3 (finder)
-T7.6 ─ blocked externally (API_GAPS G9); T7.1–T7.5 are independent of the redesign
+T7.1–T7.6 are independent of the redesign
 ```
 
 ## 5. Testing strategy
