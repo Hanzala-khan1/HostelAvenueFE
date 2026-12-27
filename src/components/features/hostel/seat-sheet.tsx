@@ -13,6 +13,7 @@ import { Link } from '@/i18n/navigation';
 import type { GenderType, PublicRoom, PublicSeat } from '@/lib/api/types';
 import { formatRent, formatShortDate } from '@/lib/utils/format';
 
+import { SeatPhotos } from './seat-photos';
 import { SeatRequestForm } from './seat-request-form';
 import { seatTone } from './seat-tile';
 
@@ -50,6 +51,7 @@ export function SeatSheet({
     >
       {seat && room && (
         <div className="space-y-4 pb-2">
+          <SeatPhotos key={seat.id} photos={seat.photos} seat={seat.label} />
           <div
             className={`flex items-center justify-between rounded-[var(--radius-control)] border p-3 ${seatTone[seat.status]}`}
           >

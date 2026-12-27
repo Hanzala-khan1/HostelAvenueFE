@@ -145,6 +145,7 @@ export function RoomsExplorer({
                               label={seat.label}
                               status={seat.status}
                               availableFrom={seat.availableFrom}
+                              photoCount={seat.photos.length}
                               selected={selected?.seat.id === seat.id}
                               onSelect={() => setSelected({ room, seat })}
                             />

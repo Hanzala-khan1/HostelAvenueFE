@@ -7,6 +7,7 @@ import { AvailabilityTable } from '@/components/features/hostel/availability-tab
 import { FreshnessLabel, GenderBadge, VerifiedBadge } from '@/components/features/hostel/badges';
 import { ContactOwner } from '@/components/features/hostel/contact-owner';
 import { FacilityIcon } from '@/components/features/hostel/facility-icon';
+import { NearbyLandmarks } from '@/components/features/hostel/nearby-landmarks';
 import { PageView } from '@/components/features/hostel/page-view';
 import { PhotoGallery } from '@/components/features/hostel/photo-gallery';
 import { RoomsExplorer } from '@/components/features/hostel/rooms-explorer';
@@ -217,6 +218,16 @@ export default async function HostelPage({ params }: { params: Params }) {
                   </p>
                 </div>
               )}
+            </section>
+          )}
+
+          {hostel.landmarks.length > 0 && (
+            <section aria-labelledby="nearby">
+              <h2 id="nearby" className="text-h2 mb-1">
+                {t('nearbyTitle')}
+              </h2>
+              <p className="text-small text-muted mb-4">{t('nearbyHint')}</p>
+              <NearbyLandmarks landmarks={hostel.landmarks} citySlug={hostel.city.slug} />
             </section>
           )}
 

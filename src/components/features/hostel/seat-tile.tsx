@@ -1,4 +1,4 @@
-import { BedSingle } from 'lucide-react';
+import { BedSingle, Camera } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import type { SeatStatus } from '@/lib/api/types';
@@ -25,12 +25,15 @@ export function SeatTile({
   label,
   status,
   availableFrom,
+  photoCount = 0,
   onSelect,
   selected,
 }: {
   label: string;
   status: SeatStatus;
   availableFrom: string | null;
+  /** Shows a camera mark on seats that open a sheet with photos (FR-19). */
+  photoCount?: number;
   onSelect?: () => void;
   selected?: boolean;
 }) {
@@ -62,14 +65,20 @@ export function SeatTile({
         type="button"
         onClick={onSelect}
         aria-pressed={selected}
-        aria-label={`${label} — ${text}`}
+        aria-label={
+          photoCount > 0
+            ? `${label} — ${text}, ${t('photos', { count: photoCount })}`
+            : `${label} — ${text}`
+        }
         className={cn(
           classes,
+          'relative',
           'hover:shadow-card transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 active:translate-y-0',
           selected && 'ring-accent ring-offset-surface ring-2 ring-offset-2',
         )}
       >
         {content}
+        {photoCount > 0 && <Camera aria-hidden className="absolute end-1.5 top-1.5 size-3.5" />}
       </button>
     );
   }
