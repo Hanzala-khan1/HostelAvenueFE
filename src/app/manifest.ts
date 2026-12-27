@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Hostel Avenue',
     short_name: 'Hostel Avenue',
-    description: 'Find a hostel seat in Islamabad & Rawalpindi — live seat availability and rent.',
+    description: 'Find a hostel seat — live seat availability and rent.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

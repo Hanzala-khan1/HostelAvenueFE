@@ -17,10 +17,11 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { isApiError } from '@/lib/api/errors';
 import type { RegisterStudentInput } from '@/lib/api/types';
 import { occupationInput, signupSchema, type SignupForm } from '@/lib/forms/auth-schemas';
+import type { UniversityGroup } from '@/lib/utils/universities';
 import { cn } from '@/lib/utils/cn';
 import { safeNextPath } from '@/lib/utils/safe-next';
 
-import { OccupationFields, type UniversityGroup } from './occupation-fields';
+import { OccupationFields } from './occupation-fields';
 import { PasswordInput } from './password-input';
 
 /** FR-100: student account = name, phone, password, optional email + required profile. */

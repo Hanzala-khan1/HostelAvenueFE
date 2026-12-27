@@ -32,16 +32,21 @@ import type { Locale } from '@/i18n/routing';
 import {
   getCities,
   getFacilities,
+  getHostelCities,
   getPublicPlans,
   searchHostels,
 } from '@/lib/api/endpoints/public';
-import type { City, FacilityOption, FinderCard } from '@/lib/api/types';
+import type { City, FacilityOption, FinderCard, HostelCity } from '@/lib/api/types';
+import { cityLine } from '@/lib/utils/city-names';
 import { localName } from '@/lib/utils/format';
 import { dashboardUrl, supportWhatsappUrl } from '@/lib/utils/links';
 
 // Landing page (FR-94), ISR. Next.js uses the shortest revalidate of the page's fetches, and the
 // featured-hostels query (finder) revalidates every 60 s, so the page does too.
 export const revalidate = 60;
+
+const FEATURED = 3;
+const CITIES_SHOWN = 6;
 
 type Props = { params: Promise<{ locale: Locale }> };
 
@@ -59,17 +64,22 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('home');
 
-  const [cities, facilities, pricing] = await Promise.all([
+  const [cities, hostelCities, facilities, pricing, recommended] = await Promise.all([
     getCities().catch((): City[] => []),
+    getHostelCities().catch((): HostelCity[] => []),
     getFacilities().catch((): FacilityOption[] => []),
     getPublicPlans().catch(() => null),
+    // No city: the API uses its default city.
+    searchHostels({ limit: FEATURED }).catch(() => null),
   ]);
-  const firstCity = cities[0];
-  const featured: FinderCard[] = firstCity
-    ? await searchHostels({ city: firstCity.slug, limit: 3 })
-        .then((page) => page.data)
-        .catch(() => [])
-    : [];
+  // The default city, or the one with the most hostels while the default has none.
+  const topCity = hostelCities[0];
+  const page =
+    recommended?.data.length === 0 && topCity
+      ? await searchHostels({ city: topCity.slug, limit: FEATURED }).catch(() => null)
+      : recommended;
+  const featured: FinderCard[] = page?.data ?? [];
+  const featuredCity = page?.city;
   const filterable = facilities.filter((f) => f.isFilterable).slice(0, 8);
 
   const demoUrl = supportWhatsappUrl(t('demoMessage'));
@@ -103,7 +113,7 @@ export default async function HomePage({ params }: Props) {
           <div className="max-w-3xl motion-safe:animate-[rise_900ms_cubic-bezier(.2,.7,.2,1)_both]">
             <p className="text-eyebrow text-accent flex items-center gap-3">
               <span aria-hidden className="gold-rule" />
-              {t('eyebrow')}
+              {cityLine(hostelCities) ?? t('eyebrow')}
             </p>
             <h1 className="text-display mt-5 text-balance">
               {t.rich('heroTitle', { gold: (chunks) => <em className="text-gold">{chunks}</em> })}
@@ -125,7 +135,11 @@ export default async function HomePage({ params }: Props) {
           </div>
 
           <div className="mt-12 motion-safe:animate-[rise_900ms_200ms_cubic-bezier(.2,.7,.2,1)_both] sm:mt-16">
-            <HeroSearch cities={cities} />
+            <HeroSearch
+              cities={cities}
+              hostelCities={hostelCities}
+              defaultCity={featuredCity?.slug}
+            />
             <ul className="text-small text-night-fg/80 mt-5 flex flex-wrap gap-x-7 gap-y-2">
               {[t('trust1'), t('trust2'), t('trust3')].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
@@ -202,7 +216,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       {/* ── Featured hostels (live data) ─────────────────────────────────────── */}
-      {featured.length > 0 && firstCity && (
+      {featured.length > 0 && featuredCity && (
         <section aria-labelledby="featured" className="border-border bg-surface border-y">
           <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-6">
@@ -210,10 +224,10 @@ export default async function HomePage({ params }: Props) {
                 id="featured"
                 eyebrow={t('featuredEyebrow')}
                 title={t('featuredTitle')}
-                lead={t('featuredText', { city: localName(firstCity) })}
+                lead={t('featuredText', { city: localName(featuredCity) })}
               />
               <Link
-                href={{ pathname: '/hostels', query: { city: firstCity.slug } }}
+                href={{ pathname: '/hostels', query: { city: featuredCity.slug } }}
                 className="group text-primary-text inline-flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.18em] uppercase"
               >
                 {t('featuredAll')}
@@ -316,14 +330,14 @@ export default async function HomePage({ params }: Props) {
               lead={t('amenitiesText')}
               inverse
             />
-            {filterable.length > 0 && firstCity && (
+            {filterable.length > 0 && featuredCity && (
               <ul className="mt-12 grid grid-cols-2 border-s border-t border-white/10 sm:grid-cols-4">
                 {filterable.map((f) => (
                   <li key={f.id} className="border-e border-b border-white/10">
                     <Link
                       href={{
                         pathname: '/hostels',
-                        query: { city: firstCity.slug, facilities: f.code },
+                        query: { city: featuredCity.slug, facilities: f.code },
                       }}
                       className="group flex h-full flex-col items-start gap-4 p-5 transition-colors duration-300 hover:bg-white/[0.05]"
                     >
@@ -344,7 +358,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       {/* ── Locations ────────────────────────────────────────────────────────── */}
-      {cities.length > 0 && (
+      {hostelCities.length > 0 && (
         <section
           aria-labelledby="cities"
           className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8"
@@ -357,7 +371,7 @@ export default async function HomePage({ params }: Props) {
               lead={t('citiesText')}
             />
             <ul className="border-border border-t">
-              {cities.map((city, i) => (
+              {hostelCities.slice(0, CITIES_SHOWN).map((city, i) => (
                 <li key={city.id} className="reveal border-border border-b">
                   <Link
                     href={{ pathname: '/hostels', query: { city: city.slug } }}

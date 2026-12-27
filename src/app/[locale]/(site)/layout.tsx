@@ -1,10 +1,20 @@
 import { setRequestLocale } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SupportButton } from '@/components/layout/support-button';
 import { SkipLink } from '@/components/layout/skip-link';
 import type { Locale } from '@/i18n/routing';
+import { getHostelCities } from '@/lib/api/endpoints/public';
+
+/**
+ * Fetches in its own boundary: a fetch awaited in the layout itself delays the shell and React then
+ * reports hydration mismatches on streamed pages (#418).
+ */
+async function FooterWithCities() {
+  return <SiteFooter cities={await getHostelCities().catch(() => [])} />;
+}
 
 export default async function SiteLayout({
   children,
@@ -22,7 +32,9 @@ export default async function SiteLayout({
       <main id="main" className="flex-1">
         {children}
       </main>
-      <SiteFooter />
+      <Suspense fallback={<SiteFooter />}>
+        <FooterWithCities />
+      </Suspense>
       <SupportButton />
     </>
   );

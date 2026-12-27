@@ -1,9 +1,9 @@
 import { Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { CityOptions } from '@/components/features/finder/city-options';
 import { Select } from '@/components/ui/input';
-import type { City } from '@/lib/api/types';
-import { localName } from '@/lib/utils/format';
+import type { City, HostelCity } from '@/lib/api/types';
 
 const fieldSelect =
   'h-8 border-0 bg-transparent px-0 pe-7 text-[1rem] font-medium shadow-none focus:ring-0';
@@ -11,7 +11,16 @@ const fieldLabel =
   'block px-5 py-3.5 transition-[background-color,box-shadow] hover:bg-subtle focus-within:bg-subtle focus-within:shadow-[inset_0_0_0_2px_var(--focus-ring)] sm:py-4';
 
 /** FR-57 search box. A plain GET form → /hostels?city=&gender=&rentMax= (works without JS). */
-export function HeroSearch({ cities }: { cities: City[] }) {
+export function HeroSearch({
+  cities,
+  hostelCities,
+  defaultCity,
+}: {
+  cities: City[];
+  hostelCities: HostelCity[];
+  /** Slug; undefined = the API decides. */
+  defaultCity: string | undefined;
+}) {
   const t = useTranslations('home');
   const tc = useTranslations('common');
   return (
@@ -23,13 +32,9 @@ export function HeroSearch({ cities }: { cities: City[] }) {
     >
       <label className={fieldLabel}>
         <span className="text-eyebrow text-accent-text block">{t('searchCity')}</span>
-        <Select name="city" defaultValue={cities[0]?.slug} className={fieldSelect}>
-          {cities.length === 0 && <option value="islamabad">Islamabad</option>}
-          {cities.map((c) => (
-            <option key={c.id} value={c.slug}>
-              {localName(c)}
-            </option>
-          ))}
+        <Select name="city" defaultValue={defaultCity ?? ''} className={fieldSelect}>
+          {defaultCity === undefined && <option value="">{t('searchDefaultCity')}</option>}
+          <CityOptions cities={cities} hostelCities={hostelCities} />
         </Select>
       </label>
       <label className={`${fieldLabel} border-border border-t sm:border-s sm:border-t-0`}>

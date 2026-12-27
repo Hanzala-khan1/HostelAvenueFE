@@ -4,10 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import {
-  OccupationFields,
-  type UniversityGroup,
-} from '@/components/features/auth/occupation-fields';
+import { OccupationFields } from '@/components/features/auth/occupation-fields';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -23,6 +20,7 @@ import {
   UNLISTED_UNIVERSITY,
   type OccupationForm,
 } from '@/lib/forms/auth-schemas';
+import type { UniversityGroup } from '@/lib/utils/universities';
 
 /** FR-100: occupation, university / company and its location. Gender only via support (A20). */
 export function EditProfileDialog({

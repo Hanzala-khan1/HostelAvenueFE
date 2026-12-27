@@ -1,11 +1,20 @@
 import { BedDouble, ShieldCheck, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import authRoom from '@/assets/photos/auth-room.jpg';
 import { Logo } from '@/components/layout/logo';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
+import { getHostelCities } from '@/lib/api/endpoints/public';
+import { cityLine } from '@/lib/utils/city-names';
+
+/** In its own boundary, so the layout never waits for a fetch (see the `(site)` layout). */
+async function CityNames() {
+  const line = cityLine(await getHostelCities().catch(() => []));
+  return line && <> · {line}</>;
+}
 
 /**
  * Login / signup / password screens. Desktop: split layout with a photographic brand panel.
@@ -70,7 +79,10 @@ export default async function AuthLayout({
               ))}
             </ul>
             <p className="text-night-muted mt-12 border-t border-white/15 pt-6 text-xs tracking-[0.2em] uppercase">
-              {t('footer')}
+              {t('eyebrow')}
+              <Suspense>
+                <CityNames />
+              </Suspense>
             </p>
           </div>
         </div>

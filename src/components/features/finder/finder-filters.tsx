@@ -12,10 +12,12 @@ import { Field } from '@/components/ui/field';
 import { Input, Select } from '@/components/ui/input';
 import { useMe } from '@/hooks/use-me';
 import { usePathname, useRouter } from '@/i18n/navigation';
-import type { Area, City, FacilityOption, Landmark } from '@/lib/api/types';
+import type { Area, City, FacilityOption, HostelCity, Landmark } from '@/lib/api/types';
 import { ANY, activeFilterCount, type FilterKey } from '@/lib/finder/url';
 import { cn } from '@/lib/utils/cn';
 import { localName } from '@/lib/utils/format';
+
+import { CityOptions } from './city-options';
 
 type Params = Partial<Record<FilterKey, string>>;
 
@@ -24,12 +26,17 @@ const SEATERS = ['1', '2', '3', '4', '5'];
 export function FinderFilters({
   params,
   cities,
+  hostelCities,
+  citySlug,
   areas,
   universities,
   facilities,
 }: {
   params: Params;
   cities: City[];
+  hostelCities: HostelCity[];
+  /** The city of the results (the URL may not name one). */
+  citySlug: string | undefined;
   areas: Area[];
   universities: Landmark[];
   facilities: FacilityOption[];
@@ -89,15 +96,12 @@ export function FinderFilters({
         <div className="w-40">
           <Select
             id="city-quick"
-            value={params.city ?? cities[0]?.slug ?? ''}
+            value={citySlug ?? ''}
             onChange={(e) => navigate({ city: e.target.value, gender: params.gender })}
             className="text-small h-9 rounded-full"
           >
-            {cities.map((c) => (
-              <option key={c.id} value={c.slug}>
-                {localName(c)}
-              </option>
-            ))}
+            {!citySlug && <option value="">{t('city')}</option>}
+            <CityOptions cities={cities} hostelCities={hostelCities} />
           </Select>
         </div>
         <Chip

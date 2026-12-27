@@ -2,7 +2,9 @@
   "meta": {
     "siteName": "Hostel Avenue",
     "tagline": "Find a hostel seat with real availability",
-    "description": "Search hostels in Islamabad and Rawalpindi. See free seats room by room, rent per room type and facilities — free for students."
+    "description": "Search hostels in {cities}. See free seats room by room, rent per room type and facilities — free for students.",
+    "moreCities": "more cities",
+    "allCities": "Pakistan"
   },
   "nav": {
     "home": "Hostel Avenue home",
@@ -27,10 +29,12 @@
     "seater": "{count}-seater",
     "perSeat": "per seat / month",
     "optional": "optional",
-    "retry": "Try again"
+    "retry": "Try again",
+    "citiesWithHostels": "Cities with hostels",
+    "otherCities": "Other cities"
   },
   "home": {
-    "eyebrow": "Islamabad · Rawalpindi",
+    "eyebrow": "Hostels in Pakistan",
     "heroTitle": "A hostel that feels like <gold>home</gold> — found in minutes.",
     "heroSubtitle": "See free seats room by room, the rent for every room type and the real facilities — kept up to date by the hostels themselves. Free for students.",
     "searchCity": "City",
@@ -133,7 +137,8 @@
     "packagePercent": "{months} months: {percent}% off",
     "packageFreeMonths": "{months} months: {free, plural, one {# month} other {# months}} free",
     "billingTitle": "How billing works",
-    "billingText": "You pay for every seat in your hostel, taken or free. Add a room later and the new seats are billed from the next bill."
+    "billingText": "You pay for every seat in your hostel, taken or free. Add a room later and the new seats are billed from the next bill.",
+    "searchDefaultCity": "Choose a city"
   },
   "finder": {
     "metaTitle": "Hostels with free seats",
@@ -420,7 +425,7 @@
     "logout": "Log out"
   },
   "footer": {
-    "about": "Find hostel seats with real availability in Islamabad & Rawalpindi — and manage your hostel in one place.",
+    "about": "Find hostel seats with real availability in {cities} — and manage your hostel in one place.",
     "students": "Students",
     "owners": "Hostel owners",
     "findHostels": "Find hostels",
@@ -435,7 +440,8 @@
     "tagline": "Find a hostel that feels like <gold>home</gold>.",
     "studentLogin": "Student log in",
     "help": "Help & legal",
-    "region": "Islamabad · Rawalpindi"
+    "moreCities": "more cities",
+    "allCities": "Pakistan"
   },
   "legal": {
     "version": "Version {version}",
@@ -550,7 +556,6 @@
     "point1": "See free seats room by room, with rent per seat",
     "point2": "Owner phone and WhatsApp only for logged-in students",
     "point3": "Free for students — no hidden charges",
-    "footer": "Hostel Avenue · Islamabad & Rawalpindi",
     "eyebrow": "Hostel Avenue"
   }
 }

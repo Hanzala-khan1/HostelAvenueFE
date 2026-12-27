@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { finderApi } from '@/lib/api/endpoints/finder';
 import { studentApi } from '@/lib/api/endpoints/student';
 import type { MeResponse, UpdateStudentProfileInput } from '@/lib/api/types';
+import { groupByCity } from '@/lib/utils/universities';
 
 import { queryKeys } from './query-keys';
 
@@ -12,16 +13,7 @@ import { queryKeys } from './query-keys';
 export function useUniversityGroups() {
   return useQuery({
     queryKey: queryKeys.universities,
-    queryFn: async () => {
-      const { data: cities } = await finderApi.cities();
-      const groups = await Promise.all(
-        cities.map(async (city) => ({
-          city,
-          universities: (await finderApi.universities(city.id)).data,
-        })),
-      );
-      return groups.filter((g) => g.universities.length > 0);
-    },
+    queryFn: async () => groupByCity((await finderApi.universities()).data),
     staleTime: 3_600_000,
   });
 }

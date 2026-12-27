@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import { buttonClasses } from '@/components/ui/button';
 import { publicEnv } from '@/config/env';
 import { Link } from '@/i18n/navigation';
+import type { HostelCity } from '@/lib/api/types';
+import { cityLine, citySentence } from '@/lib/utils/city-names';
 import { dashboardUrl, supportWhatsappUrl } from '@/lib/utils/links';
 
 import { Logo } from './logo';
@@ -12,7 +14,8 @@ const linkClass =
   'text-night-muted hover:text-night-fg inline-block py-1 transition-colors duration-300';
 const headingClass = 'text-eyebrow text-accent mb-4';
 
-export function SiteFooter() {
+/** `cities` is missing on the not-found page, which cannot fetch (client component tree). */
+export function SiteFooter({ cities = [] }: { cities?: HostelCity[] }) {
   const t = useTranslations('footer');
   const whatsapp = supportWhatsappUrl(t('supportMessage'));
   return (
@@ -32,7 +35,9 @@ export function SiteFooter() {
         <div className="text-small grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="space-y-5">
             <Logo inverse />
-            <p className="text-night-muted max-w-xs">{t('about')}</p>
+            <p className="text-night-muted max-w-xs">
+              {t('about', { cities: citySentence(cities, t('moreCities')) ?? t('allCities') })}
+            </p>
             {(publicEnv.contactName || publicEnv.contactPhone) && (
               <p className="text-night-muted">
                 {publicEnv.contactName}
@@ -116,7 +121,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="text-night-muted mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs sm:px-6 lg:px-8">
           <p>{t('rights', { year: new Date().getFullYear() })}</p>
-          <p className="tracking-[0.2em] uppercase">{t('region')}</p>
+          <p className="tracking-[0.2em] uppercase">{cityLine(cities) ?? t('allCities')}</p>
         </div>
       </div>
     </footer>

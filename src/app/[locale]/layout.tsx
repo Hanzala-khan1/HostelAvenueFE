@@ -5,6 +5,8 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { publicEnv } from '@/config/env';
+import { getHostelCities } from '@/lib/api/endpoints/public';
+import { citySentence } from '@/lib/utils/city-names';
 import { routing } from '@/i18n/routing';
 import { AppProviders } from '@/providers/app-providers';
 
@@ -36,10 +38,13 @@ export async function generateMetadata({
     locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
     namespace: 'meta',
   });
+  const cities = await getHostelCities().catch(() => []);
   return {
     metadataBase: new URL(publicEnv.siteUrl),
     title: { default: `${t('siteName')} — ${t('tagline')}`, template: `%s · ${t('siteName')}` },
-    description: t('description'),
+    description: t('description', {
+      cities: citySentence(cities, t('moreCities')) ?? t('allCities'),
+    }),
     applicationName: t('siteName'),
     alternates: { canonical: '/' },
     openGraph: {

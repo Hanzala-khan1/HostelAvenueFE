@@ -657,6 +657,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/hostels/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Cities with listed hostels and their number, most hostels first */
+        get: operations["PublicHostelsController_cities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/hostels/{slug}": {
         parameters: {
             query?: never;
@@ -1234,6 +1251,23 @@ export interface paths {
         };
         /** Active metro stations of an active city */
         get: operations["PublicMasterDataController_metroStations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/master-data/universities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active universities of all active cities (student signup, profile) */
+        get: operations["PublicMasterDataController_allUniversities"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3157,6 +3191,18 @@ export interface components {
             /** @description More hostels match: zoom in or add filters */
             truncated: boolean;
         };
+        FinderCityListDto: {
+            /** @description Active cities with at least one listed hostel, most hostels first */
+            data: {
+                /** Format: uuid */
+                id: string;
+                slug: string;
+                nameEn: string;
+                nameUr: string;
+                /** @description Listed hostels */
+                hostelCount: number;
+            }[];
+        };
         PublicHostelDto: {
             /**
              * Format: uuid
@@ -3894,6 +3940,24 @@ export interface components {
                 nameUr: string;
                 lat: number;
                 lng: number;
+            }[];
+        };
+        PublicUniversityListDto: {
+            data: {
+                /** Format: uuid */
+                id: string;
+                slug: string;
+                nameEn: string;
+                nameUr: string;
+                lat: number;
+                lng: number;
+                city: {
+                    /** Format: uuid */
+                    id: string;
+                    slug: string;
+                    nameEn: string;
+                    nameUr: string;
+                };
             }[];
         };
         PublicFacilityListDto: {
@@ -8097,6 +8161,34 @@ export interface operations {
             };
         };
     };
+    PublicHostelsController_cities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FinderCityListDto"];
+                };
+            };
+            /** @description TOO_MANY_REQUESTS */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
     PublicHostelsController_get: {
         parameters: {
             query?: never;
@@ -9744,6 +9836,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiErrorDto"];
+                };
+            };
+        };
+    };
+    PublicMasterDataController_allUniversities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicUniversityListDto"];
                 };
             };
         };

@@ -57,6 +57,9 @@ export type FinderSort = NonNullable<FinderQuery['sort']>;
 export type FinderAvailability = NonNullable<FinderQuery['availability']>;
 
 export type PublicPlans = Schemas['PublicPlansDto'];
+/** A city with listed hostels. */
+export type HostelCity = Schemas['FinderCityListDto']['data'][number];
+export type UniversityOption = Schemas['PublicUniversityListDto']['data'][number];
 export type City = Schemas['PublicCityListDto']['data'][number];
 export type Area = Schemas['PublicAreaListDto']['data'][number];
 export type Landmark = Schemas['PublicLandmarkListDto']['data'][number];

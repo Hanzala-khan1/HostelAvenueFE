@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { publicEnv } from '@/config/env';
-import { getCities, searchHostels } from '@/lib/api/endpoints/public';
+import { getHostelCities, searchHostels } from '@/lib/api/endpoints/public';
 
 export const revalidate = 3600;
 
@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    for (const city of await getCities()) {
+    for (const city of await getHostelCities()) {
       let cursor: string | undefined;
       for (let i = 0; i < MAX_PAGES_PER_CITY; i++) {
         const page = await searchHostels({ city: city.slug, limit: 50, cursor });

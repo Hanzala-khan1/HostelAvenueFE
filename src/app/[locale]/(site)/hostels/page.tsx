@@ -12,6 +12,7 @@ import {
   getAreas,
   getCities,
   getFacilities,
+  getHostelCities,
   getUniversities,
   searchHostels,
 } from '@/lib/api/endpoints/public';
@@ -43,20 +44,13 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
   const query = toFinderQuery(sp);
   const urlParams = filterParams(sp);
 
-  const [cities, facilities] = await Promise.all([
-    getCities().catch(() => []),
-    getFacilities().catch(() => []),
-  ]);
-  const city = cities.find((c) => c.slug === (query.city ?? 'islamabad')) ?? cities[0];
-  const [areas, universities] = city
-    ? await Promise.all([
-        getAreas(city.id).catch(() => []),
-        getUniversities(city.id).catch(() => []),
-      ])
-    : [[], []];
-
   let page: FinderPage | null = null;
   let failure: 'invalid' | 'error' | null = null;
+  const lists = Promise.all([
+    getCities().catch(() => []),
+    getHostelCities().catch(() => []),
+    getFacilities().catch(() => []),
+  ]);
   try {
     page = await searchHostels(query);
   } catch (error) {
@@ -64,7 +58,18 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
       isApiError(error) && (error.status === 400 || error.status === 404) ? 'invalid' : 'error';
   }
 
-  const pageCity = cities.find((c) => c.slug === page?.city.slug);
+  const [cities, hostelCities, facilities] = await lists;
+
+  // The API chooses the city when the URL has none, so take it from the answer.
+  const citySlug = page?.city.slug ?? query.city;
+  const city = cities.find((c) => c.slug === citySlug);
+  const [areas, universities] = city
+    ? await Promise.all([
+        getAreas(city.id).catch(() => []),
+        getUniversities(city.id).catch(() => []),
+      ])
+    : [[], []];
+
   const cityName = page ? localName(page.city) : city ? localName(city) : '';
 
   return (
@@ -84,6 +89,8 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
         <FinderFilters
           params={urlParams}
           cities={cities}
+          hostelCities={hostelCities}
+          citySlug={citySlug}
           areas={areas}
           universities={universities}
           facilities={facilities.filter((f) => f.isFilterable)}
@@ -91,11 +98,7 @@ export default async function FinderPageRoute({ params, searchParams }: Props) {
       </div>
 
       {page ? (
-        <ResultsList
-          initial={page}
-          query={query}
-          cityCenter={pageCity ? [pageCity.lat, pageCity.lng] : null}
-        />
+        <ResultsList initial={page} query={query} cityCenter={city ? [city.lat, city.lng] : null} />
       ) : (
         <EmptyState
           icon={failure === 'invalid' ? SearchX : ServerCrash}

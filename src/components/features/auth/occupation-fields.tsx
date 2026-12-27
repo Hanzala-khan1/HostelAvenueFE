@@ -7,15 +7,10 @@ import { useFormContext } from 'react-hook-form';
 import { Field, fieldAria } from '@/components/ui/field';
 import { Input, Select } from '@/components/ui/input';
 import { useFieldError } from '@/hooks/use-form-helpers';
-import type { City, Landmark } from '@/lib/api/types';
+import type { UniversityGroup } from '@/lib/utils/universities';
 import { UNLISTED_UNIVERSITY, type OccupationForm } from '@/lib/forms/auth-schemas';
 import { cn } from '@/lib/utils/cn';
 import { localName } from '@/lib/utils/format';
-
-export interface UniversityGroup {
-  city: City;
-  universities: Landmark[];
-}
 
 /**
  * The occupation block of a student profile (FR-100), shared by signup and profile edit.

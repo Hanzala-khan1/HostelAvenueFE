@@ -7,9 +7,11 @@ import type {
   FacilityOption,
   FinderPage,
   FinderQuery,
+  HostelCity,
   Landmark,
   PublicHostel,
   PublicPlans,
+  UniversityOption,
 } from '../types';
 
 // `/public/*` — no login, used by Server Components with ISR (APPLICATION_FLOWS Module 10).
@@ -38,6 +40,26 @@ export function searchHostels(query: FinderQuery) {
 
 export async function getCities() {
   const res = await serverGet<{ data: City[] }>('/public/master-data/cities', {
+    revalidate: MASTER_DATA_REVALIDATE,
+  });
+  return res.data;
+}
+
+/**
+ * Cities with listed hostels, most hostels first. Shares the finder tag, so a hostel that goes
+ * live shows its city at once.
+ */
+export async function getHostelCities() {
+  const res = await serverGet<{ data: HostelCity[] }>('/public/hostels/cities', {
+    revalidate: MASTER_DATA_REVALIDATE,
+    tags: ['finder'],
+  });
+  return res.data;
+}
+
+/** Universities of every city, for the signup form. */
+export async function getAllUniversities() {
+  const res = await serverGet<{ data: UniversityOption[] }>('/public/master-data/universities', {
     revalidate: MASTER_DATA_REVALIDATE,
   });
   return res.data;
